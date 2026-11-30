@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RDM Playalongs: The Practice Tool That Gets Your Hands Clean</title>
 <link rel="stylesheet" href="assets/logos/badges.css">
-<meta name="description" content="500+ looping exercises, a sight-reading lab, and an advanced marching metronome in one web app. Stop guessing if you're clean. Start your $1 trial.">
+<meta name="description" content="1,000+ looping exercises, a sight-reading lab, a grid generator, a music writer and an advanced marching metronome in one app. Stop guessing if you're clean. Start your $1 trial.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -118,6 +118,9 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.2;margin-bottom:8px;}
 /* feature grid */
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+/* five tool cards: three on the top row, the last two centred under them */
+.tools5{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;}
+.tools5>.card{flex:0 1 calc((100% - 36px) / 3);min-width:0;}
 .card{background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);padding:26px 24px;}
 .card h3{color:#000;}
 .card p{color:#332b38;font-size:1.02rem;}
@@ -276,7 +279,7 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.2;margin-bottom:8px;}
 }
 @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} .about-photo{min-height:260px;} }
 @media (max-width:680px){ .nav-links{display:none;} .nav-logo{height:34px;} .nav-cta{font-size:.8rem;padding:8px 14px;} }
-@media (max-width:820px){ .grid3{grid-template-columns:1fr;} }
+@media (max-width:820px){ .grid3{grid-template-columns:1fr;} .tools5>.card{flex-basis:100%;} }
 @media (max-width:700px){ .cmp{grid-template-columns:1fr;gap:8px;} }
 @media (max-width:640px){
   .grid2,.quotes{grid-template-columns:1fr;}
@@ -422,7 +425,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rudimental Drumming Mastery">
 <meta property="og:title" content="RDM Playalongs: The Practice Tool That Gets Your Hands Clean">
-<meta property="og:description" content="500+ looping exercises, a sight-reading lab, and an advanced marching metronome in one web app. Stop guessing if you're clean. Start your $1 trial.">
+<meta property="og:description" content="1,000+ looping exercises, a sight-reading lab, a grid generator, a music writer and an advanced marching metronome in one app. Stop guessing if you're clean. Start your $1 trial.">
 <meta property="og:url" content="https://rudimentaldrummingmastery.com/start.html">
 <meta property="og:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 <meta property="og:image:width" content="1200">
@@ -430,7 +433,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta property="og:image:alt" content="Rudimental Drumming Mastery">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RDM Playalongs: The Practice Tool That Gets Your Hands Clean">
-<meta name="twitter:description" content="500+ looping exercises, a sight-reading lab, and an advanced marching metronome in one web app. Stop guessing if you're clean. Start your $1 trial.">
+<meta name="twitter:description" content="1,000+ looping exercises, a sight-reading lab, a grid generator, a music writer and an advanced marching metronome in one app. Stop guessing if you're clean. Start your $1 trial.">
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 </head>
 <body>
@@ -493,24 +496,32 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
     <div class="grid2" style="text-align:left;margin-top:14px">
       <div class="card wcard wc-purple reveal"><div class="wband"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12 19.5c-1.2.9-3 .4-3.5-1"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.3-1.2 1.8-1.8 2.6"/></svg></span><h3>Stop guessing if you're clean.</h3></div><p>Your brain smooths over your own mistakes. Play against a perfect rep and you start hearing what you've been missing.</p></div>
       <div class="card wcard wc-teal reveal"><div class="wband"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-6"/><circle cx="12" cy="17" r="1.3" fill="#fff"/></svg></span><h3>Find your real top speed. Then beat it.</h3></div><p>Bump Tempo starts where you're clean and climbs on its own every few reps. Tempo Randomization jumps the tempo around so you lock in at any speed, not just the one you warmed up at.</p></div>
-      <div class="card wcard wc-orange reveal"><div class="wband"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1.3 1.3L7.5 4.5M4 11.5l1.3 1.3L7.5 10.5M4 17.5l1.3 1.3L7.5 16.5"/></svg></span><h3>Never stand at the pad wondering what to practice.</h3></div><p>500+ exercises with the sheet music and the sound, plus playlists for warm-up, chops and conditioning. Hit play and go.</p></div>
+      <div class="card wcard wc-orange reveal"><div class="wband"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1.3 1.3L7.5 4.5M4 11.5l1.3 1.3L7.5 10.5M4 17.5l1.3 1.3L7.5 16.5"/></svg></span><h3>Never stand at the pad wondering what to practice.</h3></div><p>1,000+ exercises with the sheet music and the sound, plus playlists for warm-up, chops and conditioning. Hit play and go.</p></div>
       <div class="card wcard wc-purple reveal"><div class="wband"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V5M21 20H3"/></svg></span><h3>Every level, every drummer.</h3></div><p>Beginners get clean reps from day one. Advanced players get the 7-lets, 9-lets and ratio rhythms a normal metronome can't touch.</p></div>
     </div>
   </div></section>
 
-  <!-- THREE TOOLS -->
+  <!-- FIVE TOOLS (2026-11-30, his ask: the Grid Generator and the Music Writer are on the page now; order = the app's,
+       Playalongs, Music Writer, Sight-Reading Lab, Grid Generator, Metronome. Copy is a DRAFT for him to rewrite.) -->
   <section class="center" id="tools"><div class="wrap">
-    <span class="eyebrow purple">Three tools, one web app</span>
+    <span class="eyebrow purple">Five tools, one app</span>
     <h2>Everything you need to get clean. <span class="co">In one place.</span></h2>
-    <p class="sub">No more juggling a metronome app, random YouTube playalongs, and a stack of sheet music. The RDM Playalongs puts the three tools that actually build clean hands under one login.</p>
+    <p class="sub">No more juggling a metronome app, random YouTube playalongs, a stack of sheet music and a notebook of grids. The RDM Playalongs puts the five tools that actually build clean hands under one login.</p>
     <div class="bignote reveal">Practicing with a metronome is like practicing alone. Practicing with the Playalongs is like playing next to the cleanest snare line you've ever heard.</div>
-    <div class="grid3" style="text-align:left">
+    <div class="tools5" style="text-align:left">
       <div class="card toolcard reveal">
         <img class="toolshot" src="assets/tool/playalongs.png" alt="The Playalongs tool on a laptop and a phone" loading="lazy" width="1000" height="502">
         <h3>The Playalongs Tool</h3>
-        <p class="toolsub">500+ exercises that loop until your hands lock in</p>
+        <p class="toolsub">1,000+ exercises that loop until your hands lock in</p>
         <p>Press play and the exercise audio loops continuously at the tempo you set. Sheet music and audio side by side, so you see it and hear it at the same time.</p>
         <ul><li>Categories, filters, and search to find any exercise fast</li><li>Curated 30-minute playlists: warm-up, chop-building, conditioning</li><li>Tempo randomization bounces the tempo inside a range so you learn to adapt</li><li>Bump-tempo jumps faster every few reps to find your true top speed</li></ul>
+      </div>
+      <div class="card toolcard reveal">
+        <img class="toolshot" src="assets/tool/writer.png" alt="The Music Writer on a laptop and a phone" loading="lazy" width="1000" height="502">
+        <h3>The Music Writer</h3>
+        <p class="toolsub">Write it, hear it, match it</p>
+        <p>Write any rudiment, lick or part of your music, note by note. It plays it back, so you learn how it's supposed to sound before you ever play it.</p>
+        <ul><li>Accents, flams, diddles, buzzes and tuplets</li><li>Plays it back with a playhead, at any tempo</li><li>Open any sheet from the Lab and change it</li><li>Hear exactly how a part should sound before your audition</li></ul>
       </div>
       <div class="card toolcard reveal">
         <img class="toolshot" src="assets/tool/sightreading.png" alt="The Sight-Reading Lab on a laptop and a phone" loading="lazy" width="1000" height="502">
@@ -520,6 +531,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
         <ul><li>Adjustable tempo, rest density, and time signatures</li><li>Stickings and counts shown under every rhythm</li><li>An expansive rhythm bank with every rhythm you'll ever need</li><li>The fastest way to change rhythmic speeds on the fly</li></ul>
       </div>
       <div class="card toolcard reveal">
+        <img class="toolshot" src="assets/tool/gridgen.png" alt="The Grid Generator on a laptop and a phone" loading="lazy" width="1000" height="502">
+        <h3>The Grid Generator</h3>
+        <p class="toolsub">New grids, whenever you want</p>
+        <p>Makes new grids whenever you want, to challenge you and build your technique. Pick what moves and it writes the grid for you.</p>
+        <ul><li>Accents, diddles, flams and buzzes that move through the grid</li><li>Pyramid grids that grow as you go</li><li>16th, triplet and more grid types</li><li>A brand new grid in one tap</li></ul>
+      </div>
+      <div class="card toolcard reveal">
         <img class="toolshot" src="assets/tool/metronome.png" alt="The RDM Metronome on a laptop and a phone" loading="lazy" width="1000" height="502">
         <h3>The RDM Metronome</h3>
         <p class="toolsub">Built for rudimental drumming, not just keeping time</p>
@@ -527,6 +545,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
         <ul><li>Advanced marching subdivisions: 4-lets, 9-lets, 7-lets, ratio rhythms</li><li>Accent or remove any beat, and any partial inside the beat</li><li>Generate custom rhythms to lock in the exact pattern you're working</li><li>Everything you wish your metronome did, in one place</li></ul>
       </div>
     </div>
+    <p class="sub reveal" style="margin-top:26px">Snare, quads, bass, drum set and pit. Plus upload your own sheet music and practice it like any exercise.</p>
   </div></section>
 
   <!-- TESTIMONIALS -->
@@ -558,7 +577,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
        email the app opens "One step left" on that plan. Phones show Yearly, Seasonal, Monthly. -->
   <section class="center" id="pricing"><div class="wrap">
     <h2>A whole year costs less than <span class="cb">two lessons.</span></h2>
-    <p class="sub">All three tools, all 500+ exercises, every control unlocked.</p>
+    <p class="sub">All five tools, all 1,000+ exercises, every control unlocked.</p>
     <div class="pp">
       <div class="pp-card pp-m">
         <h3 class="pp-name">Monthly</h3>
@@ -635,7 +654,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
         <div class="faq-item card"><button class="faq-q" aria-expanded="false">Does my account work on all my devices? <span class="faq-icon" aria-hidden="true">+</span></button>
           <div class="faq-a"><div class="faq-a-in">Yes. One account works everywhere: the iPhone app, the Android app, and the browser on any Windows or Mac computer. Sign in with the same email and your favorites, playlists and progress come with you. It works on up to 3 devices at a time.</div></div></div>
         <div class="faq-item card"><button class="faq-q" aria-expanded="false">How is this different from a free metronome app? <span class="faq-icon" aria-hidden="true">+</span></button>
-          <div class="faq-a"><div class="faq-a-in">A metronome only clicks. Playalongs loops real exercises with sheet music, randomizes and bumps your tempo, handles marching subdivisions, and generates endless sight-reading.</div></div></div>
+          <div class="faq-a"><div class="faq-a-in">A metronome only clicks. Playalongs loops real exercises with sheet music, randomizes and bumps your tempo, handles marching subdivisions, generates endless sight-reading and new grids, and plays back any music you write.</div></div></div>
         <div class="faq-item card"><button class="faq-q" aria-expanded="false">Can I cancel? <span class="faq-icon" aria-hidden="true">+</span></button>
           <div class="faq-a"><div class="faq-a-in">Anytime, in a couple of clicks. No contracts and no phone calls.</div></div></div>
       </div>
