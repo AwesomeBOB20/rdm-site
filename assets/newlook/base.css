@@ -1,0 +1,54 @@
+/* THE APP'S NEW LOOK, FOR THE SITE (live 2026-12-08; approved mock-up: 0-DOCS/mockups/site-newlook-2026-12-08). Nothing here is invented: each piece is copied from the app.
+     the blurred stadium behind every page ....... rdm-app-react/src/world/looks/_bg.css (.world-bg) + public/world/world-*-bg.webp
+     the painted flat (every coloured button) .... looks/upgrade/skin-base.css, looks/coaching/skin-base.css (grain, shade, white
+                                                    frame line, 10px corner, the black lip)
+     the scoreboard face ........................... looks/leaderboard (--sb-face, --sb-frame) + stadium/stadium.css (.sh-board, lit dots)
+     the tan flat (cards) ......................... looks/upgrade/skin-sp.css (.pwgroup, .plan, .pq-card)
+     the white text box ........................... looks/signin/skin-tm1.css (plain white, 2px black, 10px, 46px tall, sunk shade)
+     the press ..................................... src/lib/press.js (96% in 80ms, back on a spring in .42s) */
+:root {
+  --purple: #96318d; --blue: #06aeb9; --blue-deep: #058890; --blue-darker: #047078; --orange: #d35400; --tan: #fff0d3; --paper: #fff8e8;
+  --ink: #1c1420; --mute: #5a4f57; --r: 10px;
+  --sk-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sk-noise-dk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sk-hi: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .17));
+  --sk-lip: 0 3px 0 #06090b, 0 10px 12px -3px rgba(0, 0, 0, .45);
+  --sk-lip-sm: 0 2px 0 #06090b, 0 5px 6px -3px rgba(0, 0, 0, .35);
+  --sb-dots: radial-gradient(rgba(255, 255, 255, .085) 1.1px, transparent 1.5px);
+  --sb-frame: inset 0 0 0 3px #1d2024, inset 0 0 0 4px #000;
+  --led-blue: #2fd7e2; --led-gold: #ffd98a; --led-orange: #ff8a3d; --led-pink: #f2a3ea; --led-cream: #e8e2d4;
+  /* ONE INSET: the gap between a flat's black edge and its white frame line, the same on every flat on both pages */
+  --line: 1.5px solid rgba(255, 255, 255, .48); --line-in: -5px;
+}
+
+/* the blurred stadium, one small picture laid behind the whole page and never redrawn (no live blur, no fixed-attachment repaint) */
+.world-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #10161a url(world/bg-day.webp) center 62% / cover no-repeat; }
+html.night .world-bg { background-image: url(world/bg-night.webp); }
+
+/* ---- the painted flat: every coloured button and band ---- */
+.flat { --c: var(--blue-darker); border: 2px solid #000; border-radius: var(--r); color: #fff; text-shadow: none; text-decoration: none;
+  background-color: var(--c); background-image: var(--sk-hi), var(--sk-noise); background-size: 100% 100%, 140px 140px; background-repeat: no-repeat, repeat;
+  outline: var(--line); outline-offset: var(--line-in); box-shadow: var(--sk-lip); }
+.flat.orange { --c: var(--orange); } .flat.purple { --c: var(--purple); } .flat.teal { --c: var(--blue-darker); }
+/* the tan flat: every card */
+.card { border: 2px solid #000; border-radius: var(--r); color: var(--ink); background: var(--sk-noise-dk) 0 0 / 140px 140px, var(--paper); box-shadow: var(--sk-lip-sm); }
+/* the scoreboard face: every headline plate */
+.board { border: 2px solid #000; border-radius: var(--r); color: #fff; background-color: #050607; background-image: var(--sb-dots); background-size: 6px 6px;
+  box-shadow: var(--sb-frame), var(--sk-lip); }
+/* a word made of lit dots, as on the stadium's boards (short capitals only) */
+.lit { -webkit-mask-image: radial-gradient(circle, #000 1.05px, transparent 1.3px); mask-image: radial-gradient(circle, #000 1.05px, transparent 1.3px);
+  -webkit-mask-size: 2.6px 2.6px; mask-size: 2.6px 2.6px; }
+
+/* ---- the press: the app's Spring (96% the moment a finger lands, back a hair past 100% and settles) ---- */
+.press { cursor: pointer; transition: scale .42s cubic-bezier(.3, 1.7, .5, 1); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.press:active { scale: .96; transition: scale .08s cubic-bezier(.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .press, .press:active { transition: none; scale: none; } }
+/* the keyboard ring: white then black round the flat, so it shows on any colour (the white frame line already uses the outline) */
+.flat:focus-visible, .press:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000, var(--sk-lip); }
+a:focus-visible, button:focus-visible { outline-color: #fff; }
+
+/* ---- a white text box: plain white, sunk in (the Sign up page's boxes) ---- */
+.field { width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; font-size: 1rem; color: #1c1a1f; background: #fff; border: 2px solid #000; border-radius: var(--r);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, .16), inset 2px 0 0 rgba(0, 0, 0, .05), 0 1.5px 0 rgba(255, 255, 255, .28); }
+.field::placeholder { color: #6a6472; opacity: 1; }
+.field:focus-visible { outline: 0; box-shadow: inset 0 3px 0 rgba(0, 0, 0, .16), 0 0 0 2px #fff, 0 0 0 4px #000; }

@@ -12,220 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   RDM: WHERE YOU STAND (the quiz)
-   Rebuilt 2026-09-16. Two destinations only: the practice tool (start), or the
-   free training (training.html), which carries the Apply button into the
-   application. Coaching never shows a price here. There is no way to reach a
-   result without answering: every visitor takes the questions.
-
-   EVERY CUSTOMER-FACING STRING LIVES IN THE `COPY` OBJECT at the top
-   of the script block. Edit words there, not in the markup.
-   ============================================================ */
-:root{
-  --purple:#96318d; --purple-deep:#792671;
-  --blue:#06aeb9; --blue-deep:#058890; --blue-darker:#047078;
-  --orange:#d35400; --orange-deep:#d35400;
-  --tan:#fff0d3; --ink:#000; --dark:#0c0810;
-  --b:2px solid #000; --rad:20px; --shadow:0 6px 18px rgba(0,0,0,.35);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{overscroll-behavior:none;scroll-behavior:smooth;}
-body{overscroll-behavior:none;font-family:Ubuntu,Helvetica,Arial,sans-serif;background:var(--purple);color:#fff;line-height:1.6;
-  min-height:100vh;min-height:100svh;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-img{max-width:100%;height:auto;}
-.bg-fx{transform:translateZ(0);backface-visibility:hidden;position:fixed;inset:0;bottom:auto;height:100vh;height:100lvh;z-index:0;pointer-events:none;
-  background:linear-gradient(rgba(18,4,18,.46),rgba(18,4,18,.66)),url('Background%203.png') center/cover no-repeat;background-color:var(--purple);}
-.site{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;}
-
-/* top bar */
-.topbar{display:flex;align-items:center;justify-content:center;min-height:76px;padding:16px;border-bottom:var(--b);background:var(--purple);}
-.topbar img{height:38px;display:block;}
-
-/* shell */
-.shell{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 18px 32px;}
-@media (max-width:760px){ .shell{padding:20px 16px 24px;} }
-.stage{width:100%;max-width:680px;}
-
-/* progress */
-.progress-wrap{width:100%;max-width:680px;margin:0 auto;padding:18px 18px 0;}
-.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.8rem;color:rgba(255,255,255,.7);font-weight:500;}
-.progress-bar{height:10px;background:rgba(0,0,0,.35);border:2px solid #000;border-radius:999px;overflow:hidden;}
-.progress-fill{height:100%;width:0;background:var(--orange);transition:width .35s cubic-bezier(.2,.7,.2,1);}
-.progress-wrap.hide{display:none;}
-
-/* screens */
-.screen{display:none;animation:fade .4s ease;}
-.screen.active{display:block;}
-@keyframes fade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-
-.eyebrow{display:inline-block;background:var(--orange);color:#fff;border:var(--b);font-size:.72rem;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:18px;text-shadow:0 1px 1px rgba(0,0,0,.3);}
-h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:700;line-height:1.08;text-shadow:0 3px 16px rgba(0,0,0,.45);margin-bottom:14px;}
-.q-title{font-size:clamp(1.4rem,3.6vw,2.1rem);font-weight:700;line-height:1.14;margin-bottom:22px;text-shadow:0 2px 12px rgba(0,0,0,.4);}
-.q-hint{display:block;font-size:.95rem;font-weight:400;color:rgba(255,255,255,.7);margin-top:7px;text-shadow:none;}
-.sub{color:rgba(255,255,255,.85);font-size:clamp(1.02rem,1.7vw,1.18rem);margin-bottom:28px;}
-.co{color:var(--orange);} .cb{color:var(--blue);} .cp{color:#e9b8e4;}
-/* ⚠️ INSIDE THE TAN CARD THE BRAND BLUE IS UNREADABLE. #06aeb9 on #fff0d3 measures 2.40:1, which fails
-   every contrast threshold there is; it only works as a FILL under white text (CLAUDE.md section 8).
-   Scoped to the tan BODY only (2026-10-14 audit F1): as `.result-card .cb` it also caught the title in
-   the dark header band, where the plain brand blue is the one that reads. --blue-darker is ~5.2:1 on tan. */
-.result-body .cb{color:var(--blue-darker);}
-
-/* option cards */
-.opts{display:flex;flex-direction:column;gap:12px;}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;font-family:inherit;
-  background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);
-  padding:18px 20px;font-size:1.02rem;font-weight:500;transition:transform .14s ease,box-shadow .14s ease,background .14s;}
-/* White text on blue is always --blue-darker (CLAUDE.md section 8): --blue-deep is 4.26:1 and fails here. */
-.opt.sel{background:var(--blue-darker);color:#fff;}
-.opt .dot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #000;background:#fff;}
-.opt.sel .dot{background:var(--orange);}
-/* A multi-select reads as a checkbox, not a radio, so the shape tells them they can tick several. */
-.opt.multi .dot{border-radius:7px;}
-.opt.multi.sel .dot{background:var(--orange);position:relative;}
-.opt.multi.sel .dot::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);}
-
-/* buttons */
-.btn{display:inline-block;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;color:#fff;
-  text-shadow:0 1px 1px rgba(0,0,0,.35);background:var(--orange);border:var(--b);border-radius:var(--rad);
-  padding:16px 36px;font-size:1.15rem;font-weight:700;box-shadow:var(--shadow);transition:transform .14s,box-shadow .14s;}
-.btn.blue{background:var(--blue-darker);} .btn.purple{background:var(--purple);}
-.btn.full{display:block;width:100%;}
-.btn.ghost{background:rgba(0,0,0,.28);}
-/* Lift straight up, and only where there is a real hover: ungated, a tapped card stayed lifted on a
-   phone. A press nudges down. (2026-10-14 audit X3; the old diagonal lift was left from the hard shadows.)
-   These sit BEFORE .btn[disabled] so a disabled button never moves. */
-@media (hover:hover){ .btn:hover, .opt:hover{transform:translateY(-1px);} }
-.btn:active, .opt:active{transform:translateY(1px);}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--shadow);}
-.row{display:flex;gap:12px;align-items:center;margin-top:26px;flex-wrap:wrap;}
-.back{background:none;border:none;color:rgba(255,255,255,.7);font-family:inherit;font-size:.95rem;cursor:pointer;font-weight:500;padding:8px 4px;}
-.back:hover{color:#fff;}
-.foot-note{margin-top:34px;font-size:.88rem;color:rgba(255,255,255,.55);}
-.foot-note a{color:#f0d3ec;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
-
-/* Keyboard focus: white on the dark page, black on the tan card (2026-10-14 audit X3). */
-a:focus-visible, button:focus-visible, .field:focus-visible{outline:2px solid #fff;outline-offset:3px;}
-.result-card a:focus-visible, .result-card button:focus-visible{outline-color:#000;}
-
-/* email capture. A visible label over every field (audit F3): a placeholder disappears the moment they
-   type, and "@yourusername" alone never said which app. */
-.flabel{display:block;font-size:.85rem;font-weight:700;color:#fff;margin-bottom:6px;}
-.field{width:100%;font-family:inherit;font-size:1.05rem;padding:15px 18px;border:var(--b);border-radius:var(--rad);
-  background:#fff;color:#000;margin-bottom:16px;}
-.field::placeholder{color:#888;}
-select.field{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:44px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%23000' d='M1 1l5 5 5-5' stroke='%23000' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px;}
-select.field:invalid{color:#888;}
-textarea.field{min-height:104px;resize:vertical;line-height:1.45;font-family:inherit;}
-/* The error box is moved under whichever field it is about (showEmailErr), hence the pull-up. */
-.qerr{color:#ffd9c9;background:rgba(0,0,0,.28);border-radius:10px;padding:8px 12px;font-size:.9rem;margin:-6px 0 16px;display:none;}
-.qerr.show{display:block;}
-
-/* ===== RESULT =====
-   Rebuilt 2026-09-16 (Anthony: "all the text looks nice but the layout is a little bit ugly"). What was
-   wrong: every block was a flat run of text under a small orange label, and the read-back rows were a
-   two-column flex whose long values wrapped into a ragged hanging indent. Now the card has a header band
-   that carries the flag and the title, the read-back is its own inset panel with a label ABOVE each
-   value instead of beside it (so nothing can wrap into a hanging indent), and the sections are separated
-   by rules rather than by guesswork spacing. */
-.result-card{background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);text-align:left;overflow:hidden;}
-/* ⚠️ ONE COLOR PER RESULT CARD (Anthony, 2026-10-14: "the panel needs to follow one theme color. Too many
-   colors in the panel"). The tool result is Playalongs BLUE and the coaching result is Academy PURPLE,
-   per the product-color convention; showResult() sets data-theme. Band, section labels, chip labels,
-   ticks, button, price and links all take --accent, and the title is plain white. Tried and rejected the
-   same day: a near-black band, and orange/teal highlight boxes behind the key words.
-   Blue is --blue-darker because it carries white text AND sits as text on tan (~5.2:1); #96318d on tan
-   is ~6:1. Orange or teal TEXT on the band measured ~1.6:1, which is why the title is all white. */
-.result-card{--accent:var(--purple);}
-.result-card[data-theme="blue"]{--accent:var(--blue-darker);}
-.result-head{background:var(--accent);padding:22px 26px 20px;border-bottom:var(--b);}
-.result-head .co,.result-head .cb{color:#fff;}
-.result-body .co,.result-body .cb{color:var(--accent);}
-.result-card .btn,.result-card .btn.blue{background:var(--accent);}
-.result-flag{display:inline-block;background:rgba(0,0,0,.28);color:#fff;border:2px solid rgba(0,0,0,.5);border-radius:999px;font-size:.68rem;
-  font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 13px;margin-bottom:11px;}
-.result-card h2{font-size:clamp(1.5rem,3.7vw,2.05rem);font-weight:700;line-height:1.14;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35);}
-.result-body{padding:22px 26px 26px;}
-.result-block + .result-block{margin-top:20px;padding-top:20px;border-top:2px solid rgba(0,0,0,.12);}
-.result-block h3{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
-.result-block p{color:#222;font-size:1.02rem;}
-.result-block p + p{margin-top:9px;}
-/* What they told me: compact chips BELOW the CTA (2026-10-14 audit F4). As a full inset panel above
-   everything it pushed the button about two screens down on a phone. */
-.readback{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
-.readback li{font-size:.86rem;color:#111;line-height:1.35;background:rgba(0,0,0,.045);
-  border:2px solid rgba(0,0,0,.12);border-radius:12px;padding:6px 11px;}
-.readback li .k{font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--accent);margin-right:6px;}
-/* what's in the training. Same tick list as the coaching landing page, so the two doors match. */
-.secrets{list-style:none;display:flex;flex-direction:column;gap:9px;}
-.secrets li{display:flex;gap:10px;align-items:flex-start;font-size:.97rem;line-height:1.42;color:#222;}
-.secrets li .ck{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid #000;
-  font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;text-shadow:0 1px 1px rgba(0,0,0,.3);}
-.secrets li .hl{color:var(--accent);font-weight:700;}
-/* The three tools, on the tool result only. Each image is one composite: the desktop layout beside the
-   phone layout, both whole. Stacked full width rather than three across, because three columns inside a
-   card on a phone leaves about 100px per tool, at which point nothing in them can be read. */
-.shots{display:flex;flex-direction:column;gap:14px;}
-.shots figure{margin:0;}
-.shots img{width:100%;display:block;}
-.shots figcaption{margin-top:5px;font-size:.82rem;font-weight:700;text-align:center;color:#444;line-height:1.3;}
-.shots figcaption span{display:block;font-weight:400;font-size:.78rem;color:#666;}
-/* The CTA gets its own band, so the button is never just another paragraph. It sits right under the
-   read now, with the told-me chips and the screenshots after it (audit F4). */
-.result-cta{margin-top:22px;padding-top:20px;border-top:2px solid rgba(0,0,0,.12);}
-.result-cta + .result-block{margin-top:22px;padding-top:20px;border-top:2px solid rgba(0,0,0,.12);}
-.result-card .btn{margin-top:0;}
-.result-price{font-weight:700;color:var(--accent);font-size:.98rem;margin-top:11px;text-align:center;}
-.result-small{font-size:.86rem;color:#555;margin-top:11px;text-align:center;line-height:1.45;}
-.result-small a{color:var(--accent);font-weight:700;}
-.result-alt{margin-top:16px;padding:13px 15px;border:2px dashed rgba(0,0,0,.28);border-radius:14px;font-size:.93rem;color:#222;background:rgba(255,255,255,.45);line-height:1.45;}
-.result-alt a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
-.result-foot{text-align:center;margin-top:22px;}
-.result-foot a{color:rgba(255,255,255,.7);font-size:.9rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
-.result-foot a:hover{color:#fff;}
-
-/* Privacy + Terms. The quiz takes a minor's details and runs the Meta Pixel, so the links have to be on
-   the page (2026-10-14 audit X2). Same --purple-deep row as start.html, kept small. */
-.site-footer{background:var(--purple-deep);border-top:var(--b);padding:14px 16px;text-align:center;
-  font-size:.8rem;color:rgba(255,255,255,.75);}
-.site-footer a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
-
-@media (max-width:560px){
-  .shell{padding-left:16px;padding-right:16px;}
-  .result-head{padding:18px 18px 16px;}
-  .result-body{padding:18px 18px 22px;}
-  /* One screenshot on a phone, not three (audit F4). The other two keep their captions, so the
-     "three tools" heading still names all three. A hidden lazy image is never fetched. */
-  .shots figure + figure img{display:none;}
-  .shots figure + figure figcaption{margin-top:0;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  *,*::before,*::after{animation:none !important;transition:none !important;}
-  .btn:hover, .opt:hover, .btn:active, .opt:active{transform:none;}
-}
-/* Who is asking (2026-10-14 audit F2). The front door from Instagram showed no face, no name and no
-   proof before asking for a name, email and Instagram handle. His photo, his own line (Anthony picked
-   option D on 2026-10-14, after rejecting the "world class drumlines" line on screen), and six corps his students made
-   THROUGH the system (CLAUDE.md section 7, the "made" list, never the mentored one). Kept under ~120px so
-   Start stays on the first screen. */
-.intro-proof{margin-top:22px;display:grid;gap:12px;justify-items:center;}
-.ip-me{display:flex;align-items:center;gap:10px;max-width:340px;}
-/* Shaded the EXACT purple of the start/landing/book about-photo (Anthony, 2026-10-14): the same
-   saturate+contrast filter and a --purple "color" blend at .72 on top. */
-.ip-photo{position:relative;flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:2px solid #000;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);}
-.ip-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.35) contrast(1.04);}
-.ip-photo::after{content:"";position:absolute;inset:0;background:var(--purple);mix-blend-mode:color;opacity:.72;pointer-events:none;}
-.ip-me p{font-size:.95rem;line-height:1.35;color:rgba(255,255,255,.92);font-weight:500;text-align:left;}
-.ip-logos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;}
-.ip-logos .logo-badge.lb-sm{width:40px;height:40px;padding:6px;}
-</style>
+<script>
+/* the new look (2026-12-08): the stadium behind the page is in daylight from 6:30 to 19:00 on the visitor's own clock, floodlit otherwise */
+(function(){ var d = new Date(), h = d.getHours() + d.getMinutes() / 60, q = /[?&]sky=(day|night)/.exec(location.search);
+  if (q ? q[1] === 'night' : (h < 6.5 || h >= 19)) document.documentElement.classList.add('night'); })();
+</script>
+<link rel="stylesheet" href="assets/newlook/base.css">
+<link rel="stylesheet" href="assets/newlook/application.css">
+<link rel="stylesheet" href="assets/newlook/quiz.css">
 <link rel="stylesheet" href="assets/logos/badges.css">
   <script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/index.html">
@@ -244,10 +38,10 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45;font-family:inh
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"></div>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="site">
 
-  <div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
+  <div class="topbar"><a href="index.html"><img src="assets/newlook/logo.png" alt="RDM" width="52" height="52"></a></div>
 
   <div class="progress-wrap hide" id="progress">
     <div class="progress-row"><span id="pstep"></span><span id="ppct">0%</span></div>
@@ -266,12 +60,12 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45;font-family:inh
         <div class="intro-proof">
           <div class="ip-me"><span class="ip-photo"><img src="pic%20of%20me.jpg" alt="Anthony Steller" width="44" height="44"></span><p>I'm Anthony, a snare coach. Here are lines my students have made:</p></div>
           <div class="ip-logos" role="list" aria-label="Corps my students have made">
-            <span class="logo-badge lb-sm lb-scv" role="listitem"><img src="assets/logos/logo-scv.png" alt="Santa Clara Vanguard"></span>
-            <span class="logo-badge lb-sm lb-blueknights" role="listitem"><img src="assets/logos/logo-blueknights.png" alt="Blue Knights"></span>
-            <span class="logo-badge lb-sm lb-genesis" role="listitem"><img src="assets/logos/logo-genesis.png" alt="Genesis"></span>
-            <span class="logo-badge lb-sm lb-guardians" role="listitem"><img src="assets/logos/logo-guardians.png" alt="Guardians"></span>
-            <span class="logo-badge lb-sm lb-capcity" role="listitem"><img src="assets/logos/logo-capcity.png" alt="Cap City"></span>
-            <span class="logo-badge lb-sm lb-memphisblues" role="listitem"><img src="assets/logos/logo-memphisblues.png" alt="Memphis Blues"></span>
+            <span class="logo-badge lb-sm lb-scv" role="listitem"><img src="assets/newlook/logos/logo-scv.png" alt="Santa Clara Vanguard"></span>
+            <span class="logo-badge lb-sm lb-blueknights" role="listitem"><img src="assets/newlook/logos/logo-blueknights.png" alt="Blue Knights"></span>
+            <span class="logo-badge lb-sm lb-genesis" role="listitem"><img src="assets/newlook/logos/logo-genesis.png" alt="Genesis"></span>
+            <span class="logo-badge lb-sm lb-guardians" role="listitem"><img src="assets/newlook/logos/logo-guardians.png" alt="Guardians"></span>
+            <span class="logo-badge lb-sm lb-capcity" role="listitem"><img src="assets/newlook/logos/logo-capcity.png" alt="Cap City"></span>
+            <span class="logo-badge lb-sm lb-memphisblues" role="listitem"><img src="assets/newlook/logos/logo-memphisblues.png" alt="Memphis Blues"></span>
           </div>
         </div>
         <!-- ⚠️ NO SKIP DOOR HERE (Anthony, 2026-09-16: "skip the survey, watch the training is dumb,

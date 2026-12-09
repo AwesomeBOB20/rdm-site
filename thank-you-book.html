@@ -75,6 +75,13 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
   .btn:hover,.btn:active,.foot-btn:hover,.foot-btn:active{transform:none;}
 }
 </style>
+<script>
+/* the new look (2026-12-08): the stadium behind the page is in daylight from 6:30 to 19:00 on the visitor's own clock, floodlit otherwise */
+(function(){ var d = new Date(), h = d.getHours() + d.getMinutes() / 60, q = /[?&]sky=(day|night)/.exec(location.search);
+  if (q ? q[1] === 'night' : (h < 6.5 || h >= 19)) document.documentElement.classList.add('night'); })();
+</script>
+<link rel="stylesheet" href="assets/newlook/base.css">
+<link rel="stylesheet" href="assets/newlook/site.css">
   <script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/thank-you-book.html">
 <meta property="og:type" content="website">
@@ -92,9 +99,9 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="wrap">
-  <img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM" class="logo">
+  <img src="assets/newlook/logo.png" width="64" height="64" alt="RDM" class="logo">
   <div class="card">
     <span class="badge">Payment Confirmed</span>
     <h1>Your <span class="o">Gridding Handbook</span> is on the way 🥁</h1>

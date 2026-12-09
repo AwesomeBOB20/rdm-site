@@ -37,6 +37,13 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 .doc a:focus-visible{outline-color:#000;}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
 </style>
+<script>
+/* the new look (2026-12-08): the stadium behind the page is in daylight from 6:30 to 19:00 on the visitor's own clock, floodlit otherwise */
+(function(){ var d = new Date(), h = d.getHours() + d.getMinutes() / 60, q = /[?&]sky=(day|night)/.exec(location.search);
+  if (q ? q[1] === 'night' : (h < 6.5 || h >= 19)) document.documentElement.classList.add('night'); })();
+</script>
+<link rel="stylesheet" href="assets/newlook/base.css">
+<link rel="stylesheet" href="assets/newlook/site.css">
   <script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/privacy-policy.html">
 <meta property="og:type" content="website">
@@ -54,7 +61,8 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 </head>
 <body>
-<header class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="Rudimental Drumming Mastery"></a></header>
+<div class="world-bg" aria-hidden="true"></div>
+<header class="topbar"><a href="index.html"><img src="assets/newlook/logo.png" width="48" height="48" alt="Rudimental Drumming Mastery"></a></header>
 <div class="wrap">
   <div class="doc">
     <h1>Privacy Policy</h1>

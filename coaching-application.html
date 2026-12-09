@@ -14,189 +14,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.1.1/dist/css/intlTelInput.css">
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.1.1/dist/js/intlTelInput.min.js"></script>
-<style>
-/* ============================================================
-   RDM COACHING APPLICATION (qualifying quiz)
-   Serves BOTH coached programs, not just the Academy. Which one a person is right for is
-   sorted on the call, from what they type into "What are you working on right now?".
-   Same brand identity as quiz.html / landing / VSL.
-   ============================================================ */
-:root{
-  --purple:#96318d; --purple-deep:#792671;
-  --blue:#06aeb9; --blue-deep:#058890; --blue-darker:#047078;
-  --orange:#d35400; --orange-deep:#d35400;
-  --tan:#fff0d3; --ink:#000; --dark:#0c0810;
-  --b:2px solid #000; --rad:20px; --shadow:0 6px 18px rgba(0,0,0,.35);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{overscroll-behavior:none;scroll-behavior:smooth;}
-body{overscroll-behavior:none;font-family:Ubuntu,Helvetica,Arial,sans-serif;background:var(--blue-deep);color:#fff;line-height:1.6;
-  min-height:100vh;min-height:100svh;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-img{max-width:100%;height:auto;}
-.bg-fx{transform:translateZ(0);backface-visibility:hidden;position:fixed;inset:0;bottom:auto;height:100vh;height:100lvh;z-index:0;pointer-events:none;
-  background:linear-gradient(rgba(3,16,18,.44),rgba(3,16,18,.6)),url('Background-Blue.png') center/cover no-repeat;background-color:var(--blue-deep);}
-.site{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;}
-
-.topbar{display:flex;align-items:center;justify-content:center;min-height:76px;padding:16px;border-bottom:var(--b);background:var(--blue-deep);}
-.topbar img{height:38px;display:block;}
-
-/* Fills the space under the header and centres the step in it. The only thing below is the one-line
-   Privacy/Terms row, so this still reads as centred rather than as a gap. */
-.shell{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 18px 32px;}
-@media (max-width:760px){ .shell{padding:20px 16px 24px;} }
-.stage{width:100%;max-width:680px;}
-
-/* progress */
-.progress-wrap{width:100%;max-width:680px;margin:0 auto;padding:18px 18px 0;}
-.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.8rem;color:rgba(255,255,255,.7);font-weight:500;}
-.progress-bar{height:10px;background:rgba(0,0,0,.35);border:2px solid #000;border-radius:999px;overflow:hidden;}
-.progress-fill{height:100%;width:0;background:var(--orange);transition:width .35s cubic-bezier(.2,.7,.2,1);}
-.progress-wrap.hide{display:none;}
-
-/* Replays on every one of the 9 steps, so it stays short (audit X3): 200ms, 8px of travel. */
-.screen{display:none;animation:fade .2s ease;}
-.screen.active{display:block;}
-@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-
-.eyebrow{display:inline-block;background:var(--orange);color:#fff;border:var(--b);font-size:.72rem;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:18px;text-shadow:0 1px 1px rgba(0,0,0,.3);}
-h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:700;line-height:1.08;text-shadow:0 3px 16px rgba(0,0,0,.45);margin-bottom:14px;}
-.q-title{font-size:clamp(1.35rem,3.4vw,2rem);font-weight:700;line-height:1.16;margin-bottom:10px;text-shadow:0 2px 12px rgba(0,0,0,.4);}
-.q-hint{color:rgba(255,255,255,.8);font-size:.98rem;margin-bottom:20px;}
-.sub{color:rgba(255,255,255,.85);font-size:clamp(1.02rem,1.7vw,1.18rem);margin-bottom:28px;}
-.co{color:var(--orange);} .cb{color:var(--blue);} .cp{color:#e9b8e4;}
-
-/* option cards */
-.opts{display:flex;flex-direction:column;gap:12px;}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;font-family:inherit;
-  background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);
-  padding:16px 20px;font-size:1.02rem;font-weight:500;transition:transform .14s ease,box-shadow .14s ease,background .14s;}
-.opt.sel{background:var(--blue-darker);color:#fff;}
-.opt .dot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #000;background:#fff;}
-.opt.sel .dot{background:var(--orange);}
-.opt .box{flex:0 0 auto;width:24px;height:24px;border-radius:6px;border:2px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;}
-.opt.sel .box{background:var(--orange);}
-.opt .box::after{content:"✓";opacity:0;font-size:.9rem;}
-.opt.sel .box::after{opacity:1;}
-
-/* buttons */
-.btn{display:inline-block;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;color:#fff;
-  text-shadow:0 1px 1px rgba(0,0,0,.35);background:var(--orange);border:var(--b);border-radius:var(--rad);
-  padding:16px 36px;font-size:1.15rem;font-weight:700;box-shadow:var(--shadow);transition:transform .14s,box-shadow .14s;}
-.btn.blue{background:var(--blue-darker);} .btn.purple{background:var(--purple);}
-.btn.full{display:block;width:100%;}
-/* Hover, press and focus (audit X3). The lift is behind (hover:hover) so a tapped card on a phone does not
-   stay lifted, and it goes straight up 1px; the old diagonal lift was left over from the retired hard
-   shadows. These sit ABOVE .btn[disabled] so a disabled button never moves. */
-@media (hover:hover){ .btn:hover,.opt:hover{transform:translateY(-1px);} }
-.btn:active,.opt:active{transform:translateY(1px);}
-.btn:focus-visible,.opt:focus-visible,.back:focus-visible,.site-footer a:focus-visible,.consent a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
-.result-card .btn:focus-visible,.result-card button:focus-visible,.result-card a:focus-visible{outline-color:#000;}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--shadow);}
-.row{display:flex;gap:12px;align-items:center;margin-top:26px;flex-wrap:wrap;}
-.back{background:none;border:none;color:rgba(255,255,255,.7);font-family:inherit;font-size:.95rem;cursor:pointer;font-weight:500;padding:8px 4px;min-height:44px;}
-.back:hover{color:#fff;}
-
-.intro-note{margin-top:18px;font-size:.9rem;color:rgba(255,255,255,.62);}
-.intro-note b{color:var(--tan);font-weight:500;}
-
-/* fields */
-.field-label{display:block;font-weight:700;font-size:.95rem;margin:0 0 6px 2px;}
-.field-label .opt-tag{font-weight:400;color:rgba(255,255,255,.6);font-size:.85rem;}
-/* A line under a label saying why we ask (the phone). Pulled up under its label, same muted tone as .opt-tag. */
-.field-hint{font-size:.85rem;color:rgba(255,255,255,.7);margin:-4px 0 6px 2px;line-height:1.4;}
-.field{width:100%;font-family:inherit;font-size:1.05rem;padding:14px 16px;border:var(--b);border-radius:var(--rad);
-  background:#fff;color:#000;margin-bottom:16px;}
-.field::placeholder{color:#999;}
-textarea.field{min-height:120px;resize:vertical;line-height:1.5;}
-.phone-wrap{display:flex;align-items:stretch;margin-bottom:16px;}
-.phone-cc{display:flex;align-items:center;justify-content:center;background:#fff;border:var(--b);border-right:none;
-  border-radius:var(--rad) 0 0 var(--rad);padding:0 14px;font-weight:700;color:#000;font-size:1.05rem;white-space:nowrap;}
-.phone-wrap .field{margin-bottom:0;border-radius:0 var(--rad) var(--rad) 0;}
-/* international phone input (intl-tel-input) */
-.iti{display:block;width:100%;margin-bottom:16px;}
-.iti .field{width:100%;margin-bottom:0;color:#000;}
-/* unify: flag + dial code + number all read as one seamless field (no internal dividers or bg) */
-.iti__selected-country,
-.iti__selected-flag,
-.iti__selected-country-primary{background:transparent !important;border:none !important;border-radius:0 !important;}
-.iti__selected-country:hover,
-.iti__selected-flag:hover{background:transparent !important;}
-.iti__selected-dial-code{color:#000;background:transparent !important;}
-/* dropdown: rounded corners + search box styling, matching the inputs */
-.iti__dropdown-content{border-radius:var(--rad);overflow:hidden;border:2px solid #000;box-shadow:var(--shadow);}
-.iti__search-input{border:none;border-bottom:1px solid rgba(0,0,0,.12);padding:12px 14px;font-family:inherit;font-size:1rem;color:#000;}
-.iti__country-list{color:#000;}
-.err{color:#ffd9c9;background:rgba(0,0,0,.28);border-radius:10px;padding:8px 12px;font-size:.9rem;margin-bottom:14px;display:none;}
-.err.show{display:block;}
-/* A field that failed the check: orange border, so on a phone you can see WHICH of the five to fix. */
-.field.bad,.iti:has(.field.bad) .field{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange);}
-/* While a picked answer is advancing (220ms), a second tap cannot land on the next question. */
-#s-body.busy{pointer-events:none;}
-.send-fail{display:none;margin:14px 0 0;font-size:.95rem;color:#222;}
-.send-fail.show{display:block;}
-.send-fail button{font:inherit;font-weight:700;color:var(--purple-deep);background:none;border:none;text-decoration:underline;cursor:pointer;padding:4px 2px;}
-
-/* booking / final card */
-.result-card{background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);padding:34px 30px;text-align:left;}
-.result-flag{display:inline-block;background:var(--purple);color:#fff;border:2px solid #000;border-radius:999px;font-size:.72rem;
-  font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 15px;margin-bottom:14px;text-shadow:0 1px 1px rgba(0,0,0,.3);}
-.result-card h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;line-height:1.12;margin-bottom:10px;color:#000;}
-.result-card p{color:#222;font-size:1.02rem;margin-bottom:14px;}
-.result-card .btn{margin-top:6px;}
-
-@media (max-width:560px){
-  .result-card,.shell{padding-left:16px;padding-right:16px;}
-  .result-card{padding:26px 22px;}
-}
-
-/* "By continuing you agree to the Privacy Policy", under Continue on the contact step only (audit X2). */
-.consent{display:none;margin-top:12px;font-size:.82rem;color:rgba(255,255,255,.65);}
-.consent.show{display:block;}
-.consent a{color:#fff;text-decoration:underline;}
-
-/* Privacy / Terms row (audit X2): this page collects a minor's details. One slim line so it does not pull the centered step off
-   center. BLUE since 2026-11-20 (Anthony: "make the academy application blue footer, not purple"): --blue-darker, the blue white text
-   may sit on (CLAUDE.md §8). */
-/* ...and the SAME blue as the header (his next message: "make sure the footer blue of the application matches the header blue"):
-   --blue-deep, like .topbar. */
-.site-footer{background:var(--blue-deep);border-top:var(--b);padding:10px 12px;text-align:center;
-  font-size:.8rem;color:rgba(255,255,255,.75);}
-.site-footer a{color:#fff;text-decoration:underline;}
-
-/* ON A COMPUTER, EVERY STEP FITS WITHOUT SCROLLING (Anthony, 2026-11-20: "make it to where like the application doesn't need to
-   scroll on desktop where all fits nicely"). Measured before: on a 1366x657 laptop window 7 of the 11 screens scrolled (the contact
-   step by 295px, the checklist by 355px). A computer is wide, so the page uses the width: a slimmer header, a wider step, the
-   contact fields and every list of answers two to a row (an odd last answer takes the full row). Phones keep the one column. */
-@media (min-width:761px){
-  .topbar{min-height:58px;padding:10px 16px;} .topbar img{height:34px;}
-  .progress-wrap,.stage{max-width:880px;} .progress-wrap{padding-top:12px;} .progress-row{margin-bottom:6px;}
-  .shell{padding:14px 18px 18px;}
-  .q-hint{margin-bottom:16px;}
-  .row{margin-top:18px;}
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .opts > .opt:last-child:nth-child(odd){grid-column:1 / -1;}
-  .opt{padding:13px 18px;line-height:1.35;}
-  #s-body.fgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;}
-  .fcell .field-label{display:inline-block;}
-  .fcell .field-hint{display:inline-block;margin:0 0 6px 8px;}
-  .result-card{padding:28px 30px;}
-}
-/* a short window (a laptop with the browser's bars): a little tighter still */
-@media (min-width:761px) and (max-height:720px){
-  .q-title{font-size:1.65rem;margin-bottom:6px;} .q-hint{font-size:.94rem;margin-bottom:12px;}
-  .opt{padding:11px 16px;} .opts{gap:10px;}
-  .field{padding:11px 14px;margin-bottom:12px;} .iti{margin-bottom:12px;}
-  textarea.field{min-height:100px;}
-  .result-card{padding:22px 26px;} .result-card p{margin-bottom:10px;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .screen{animation:none;}
-  html{scroll-behavior:auto;}
-  .progress-fill{transition:none;}
-}
-</style>
+<script>
+/* the new look (2026-12-08): the stadium behind the page is in daylight from 6:30 to 19:00 on the visitor's own clock, floodlit otherwise */
+(function(){ var d = new Date(), h = d.getHours() + d.getMinutes() / 60, q = /[?&]sky=(day|night)/.exec(location.search);
+  if (q ? q[1] === 'night' : (h < 6.5 || h >= 19)) document.documentElement.classList.add('night'); })();
+</script>
+<link rel="stylesheet" href="assets/newlook/base.css">
+<link rel="stylesheet" href="assets/newlook/application.css">
   <script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/coaching-application.html">
 <meta property="og:type" content="website">
@@ -214,10 +38,10 @@ textarea.field{min-height:120px;resize:vertical;line-height:1.5;}
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"></div>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="site">
 
-  <div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
+  <div class="topbar"><a href="index.html"><img src="assets/newlook/logo.png" alt="RDM" width="52" height="52"></a></div>
 
   <div class="progress-wrap hide" id="progress">
     <div class="progress-row"><span id="pstep"></span><span id="ppct"></span></div>

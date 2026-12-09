@@ -176,6 +176,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
   .vf-play:hover,.vf-play:active{transform:translate(-50%,-50%);}
 }
 </style>
+<script>
+/* the new look (2026-12-08): the stadium behind the page is in daylight from 6:30 to 19:00 on the visitor's own clock, floodlit otherwise */
+(function(){ var d = new Date(), h = d.getHours() + d.getMinutes() / 60, q = /[?&]sky=(day|night)/.exec(location.search);
+  if (q ? q[1] === 'night' : (h < 6.5 || h >= 19)) document.documentElement.classList.add('night'); })();
+</script>
+<link rel="stylesheet" href="assets/newlook/base.css">
+<link rel="stylesheet" href="assets/newlook/site.css">
   <script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/precall-guide.html">
 <meta property="og:type" content="website">
@@ -193,18 +200,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"></div>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="site">
-  <div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
+  <div class="topbar"><a href="index.html"><img src="assets/newlook/logo.png" width="48" height="48" alt="RDM"></a></div>
   <div class="shell">
     <div class="wrap">
 
+      <div class="page-head">
       <span class="eyebrow">Before our next call</span>
       <h1>Watch this <span class="co">together.</span></h1>
       <p class="sub" id="when" style="margin-bottom:10px;" hidden></p>
       <p class="sub">On our last call we talked about where your drumming is and where you want to go. Next time, I'll lay out exactly what I'd do. This page is so you both know who I am first.</p>
 
-      <div class="parent-box" style="margin-top:22px;">
+
+      </div>      <div class="parent-box" style="margin-top:22px;">
         <h3>A note for parents</h3>
         <p>Hi, I'm Anthony Steller. I coach snare drummers going for DCI, WGI and college drumlines, and I've had students make world class drumlines. On our call I'll walk you both through what working together looks like and what it costs, and you can ask me anything.</p>
       </div>

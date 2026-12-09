@@ -51,19 +51,28 @@ footer{text-align:center;padding:10px 12px;font-size:.8rem;color:rgba(255,255,25
   background:var(--purple);border-top:var(--b);}
 footer a{color:#fff;}
 </style>
+<script>
+/* the new look (2026-12-08): the stadium behind the page is in daylight from 6:30 to 19:00 on the visitor's own clock, floodlit otherwise */
+(function(){ var d = new Date(), h = d.getHours() + d.getMinutes() / 60, q = /[?&]sky=(day|night)/.exec(location.search);
+  if (q ? q[1] === 'night' : (h < 6.5 || h >= 19)) document.documentElement.classList.add('night'); })();
+</script>
+<link rel="stylesheet" href="assets/newlook/base.css">
+<link rel="stylesheet" href="assets/newlook/site.css">
 <script src="analytics.js"></script>
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"></div>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="site">
-  <div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
+  <div class="topbar"><a href="index.html"><img src="assets/newlook/logo.png" width="48" height="48" alt="RDM"></a></div>
   <main>
     <div class="wrap">
+      <div class="page-head">
       <span class="eyebrow">Free training</span>
       <!-- Headline repeats the quiz button they just tapped, so the page they land on is the one they
            asked for (2026-10-14 audit F7). 21 minutes = the video's real length (1262s). -->
       <h1 class="t-title">First, watch the training.</h1>
       <p class="t-sub">21 minutes, from Anthony.</p>
+      </div>
       <div class="video">
         <iframe src="https://www.youtube.com/embed/frtsmNH29Lc?rel=0&modestbranding=1" title="RDM free training"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

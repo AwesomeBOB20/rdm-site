@@ -1,0 +1,137 @@
+/* THE NEW LOOK ON THE REST OF THE SITE (2026-12-08): book, booked, precall-guide, training, thank-you-book, thank-you-lessons,
+   privacy-policy, terms, delete-account. Each of those pages keeps its own <style> for its layout; this file loads AFTER it (with
+   base.css) and re-skins the shared pieces in the app's look: the blurred stadium behind the page, the scoreboard bars top and
+   bottom, headlines on scoreboard plates, every coloured button and band a painted flat, every card a tan flat.
+   The skin properties carry !important on purpose: the pages' own rules use the `background` shorthand at higher specificity
+   (.btn.blue, .panel--blue ...), and a skin that loses to them is no skin. Colours are chosen with --c, which no page sets. */
+
+html { background-color: #10161a; }
+html body { background: transparent !important; }
+.shell { background: none !important; }
+
+/* ---------- the bars: the scoreboard's face ---------- */
+.topbar, nav, .site-footer, .site > footer, .mobile-buybar, body > div.foot {
+  background-color: #050607 !important; background-image: var(--sb-dots) !important; background-size: 6px 6px !important; }
+.topbar, nav { border-bottom: 2px solid #000 !important; box-shadow: 0 3px 0 rgba(0, 0, 0, .35) !important; }
+.topbar { min-height: 0 !important; padding: 8px 14px !important; }
+.topbar img { width: 48px; height: 48px !important; display: block; }
+nav { padding: 8px 14px !important; }
+.nav-logo { width: 44px !important; height: 44px !important; }
+@media (min-width: 760px) { nav { padding: 8px max(14px, calc((100% - 1012px) / 2)) !important; } }
+.site-footer, .site > footer, .mobile-buybar, body > div.foot { border-top: 2px solid #000 !important; box-shadow: none !important; }
+.site-footer { padding: 26px 14px 30px !important; }
+.site-footer .foot-pill { display: block; max-width: none; margin: 0 auto; padding: 0; color: var(--led-cream); background: none !important; border: 0 !important; box-shadow: none !important; font-size: .92rem; }
+.site-footer .foot-pill b, .site-footer .foot-pill a { color: #fff; }
+.site-footer .foot-social { margin: 16px 0; }
+body > div.foot { width: 100%; margin: 0; padding: 18px 20px 22px !important; color: var(--led-cream) !important; }
+body > div.foot a { color: #fff !important; }
+body > div.foot a:focus-visible { outline-color: #fff; }
+
+/* ---------- every coloured key and band: the painted flat ---------- */
+.btn, .nav-cta, .nav-links a, .foot-btn, .mb-btn, .clip-btn, .vf-play, .chip, .faq-icon, .badge, .parent-box, .panel--blue, .panel--purple, .cardhead {
+  border: 2px solid #000 !important; color: #fff !important; text-shadow: none !important;
+  background-color: var(--c, var(--orange)) !important; background-image: var(--sk-hi), var(--sk-noise) !important;
+  background-size: 100% 100%, 140px 140px !important; background-repeat: no-repeat, repeat !important;
+  outline: var(--line) !important; outline-offset: var(--line-in) !important; box-shadow: var(--sk-lip) !important; filter: none !important; }
+.btn, .nav-cta, .nav-links a, .foot-btn, .mb-btn, .clip-btn, .parent-box, .panel--blue, .panel--purple { border-radius: var(--r) !important; }
+.nav-links a, .nav-cta, .foot-btn, .mb-btn, .chip, .badge, .faq-icon { box-shadow: var(--sk-lip-sm) !important; }
+/* white on orange passes only as large text, so the orange keys are lettered at 18.7px bold or more */
+.btn, .nav-cta, .mb-btn { font-weight: 700 !important; font-size: max(1.17rem, 1em) !important; letter-spacing: .02em; }
+.nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px !important; }
+.nav-links a { --c: var(--blue-darker); font-size: .95rem !important; padding: 8px 16px !important; }
+.btn.blue, .clip-btn, .faq-icon, .badge { --c: var(--blue-darker); }
+.btn.purple { --c: var(--purple); }
+.foot-ig { --c: #c13584; } .foot-yt { --c: #d40000; } .foot-fb { --c: #3b5998; }
+.vf-play--purple { --c: var(--purple); } .vf-play--teal { --c: var(--blue-darker); } .vf-play--orange { --c: var(--orange); }
+.vf-play { border-radius: 50% !important; }
+.chip { --c: var(--purple); border-radius: 8px !important; }
+.badge { border-radius: 8px !important; }
+.faq-icon { border-radius: 8px !important; outline: 0 !important; font-weight: 700 !important; }
+.parent-box { --c: var(--blue-darker); }
+.panel--blue { --c: var(--blue-darker); } .panel--purple { --c: var(--purple); }
+.cardhead--purple { --c: var(--purple); } .cardhead--teal { --c: var(--blue-darker); } .cardhead--orange { --c: var(--orange); }
+/* the keyboard ring: white then black round the flat (the white frame line already uses the outline) */
+.btn:focus-visible, .nav-cta:focus-visible, .nav-links a:focus-visible, .foot-btn:focus-visible, .clip-btn:focus-visible, .vf-play:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000, var(--sk-lip) !important; }
+/* the press: the app's Spring (96% the moment a finger lands, back a hair past 100%) */
+.btn, .nav-cta, .foot-btn, .clip-btn { transition: scale .42s cubic-bezier(.3, 1.7, .5, 1), transform .14s ease !important; touch-action: manipulation; }
+.btn:active, .nav-cta:active, .foot-btn:active, .clip-btn:active, .mobile-buybar:active .mb-btn { scale: .96; transform: none !important; transition: scale .08s cubic-bezier(.2, 0, 0, 1) !important; }
+@media (prefers-reduced-motion: reduce) { .btn, .nav-cta, .foot-btn, .clip-btn, .mb-btn { transition: none !important; scale: none !important; } }
+
+/* ---------- every card: the tan flat ---------- */
+.card, .panel--tan, .doc, .faq-item, p.foot {
+  border: 2px solid #000 !important; border-radius: var(--r) !important; color: var(--ink);
+  background: var(--sk-noise-dk) 0 0 / 140px 140px, var(--paper) !important; box-shadow: var(--sk-lip-sm) !important; }
+.panel--tan, .doc { box-shadow: var(--sk-lip) !important; }
+/* a coloured head inside a card is its own small flat, standing in from the card's edge like the app's bands */
+.cardhead { margin: 8px 8px 0; border-radius: 8px !important; box-shadow: var(--sk-lip-sm) !important; }
+.cardhead .steptag { color: #fff; background: #050607 !important; border-color: #000 !important; border-radius: 6px !important; }
+.cardhead h2 { text-shadow: none !important; }
+p.foot { border-radius: var(--r) !important; }
+
+/* ---------- a headline: the scoreboard plate ---------- */
+.board, .page-head, .hero-copy, .final, .faq > h2, .stat {
+  border: 2px solid #000 !important; border-radius: var(--r) !important; color: #fff;
+  background-color: #050607 !important; background-image: var(--sb-dots) !important; background-size: 6px 6px !important;
+  box-shadow: var(--sb-frame), var(--sk-lip) !important; }
+.stat { box-shadow: var(--sb-frame), var(--sk-lip-sm) !important; }
+.page-head { margin: 0 0 18px; padding: 22px 18px 20px; }
+.page-head .eyebrow, .hero-copy .eyebrow { display: inline-block; margin: 0 0 10px !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; text-shadow: none !important; color: var(--led-orange) !important; font-size: .84rem !important; letter-spacing: .2em !important; }
+.page-head h1, .hero-copy h1, .final h2, .faq > h2 { text-shadow: none !important; }
+.page-head h1 { margin-bottom: 0 !important; }
+.page-head .sub, .page-head .t-sub { margin: 12px 0 0 !important; color: var(--led-cream) !important; }
+.page-head .sub[hidden] { display: none; }
+.board .co, .page-head .co, .hero-copy .o, .final .o { color: var(--led-orange) !important; }
+.board .cb, .page-head .cb, .hero-copy .t { color: var(--led-blue) !important; }
+@media (min-width: 760px) { .page-head { padding: 28px 30px 26px; } }
+
+/* ---------- the big screen: every video ---------- */
+.video-frame, .video { border: 2px solid #000 !important; border-radius: var(--r) !important; background: #000 !important;
+  box-shadow: inset 0 0 0 3px #1d2024, var(--sk-lip) !important; }
+
+/* ---------- the phone's bottom bar ---------- */
+.mobile-buybar { box-shadow: none !important; }
+.mb-price > span { color: var(--led-cream) !important; }
+.mb-btn { padding: 8px 16px !important; }
+
+/* ---------- precall-guide.html and booked.html ---------- */
+.steps .n { border: 2px solid #000; background: var(--purple) var(--sk-noise) 0 0 / 140px 140px; box-shadow: 0 2px 0 #06090b; text-shadow: none !important; }
+.checks .ck { color: var(--purple-deep, #792671); }
+.parent-box h3, .parent-box p { color: #fff; }
+
+/* ---------- book.html ---------- */
+.hero-copy { padding: 24px 20px 22px; }
+.hero-copy .price, .hero-copy h1 { text-shadow: none !important; }
+.hero-copy .price small { color: var(--led-cream) !important; }
+.hero-copy .trust span { color: #fff; }
+.hero-copy .trust span::before { color: var(--led-blue); }
+.stat b { color: var(--led-blue) !important; }
+.stat span { color: var(--led-cream) !important; }
+.panel--purple .step { background: rgba(0, 0, 0, .24) !important; border-radius: 10px !important; }
+.step .n { text-shadow: none !important; }
+.panel--purple .step .n { color: var(--led-orange) !important; border: 2px solid #000 !important; background: #050607 var(--sb-dots) 0 0 / 6px 6px !important; box-shadow: 0 2px 0 #06090b !important; }
+.faq > h2 { display: block; padding: 18px 16px; }
+.faq-q { color: var(--ink) !important; }
+.faq-a-in { color: var(--ink) !important; }
+.final { max-width: 860px; margin: 26px auto 44px; padding: 26px 18px 24px !important; }
+.final .microtrust { color: var(--led-cream) !important; }
+@media (min-width: 821px) { .hero-copy { padding: 30px 28px 28px; } }
+
+/* ---------- thank-you-book.html and thank-you-lessons.html ---------- */
+.card .step { background: #fffdf5 !important; box-shadow: 0 2px 0 #06090b; border-radius: 10px !important; }
+.card .step .n { color: #fff; background: var(--purple) var(--sk-noise) 0 0 / 140px 140px; box-shadow: 0 2px 0 #06090b; }
+.meetset { background: #fffdf5 !important; border-radius: 10px !important; box-shadow: 0 2px 0 #06090b; }
+.meetset li b { color: var(--ink) !important; }
+.card .btn.full { margin-top: 14px; }
+
+/* ---------- privacy-policy.html, terms.html, delete-account.html ---------- */
+.doc .back { color: var(--blue-darker) !important; font-weight: 700; }
+.doc .back:hover { color: var(--ink) !important; }
+.doc .back:focus-visible { outline-color: #000; }
+
+/* ---------- training.html ---------- */
+.site > footer { color: var(--led-cream) !important; }
+.site > footer a { color: #fff !important; }
+.wrap > .page-head { text-align: center; }
+.video + .btn { --c: var(--purple); }

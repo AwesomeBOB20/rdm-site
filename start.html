@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RDM Playalongs: The Practice Tool That Gets Your Hands Clean</title>
-<link rel="stylesheet" href="assets/logos/badges.css">
 <meta name="description" content="1,000+ looping exercises, a sight-reading lab, a grid generator, a music writer and an advanced marching metronome in one app. Stop guessing if you're clean. Start your $1 trial.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -12,418 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   RDM PLAYALONGS — /start sales page (rebuilt off Webflow)
-   Same brand identity as the rest of rdm-site. Self-contained.
-   CTA target = TRIAL_URL (one line at the bottom to change at deploy).
-   ============================================================ */
-:root{
-  --purple:#96318d; --purple-deep:#792671;
-  /* --blue = the APP's Playalongs blue (#058890, rdm-app-react --blue-deep), so the page and the app match
-     (Anthony, 2026-10-01). It only ever colours text and checkmarks here. White text on a blue fill stays on
-     --blue-darker #047078, the CLAUDE.md 8 readability rule. */
-  --blue:#058890; --blue-deep:#058890; --blue-darker:#047078;
-  --orange:#d35400; --orange-deep:#d35400;
-  --tan:#fff0d3; --ink:#000; --dark:#0c0810;
-  --b:2px solid #000;   /* 2px everywhere, matching the app (Anthony, 2026-10-01) */ --rad:20px; --shadow:0 6px 18px rgba(0,0,0,.35);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{overscroll-behavior:none;scroll-behavior:smooth;scroll-padding-top:88px;}
-body{font-family:Ubuntu,Helvetica,Arial,sans-serif;background:var(--purple);color:#fff;line-height:1.6;
-  min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-img{max-width:100%;height:auto;display:block;}
-.bg-fx{position:fixed;inset:0;bottom:auto;height:100vh;z-index:0;pointer-events:none;
-  background:linear-gradient(rgba(18,4,18,.5),rgba(18,4,18,.7)),url('Background%203.png') center/cover no-repeat;background-color:var(--purple);}
-.site{position:relative;z-index:1;}
-
-/* top bar */
-.topbar{display:flex;align-items:center;justify-content:center;padding:16px;border-bottom:var(--b);background:var(--purple);}
-.topbar img{height:38px;}
-
-/* sticky nav (unified with landing.html / academy-vsl) */
-/* THREE COLUMNS, NOT space-between (Anthony, 2026-10-01: "center the buttons on the header"). With
-   space-between the links sat halfway between a 40px logo and a 150px trial button, i.e. left of centre.
-   1fr | auto | 1fr puts them on the page's true centre whatever the two ends measure. The trial button
-   is pinned to column 3 so it stays right on phones, where the links are display:none. */
-nav{position:sticky;top:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;
-  padding:12px 22px;background:var(--purple);border-bottom:var(--b);}
-nav > a:first-child{justify-self:start;}
-.nav-logo{height:40px;display:block;}
-.nav-links{display:flex;gap:12px;align-items:center;}
-.nav-links a{background:var(--blue-darker);color:#fff;text-decoration:none;text-align:center;
-  border:var(--b);border-radius:20px;padding:9px 18px;font-size:.86rem;font-weight:700;
-  text-shadow:0 1px 1px rgba(0,0,0,.3);transition:transform .14s,filter .2s;}
-.nav-cta{grid-column:3;justify-self:end;background:var(--orange);color:#fff;border:var(--b);border-radius:20px;text-align:center;
-  padding:10px 22px;font-weight:700;font-size:.9rem;text-decoration:none;text-shadow:0 1px 1px rgba(0,0,0,.3);
-  transition:transform .14s,filter .2s;}
-
-/* about the coach (unified with landing.html) */
-.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:stretch;margin-top:10px;text-align:left;}
-.about-photo{position:relative;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);overflow:hidden;min-height:340px;}
-.about-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.35) contrast(1.04);}
-.about-photo::after{content:"";position:absolute;inset:0;background:var(--purple);mix-blend-mode:color;opacity:.72;pointer-events:none;}
-.about-card{padding:34px 32px;}
-.about-card .eyebrow{margin-bottom:14px;}
-.about-card h2{margin-bottom:16px;color:#000;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;line-height:1.15;text-shadow:none;}
-.about-card p{color:#333;margin-bottom:13px;font-size:1.02rem;}
-.creds{list-style:none;margin:2px 0 16px;display:grid;gap:7px;padding:0;}
-.creds li{position:relative;padding-left:26px;color:#333;font-size:.96rem;line-height:1.34;}
-.creds li::before{content:"\2605";position:absolute;left:0;top:1px;color:var(--orange);font-size:.95rem;}
-.creds li b{color:#000;}
-.about-card p.creds-cap{color:#000;font-weight:700;background:rgba(211, 84, 0,.12);border-left:2px solid var(--orange);padding:11px 14px;border-radius:8px;margin-bottom:16px;}
-.about-sign{margin-top:10px;font-weight:700;color:var(--purple);font-size:1.05rem;}
-.about-sign span{display:block;font-weight:500;color:#5b5563;font-size:.9rem;}
-
-/* layout */
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px;}
-section{position:relative;padding:44px 0;}   /* match landing.html .pad — the spacing above each eyebrow */
-.center{text-align:center;}
-.eyebrow{display:inline-block;background:rgba(0,0,0,.45);color:#fff;border:var(--b);font-size:.74rem;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-bottom:20px;}
-/* section eyebrows are all .45 dark (unified with landing + academy-vsl); .blue/.purple are no-ops so existing markup still works */
-/* HERO eyebrow = the product's brand color, matching landing (orange) / academy (purple). Playalongs = blue #06aeb9. */
-.hero-eyebrow{display:inline-block;background:var(--blue-darker);color:#fff;border:var(--b);font-size:.78rem;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:999px;margin-bottom:26px;text-shadow:0 1px 1px rgba(0,0,0,.3);}
-h1{font-size:clamp(2.4rem,6.4vw,4.6rem);font-weight:700;line-height:1.05;letter-spacing:-.5px;text-shadow:0 3px 18px rgba(0,0,0,.5);margin-bottom:18px;text-wrap:balance;}
-h2{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:700;line-height:1.12;margin-bottom:12px;text-shadow:0 2px 12px rgba(0,0,0,.45);text-wrap:balance;}
-h3{font-size:1.25rem;font-weight:700;line-height:1.2;margin-bottom:8px;}
-.lead{color:rgba(255,255,255,.9);font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:500;margin-bottom:10px;}
-.sub{color:rgba(255,255,255,.82);font-size:clamp(1rem,1.6vw,1.15rem);max-width:640px;margin:0 auto 26px;}
-.sub.left{margin-left:0;}
-.co{color:var(--orange);} .cb{color:var(--blue);} .cp{color:#e9b8e4;}
-
-/* buttons */
-.btn{display:inline-block;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;color:#fff;
-  text-shadow:0 1px 1px rgba(0,0,0,.35);background:var(--orange);border:var(--b);border-radius:var(--rad);
-  padding:17px 34px;font-size:1.12rem;font-weight:700;box-shadow:var(--shadow);transition:transform .14s,box-shadow .14s;}
-.btn.big{padding:20px 42px;font-size:1.22rem;}
-.cta-note{margin-top:14px;font-size:.95rem;color:rgba(255,255,255,.75);}
-.ticks{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin:18px 0 0;padding:0;}
-.ticks li{font-weight:600;font-size:.95rem;color:#fff;}
-.ticks li::before{content:"✓ ";color:var(--blue);font-weight:800;}
-
-/* hero */
-.hero{padding:60px 0 54px;}
-.hero .btn{margin-top:10px;}
-
-/* logo strips — circled colored badges (matches landing.html) */
-.proofband{border-top:var(--b);border-bottom:var(--b);background:rgba(0,0,0,.30);}
-.proof-title{text-align:center;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:24px;}
-.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,20px);}
-/* .logo-badge itself lives in assets/logos/badges.css (one definition for every RDM page). */
-.proof-note{text-align:center;color:rgba(255,255,255,.72);font-size:.95rem;max-width:640px;margin:24px auto 0;}
-.proof-sub{text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:32px 0 18px;}
-
-/* feature grid */
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-/* five tool cards: three on the top row, the last two centred under them */
-.tools5{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;}
-.tools5>.card{flex:0 1 calc((100% - 36px) / 3);min-width:0;}
-.card{background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);padding:26px 24px;}
-.card h3{color:#000;}
-.card p{color:#332b38;font-size:1.02rem;}
-.card ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;}
-.card ul li{position:relative;padding-left:26px;color:#231d29;font-weight:500;font-size:.98rem;}
-.card ul li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800;}
-/* each tool's own app icon, big, beside its title (Anthony, 2026-11-30): the tool's colour, 2px black, the app's look */
-.toolhead{display:flex;align-items:center;gap:14px;}
-.toolicon{flex:0 0 auto;width:56px;height:56px;border:2px solid #000;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
-.toolicon svg{width:34px;height:34px;}
-.toolcard .toolsub{color:var(--orange-deep);font-weight:700;font-size:.95rem;margin-bottom:8px;}
-.bignote{background:var(--blue-darker);color:#fff;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);
-  padding:22px 24px;font-size:1.08rem;font-weight:500;max-width:820px;margin:0 auto 32px;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.3);}
-
-/* testimonials */
-.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-.quote{background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);padding:22px 22px;}
-.quote p{color:#231d29;font-size:1.05rem;font-weight:500;font-style:italic;}
-.quote .who{margin-top:12px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--purple-deep);font-style:normal;}
-
-/* comparison table (two-column, circle-badge icons — matches Playalongs original) */
-.cmp{background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);
-  padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,54px);}
-.cmp-h{font-size:clamp(1.25rem,2.3vw,1.85rem);font-weight:700;color:#000;line-height:1.15;
-  padding-bottom:14px;margin-bottom:4px;border-bottom:2px solid rgba(0,0,0,.18);}
-.cmp-item{display:flex;gap:14px;align-items:flex-start;padding:18px 0;}
-.cmp-item + .cmp-item{border-top:2px solid rgba(0,0,0,.10);}
-.cmp-item p{color:#3a323f;font-size:.98rem;line-height:1.5;}
-.cmp-item p b{color:#000;font-weight:700;}
-.cmp-ic{flex:0 0 auto;width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;
-  font-size:1rem;font-weight:800;line-height:1;margin-top:1px;}
-.cmp-ic.x{background:transparent;border:2px solid #1a1320;color:#1a1320;}
-.cmp-ic.c{background:var(--blue-darker);border:2px solid #000;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);}
-.cmp-top{grid-column:1/-1;text-align:center;margin-bottom:8px;}
-.cmp-title{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:700;color:#000;line-height:1.1;margin-bottom:12px;text-shadow:none;text-wrap:balance;}
-.cmp-sub{color:#4a4350;font-size:clamp(1rem,1.6vw,1.15rem);max-width:700px;margin:0 auto;line-height:1.5;}
-/* card-safe brand text colors (the page .cb/.cp/.co are light variants for dark bg) */
-.cmp .c-teal{color:var(--blue);} .cmp .c-purple{color:var(--purple);} .cmp .c-orange{color:var(--orange-deep);}
-
-/* faq — animated accordion (matches landing.html: smooth max-height, teal + rotates to ×) */
-.faq{max-width:820px;margin:0 auto;}
-.faq-list{margin-top:26px;display:flex;flex-direction:column;gap:14px;}
-.faq-item{overflow:hidden;padding:0;}
-.faq-q{width:100%;text-align:left;background:none;border:none;color:#000;cursor:pointer;
-  padding:20px 24px;font-size:1.05rem;font-weight:700;font-family:inherit;
-  display:flex;justify-content:space-between;align-items:center;gap:16px;}
-.faq-icon{flex:0 0 auto;width:30px;height:30px;border-radius:999px;background:var(--blue-darker);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:400;line-height:1;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s,background .2s;}
-.faq-item.open .faq-icon{transform:rotate(45deg);}
-/* Closed answers are visibility:hidden so screen readers skip them (audit F10). On close the visibility
-   change waits .3s, until the max-height collapse has finished, so the animation is unchanged. */
-.faq-a{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .3s ease,visibility 0s linear .3s;}
-.faq-item.open .faq-a{visibility:visible;transition:max-height .3s ease,visibility 0s;}
-.faq-a-in{padding:0 24px 22px;color:#333;font-size:.98rem;}
-
-/* alt / method link */
-.altline{text-align:center;margin-top:26px;}
-.altline a{color:#f0d3ec;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
-.altline a:hover{color:#fff;}
-
-/* Device shots at the head of each tool card. Real captures of the shipping app inside its own nav
-   chrome, framed in a laptop and a phone, so a visitor can see it runs on both before they pay.
-   Rebuilt by dev-harness/toolframe.html + appshot2.cjs + frames.py; see index.html for why. */
-.toolshot{display:block;width:100%;height:auto;margin:0 0 14px;}
-
-/* video placeholder */
-/* The Playalongs testimonial video (Anthony, 2026-09-16). It sits at the head of the testimonials
-   section, above the written quotes, because hearing a drummer say it beats reading it. */
-.vidframe{position:relative;max-width:820px;margin:0 auto 30px;aspect-ratio:16/9;background:#000;
-  border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);overflow:hidden;}
-.vidframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-/* 2026-09-26: the five-student Playalongs testimonial, self-hosted (720p ~18 MB) with his thumbnail as the
-   cover. The player is only created on click, so nobody downloads the video without pressing play.
-   Play button: orange, centred (his call, 2026-09-26). contain, never cover: the cover is captioned. */
-.vf-poster{cursor:pointer;container-type:inline-size;}
-/* cover, not contain (2026-10-01): the frame is 16:9 INCLUDING its border, so the space inside is a hair
-   wider than 16:9 and contain left a dark strip down each side that read as a thicker left/right border. */
-.vf-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0c0810;}
-.vidframe video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:cover;
-  /* ROUNDED WHILE PLAYING (Anthony, 2026-10-05: "why the corners of the video are not rounded like the frame
-     is"). The frame's overflow:hidden + border-radius clips the poster, but a PLAYING video on Android Chrome
-     is handed to the phone's video layer, which ignores an ancestor's rounded clip and paints square corners
-     past the border. A clip on the video ITSELF is honoured by that layer. Radius = the frame's minus its
-     2px border, so the curve sits exactly inside the border. */
-  border-radius:calc(var(--rad) - 2px);clip-path:inset(0 round calc(var(--rad) - 2px));}
-/* FULL SCREEN SHOWS THE WHOLE PICTURE (same report: "when I full screen the video on my phone some of the
-   video gets cropped out like the tops and the bottoms"). cover is right INSIDE the frame (it hides a hair
-   of dark strip down each side, see above), but in full screen the video is the whole screen, a 20:9 phone,
-   and cover then cuts the top and bottom off a 16:9 picture. contain letterboxes instead, and the rounded
-   clip comes off so the corners of the screen are not cut. */
-.vidframe video:fullscreen{object-fit:contain;border-radius:0;clip-path:none;}
-.vidframe video:-webkit-full-screen{object-fit:contain;border-radius:0;clip-path:none;}
-/* The play button scales WITH the cover (shadow included; the border is a flat 2px like every other border, 2026-10-01) (cqw = % of the cover's width), so it looks
-   identical at every size: the phone-view proportions he picked (2026-09-26), 16% wide. Orange, centred. */
-.vf-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16%;aspect-ratio:1;border-radius:50%;
-  background:var(--orange);border:2px solid #000;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;
-  justify-content:center;transition:transform .14s;padding:0;}
-.vf-play span{display:block;width:32%;height:38%;margin-left:9%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);}
-.videobox{max-width:820px;margin:0 auto;aspect-ratio:16/9;background:rgba(0,0,0,.35);border:var(--b);border-radius:var(--rad);
-  box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;text-align:center;color:rgba(255,255,255,.7);font-weight:600;}
-
-/* pricing card */
-.pricecard{max-width:420px;margin:0 auto;background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);padding:30px 28px;text-align:center;}
-.pricecard .price{font-size:1.6rem;font-weight:700;color:var(--purple-deep);margin:6px 0 4px;}
-.pricecard .small{color:#5b5563;font-size:.92rem;margin-bottom:18px;}
-
-/* footer (matches the Playalongs landing footer: white pills + colored social buttons) */
-/* Footer sits on --dark, NOT --purple. This page's BODY is --purple, so a purple footer was the same
-   colour as the page behind it — the band disappeared and left the white pills and social buttons
-   floating with nothing under them (Anthony, 2026-07-30: "the footer is like hidden"). The other
-   funnel pages have dark bodies, which is why purple reads fine there and nobody caught it here.
-   start.html has the same purple-on-purple body and is fixed the same way. */
-/* ⚠️ --purple-deep, NOT --dark and NOT --purple (Anthony, 2026-09-11: "the bottom footer the background
-   is black but that's not what it should be").
-
-   Both previous values were wrong in opposite directions, and the history explains why. It started as
-   --purple, the same colour as the body, so the band vanished and left the white pills floating on
-   nothing ("the footer is like hidden", 2026-07-30). The fix swapped it to --dark, which is #0c0810 and
-   reads as a black slab bolted to the bottom of a purple page. --purple-deep is the brand's own darker
-   purple: dark enough to separate from the body, still part of the page.
-
-   academy-vsl.html was still on the original --purple and had never been fixed at all, which is why the
-   funnel had two different footers. All four pages use this one value now. */
-.site-footer{background:var(--purple-deep);border-top:var(--b);padding:48px 22px;text-align:center;}
-.foot-pill{display:inline-block;max-width:92%;box-sizing:border-box;background:#fff;color:#1a1a1a;
-  border:var(--b);border-radius:999px;padding:11px 24px;font-size:.95rem;line-height:1.5;
-  overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(0,0,0,.35);}
-.foot-pill b{font-weight:700;}
-.foot-pill a{color:#7a1fb0;font-weight:700;text-decoration:underline;}
-.foot-social{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0;}
-.foot-btn{display:inline-block;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;
-  border:var(--b);border-radius:999px;padding:11px 26px;box-shadow:0 6px 18px rgba(0,0,0,.35);
-  text-shadow:0 1px 1px rgba(0,0,0,.3);transition:transform .14s,filter .2s;}
-.foot-ig{background:#c13584;} .foot-yt{background:#ff0000;} .foot-fb{background:#3b5998;}
-
-/* sticky mobile CTA bar (copied from landing.html — persistent trial button on phones) */
-.mobile-buybar{display:none;text-decoration:none;transition:transform .25s ease;}
-.mobile-buybar.hide{transform:translateY(130%);}
-
-@media (max-width:680px){
-  .mobile-buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:200;
-    align-items:center;justify-content:space-between;gap:12px;
-    padding:10px 14px;background:var(--purple);border-top:var(--b);box-shadow:0 -6px 18px rgba(0,0,0,.35);}
-  .mb-price{display:flex;flex-direction:column;line-height:1.15;}
-  .mb-price b{font-size:1rem;color:#fff;font-weight:700;}   /* never tan text (audit X11); the 700 carries it */
-  .mb-price>span{font-size:.7rem;color:rgba(255,255,255,.65);}
-  .mb-btn{background:var(--orange);color:#fff;border:var(--b);border-radius:14px;
-    padding:11px 18px;font-weight:700;font-size:.95rem;white-space:nowrap;
-    text-shadow:0 1px 1px rgba(0,0,0,.3);box-shadow:0 6px 18px rgba(0,0,0,.35);}
-}
-
-/* scroll reveal (matches landing.html) */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
-.reveal.in{opacity:1;transform:none;}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
-
-@media (max-width:1099px){
-  .proofband .logos{max-width:490px;margin-left:auto;margin-right:auto;gap:16px;}
-}
-@media (max-width:760px){ .about-grid{grid-template-columns:1fr;} .about-photo{min-height:260px;} }
-@media (max-width:680px){ .nav-links{display:none;} .nav-logo{height:34px;} .nav-cta{font-size:.8rem;padding:8px 14px;} }
-@media (max-width:820px){ .grid3{grid-template-columns:1fr;} .tools5>.card{flex-basis:100%;} }
-@media (max-width:700px){ .cmp{grid-template-columns:1fr;gap:8px;} }
-@media (max-width:640px){
-  .grid2,.quotes{grid-template-columns:1fr;}
-  section{padding:38px 0;}   /* match landing.html responsive .pad */
-}
-@media (max-width:560px){
-  .proofband .logos{max-width:320px;gap:12px;}
-  .proofband .logo-badge{width:66px;height:66px;padding:11px;}
-}
-/* PRICING (2026-10-01) */
-.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:900px;margin:34px auto 30px;align-items:stretch;}
-.pp-card{position:relative;background:var(--tan);color:#000;border:var(--b);border-radius:var(--rad);box-shadow:var(--shadow);padding:28px 20px 24px;text-align:center;}
-.pp-name{font-size:1.25rem;font-weight:700;color:#000;margin-bottom:6px;}
-.pp-price{font-size:clamp(2.2rem,4vw,2.8rem);font-weight:700;line-height:1.05;color:#000;font-variant-numeric:tabular-nums;margin-bottom:10px;}
-.pp-price small{font-size:1rem;font-weight:500;color:#4a4350;margin-left:3px;}
-.pp-line{color:#4a4350;font-size:.98rem;margin:2px 0;}
-.pp-save{color:var(--purple);font-weight:700;font-size:1rem;margin:4px 0 0;}
-.pp-best{padding-top:40px;box-shadow:0 0 0 5px var(--purple),var(--shadow);}
-.pp-best .pp-name{color:var(--purple);}
-.pp-card{display:flex;flex-direction:column;}
-.pp-btn{display:block;margin-top:auto;padding:14px 18px;font-size:1.05rem;width:100%;}
-.pp-card > p:last-of-type{margin-bottom:18px;}
-.pp-btn--best{background:var(--purple);}
-.pp-free{color:rgba(255,255,255,.82);font-size:1rem;margin-top:4px;}
-.pp-free a{color:#fff;font-weight:700;text-underline-offset:3px;}
-.pp-where{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px;}
-.pp-plat{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 5px;border:2px solid #000;border-radius:999px;background:#1f343b;color:#fff;font-weight:700;font-size:.9rem;}
-.pp-plat svg{width:26px;height:26px;flex:none;box-sizing:border-box;padding:4px;background:#fff;color:#1c1a1f;border:2px solid #000;border-radius:999px;}
-.pp-wherenote{flex-basis:100%;color:rgba(255,255,255,.82);font-size:.92rem;}
-.pp-badge{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--purple);color:#fff;
-  text-shadow:0 1px 1px rgba(0,0,0,.35);border:var(--b);border-radius:999px;padding:4px 16px;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;}
-@media (max-width:720px){.pp{grid-template-columns:1fr;gap:26px;max-width:420px;}.pp-y{order:1;}.pp-s{order:2;}.pp-m{order:3;}.pp-best{box-shadow:0 0 0 5px var(--purple),0 0 0 9px #fff0d3,var(--shadow);}}
-
-/* RESTRUCTURE (live 2026-10-01): hero with the video (VSL slot) > proof > why > tools > words > price > coach > FAQ.
-   Cut: the second logo band, "Choose Your Path" (said the tools section twice), the closing CTA (the
-   sticky bar and the pricing section already close). On phones the tool cards drop their bullet lists. */
-.hero-plans{margin:14px 0 0;font-size:1rem;}
-.hero-video{margin:22px auto 26px;max-width:760px;}
-/* Desktop: the button has to be on the first screen too (Hormozi: above the fold), so the video gives way. */
-@media (min-width:721px){.hero{padding-top:34px;}.hero-video{max-width:520px;margin:16px auto 20px;}}
-@media (min-width:721px) and (max-height:820px){.hero{padding-top:20px;}.hero h1{font-size:clamp(2rem,4.2vw,3.2rem);}.hero-video{max-width:400px;margin:10px auto 14px;}.hero .lead{margin-bottom:6px;}}
-.hero-lead{max-width:640px;margin-left:auto;margin-right:auto;}
-.hero-plans a{color:#fff;font-weight:700;text-underline-offset:3px;}
-@media (max-width:720px){.toolcard ul{display:none;}}
-
-/* PHONES (Anthony, 2026-10-01): tighter than desktop, but not cramped. The first pass was too tight; these are the
-   middle ground he asked for ("a little more vertical spacing"). Same content, less air: every
-   section, card and label gap was sized for a desktop and read as empty space on a 390px screen. */
-@media (max-width:680px){
-  section{padding:30px 0;}
-  .hero{padding:24px 0 30px;}
-  .hero-eyebrow{margin-bottom:14px;}
-  .hero h1{margin-bottom:14px;}
-  .hero-video{margin:20px auto 22px;}
-  .hero .ticks{margin-top:14px;}
-  .eyebrow{margin-bottom:14px;}
-  h2{margin-bottom:12px;}
-  .sub{margin-bottom:20px;}
-  .card{padding:18px 18px;}
-  .card h3{margin-bottom:8px;}
-  .grid2,.grid3,.quotes{gap:16px;}
-  .bignote{margin-bottom:20px;}
-  .toolcard .toolshot{margin-bottom:10px;}
-  .pp{margin:22px auto 18px;gap:22px;}
-  /* The FAQ rows are .card too, and the card padding above was landing on them on top of their own
-     question padding (112px a row). They take no outer padding; the question row is slimmer. */
-  .faq-item.card{padding:0;}
-  .faq-q{padding:13px 16px;font-size:1rem;}
-  .faq-icon{width:26px;height:26px;}
-  .faq-a-in{padding:0 16px 14px;}
-  .faq-list{margin-top:18px;gap:12px;}
-  /* SIDE TO SIDE, not top to bottom (Anthony, 2026-10-01: the dead space was "left to right"). A 12px page
-     gutter instead of 20, cards that keep their inner padding, and a headline sized to span the screen. */
-  .wrap{padding:0 12px;}
-  .hero h1{font-size:clamp(2.6rem,13vw,3.6rem);line-height:1.02;}
-  .hero-lead{max-width:none;}
-  .card{padding:18px 16px;}
-  .hero .btn.big{display:block;width:100%;padding-left:12px;padding-right:12px;}
-}
-/* TESTIMONIAL CARDS (2026-10-01, Anthony: the tan quote list looked "fake and meaningless"). Longer real
-   quotes from 4-BRAND/testimonials.md, brand-coloured panels with white text, a big quote mark, and the
-   corps badge ONLY where the quote itself says where it came from. */
-.qwall{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
-.qcard{position:relative;margin:0;display:flex;flex-direction:column;gap:10px;border:var(--b);border-radius:var(--rad);
-  box-shadow:var(--shadow);padding:20px 22px 20px;color:#fff;overflow:hidden;}
-.qc-purple{background:var(--purple);}
-.qc-teal{background:var(--blue-darker);}
-.qc-orange{background:var(--orange);}
-/* The quote mark sits IN the flow at the top of the card, so it can never hang over the edge. */
-.qmark{display:block;height:26px;font-size:3.6rem;line-height:.95;font-family:Georgia,serif;color:rgba(255,255,255,.45);}
-.qcard blockquote{margin:0;font-size:1.04rem;line-height:1.5;font-weight:600;text-shadow:0 1px 1px rgba(0,0,0,.25);}
-.qcard figcaption{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:12px;border-top:2px solid rgba(255,255,255,.25);}
-.qcard figcaption b{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;}
-.qbadges{display:flex;flex:0 0 auto;}
-.qbadges .logo-badge+.logo-badge{margin-left:-10px;}   /* two badges overlap a little, like a stack */
-.qcard figcaption b{font-size:.95rem;letter-spacing:.02em;text-transform:none;}
-.qcard figcaption em{display:block;font-style:normal;font-size:.85rem;opacity:.9;}
-@media (max-width:900px){.qwall{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:680px){.qwall{grid-template-columns:1fr;gap:14px;}.qcard{padding:18px 18px 16px;}}
-
-/* WHY CARDS (live 2026-10-01): a brand-colour band with an icon and the headline, the body on tan below,
-   so the four stop reading as one tan wall. Copy = Anthony's tagline + drafts he did not reject. */
-.wcard{padding:0;overflow:hidden;display:flex;flex-direction:column;}
-.wband{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:var(--b);}
-.wband h3{margin:0;color:#fff;font-size:1.12rem;line-height:1.25;text-shadow:0 1px 1px rgba(0,0,0,.3);}
-.wicon{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.22);border:2px solid rgba(0,0,0,.55);}
-.wcard p{padding:14px 18px 18px;margin:0;}
-.wc-purple .wband{background:var(--purple);}
-.wc-teal .wband{background:var(--blue-darker);}
-.wc-orange .wband{background:var(--orange);}
-@media (max-width:680px){.wband{padding:12px 14px;}.wcard p{padding:12px 14px 16px;}}
-
-/* HOVER, PRESS, FOCUS, REDUCED MOTION (audit X3, 2026-10-14). Hover lifts only where a real pointer can
-   hover, so a tapped button never stays lifted on a phone, and straight up 1px (the old diagonal lift was
-   left over from the retired hard shadows). 1px down on press. */
-@media (hover:hover){
-  .btn:hover{transform:translateY(-1px);}
-  .nav-cta:hover,.nav-links a:hover,.foot-btn:hover{transform:translateY(-1px);filter:brightness(1.06);}
-  .vf-play:hover{transform:translate(-50%,-50%) scale(1.06);}
-}
-.btn:active,.nav-cta:active,.nav-links a:active,.foot-btn:active,.mobile-buybar:active .mb-btn{transform:translateY(1px);}
-.vf-play:active{transform:translate(-50%,calc(-50% + 1px));}
-a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
-/* on tan, the ring is black */
-.pp-card a:focus-visible,.foot-pill a:focus-visible{outline-color:#000;}
-/* The FAQ row clips its overflow (rounded corners), so an outside ring would be cut off. The ring sits
-   just inside the tan row instead, in black. */
-.faq-q:focus-visible{outline:2px solid #000;outline-offset:-4px;border-radius:18px;}
-/* The bar is flush with the screen edges, so its ring sits inside it. */
-.mobile-buybar:focus-visible{outline-offset:-4px;}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
-    transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;}
-  .btn:hover,.nav-cta:hover,.nav-links a:hover,.foot-btn:hover,
-  .btn:active,.nav-cta:active,.nav-links a:active,.foot-btn:active,.mobile-buybar:active .mb-btn{transform:none;}
-  .vf-play:hover,.vf-play:active{transform:translate(-50%,-50%);}
-}
-</style>
+<script>
+/* the new look (2026-12-08): the stadium behind the page is in daylight from 6:30 to 19:00 on the visitor's own clock, floodlit otherwise */
+(function(){ var d = new Date(), h = d.getHours() + d.getMinutes() / 60, q = /[?&]sky=(day|night)/.exec(location.search);
+  if (q ? q[1] === 'night' : (h < 6.5 || h >= 19)) document.documentElement.classList.add('night'); })();
+</script>
+<link rel="stylesheet" href="assets/newlook/base.css">
+<link rel="stylesheet" href="assets/newlook/landing.css">
   <script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/start.html">
 <meta property="og:type" content="website">
@@ -439,64 +33,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta name="twitter:title" content="RDM Playalongs: The Practice Tool That Gets Your Hands Clean">
 <meta name="twitter:description" content="1,000+ looping exercises, a sight-reading lab, a grid generator, a music writer and an advanced marching metronome in one app. Stop guessing if you're clean. Start your $1 trial.">
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
-
-
-
-
-
-
-<style id="glass-light">
-/* GLASS, LIGHTER (2026-11-30, his note: "it's just too much glass"; the footer is solid and he likes that, so the header,
-   the thin strips, the labels and the other cards go back to solid too). Glass ONLY on the tool cards, the review cards
-   and the pricing cards. */
-:root{ --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-.toolcard,.rv,.pp-card{position:relative;isolation:isolate;color:#fff!important;
-  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.03)),var(--grain)!important;
-  border:1px solid transparent!important;-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
-  box-shadow:0 18px 50px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.35)!important;transition:transform .25s ease, box-shadow .25s ease;}
-.toolcard::after,.rv::after,.pp-card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(150deg,rgba(255,255,255,.65),rgba(255,255,255,.12) 35%,rgba(255,255,255,.06) 65%,rgba(255,255,255,.28));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;}
-@media (hover:hover){ .toolcard:hover,.rv:hover,.pp-card:hover{transform:translateY(-4px);} }
-.toolcard h3,.pp-name,.pp-price{color:#fff!important;}
-.toolcard p,.toolcard ul li,.pp-line,.pp-price small{color:rgba(255,255,255,.84)!important;}
-.toolcard .toolsub{color:#ff8a3d!important;}
-.pp-save{color:#e9b8e4!important;}
-.toolicon{box-shadow:0 8px 22px rgba(0,0,0,.35)!important;}
-.toolshot{filter:drop-shadow(0 14px 22px rgba(0,0,0,.35));}
-.pp-badge{z-index:3;}
-/* a little more colour behind the glass cards so they have something to blur */
-#tools,#pricing,.reviews{position:relative;overflow-x:clip;}   /* the glows never widen the page (a phone could scroll sideways) */
-#tools::before,#pricing::before,.reviews::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:560px;height:560px;border-radius:50%;filter:blur(100px);opacity:.38;}
-#tools::before{background:#06aeb9;left:-80px;top:30%;}
-#pricing::before{background:#96318d;right:-60px;top:20%;}
-.reviews::before{background:#d35400;left:40%;top:-20%;opacity:.22;}
-</style>
-<style id="full-mock">
-.toolmedia{position:relative;margin:0 0 14px;}
-.toolmedia .toolshot{margin:0;}
-@media (prefers-reduced-motion:reduce){ .toolloop{display:none;} }
-/* the loop sits exactly on the laptop's screen in the picture (screen = 41,21 to 773,472 of 1000 x 502) */
-.toolloop{position:absolute;left:4.1%;top:4.18%;width:73.2%;height:89.84%;object-fit:cover;border-radius:2px;background:#1f343b;}
-.reviews{padding-top:46px;padding-bottom:10px;}
-.rv-head{font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:700;margin-bottom:22px;}
-.rv-head b{color:#06aeb9;}
-.rv-big{color:#ff8a3d;letter-spacing:2px;margin-right:6px;}
-.rv{margin:0;display:flex;flex-direction:column;gap:10px;padding:22px 22px 18px!important;}
-.rv-stars{color:#ff8a3d;letter-spacing:2px;font-size:1.05rem;}
-.rv blockquote{margin:0;font-size:1.04rem;line-height:1.5;font-weight:600;color:#fff;}
-.rv figcaption{margin-top:auto;font-size:.85rem;color:rgba(255,255,255,.66);font-weight:700;}
-.hero-free{margin-top:6px;font-size:.95rem;color:rgba(255,255,255,.8);}
-.hero-free a{color:#fff;font-weight:700;text-underline-offset:3px;}
-@media (max-width:820px){ .rv-grid{grid-template-columns:1fr;} }
-</style>
 </head>
 <body>
-<div class="bg-fx"></div>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="site">
 
   <nav>
-    <a href="#top"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM Rudimental Drumming Mastery" class="nav-logo"></a>
+    <a href="#top"><img src="assets/newlook/logo.png" alt="RDM Rudimental Drumming Mastery" class="nav-logo" width="44" height="44"></a>
     <div class="nav-links">
       <a href="#why">Why It Works</a>
       <a href="#tools">The Tools</a>
@@ -507,40 +50,40 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
   </nav>
 
   <!-- HERO -->
-  <section class="hero center" id="top"><div class="wrap">
+  <section class="hero center" id="top"><div class="hero-pic" aria-hidden="true"></div><div class="wrap"><div class="board hero-board">
     <span class="hero-eyebrow">The RDM Playalongs</span>
     <!-- Headline = the desire, for EVERY drummer (CLAUDE.md 14: Playalongs leads with "get clean hands, fast"; it
          serves beginners and older players too, not only people auditioning). Line under it = their pain, then the fix.
          Anthony picked this 2026-10-01. The VSL can still open on "practice makes permanent". -->
     <h1>Get <span class="cb">Clean Hands</span>, Fast.</h1>
-    <p class="lead hero-lead">Practicing for hours and still not sure if you're clean? Play along with a perfect rep and hear every mistake the moment you make it.</p>
+    <p class="lead hero-lead">Practicing for hours and still not sure if you're clean? Play along with a perfect rep and hear every mistake the moment you make it.</p></div>
     <!-- THE VSL GOES HERE (2026-10-01). Hormozi: the first screen does most of the selling, and a video
          under the headline proves it. Until the Playalongs VSL is recorded (4-BRAND/playalongs-vsl-script.md)
          this slot plays the existing walkthrough; swap data-video + the poster image for the VSL files. -->
     <div class="vidframe vf-poster hero-video" data-video="assets/video/playalongs-walkthrough.mp4" data-name="hero-vsl">
-      <img src="assets/video/playalongs-walkthrough-cover.jpg" alt="Watch how the RDM Playalongs works" width="1920" height="1080">
+      <img src="assets/newlook/video/playalongs-walkthrough-cover.jpg" alt="Watch how the RDM Playalongs works" width="1920" height="1080">
       <button type="button" class="vf-play" aria-label="Play the video"><span></span></button>
     </div>
-    <a class="btn big" href="#" data-trial>Start 7-Day Trial: Just $1</a>
+    <div class="hero-cta"><a class="btn big" href="#" data-trial>Start 7-Day Trial: Just $1</a>
     <p class="hero-plans"><a href="#pricing">or see all plans, from $6.58 a month ↓</a></p>
-    <ul class="ticks"><li>$1 for 7 full days</li><li>Cancel anytime</li><li>No contract, no catch</li></ul>
+    <ul class="ticks"><li>$1 for 7 full days</li><li>Cancel anytime</li><li>No contract, no catch</li></ul></div>
   </div></section>
 
   <!-- SOCIAL PROOF BAND -->
-  <section class="proofband"><div class="wrap">
+  <section class="proofband"><div class="wrap"><div class="board proof-board">
     <p class="proof-title">Drummers using the RDM Playalongs have made these lines</p>
     <div class="logos">
-      <span class="logo-badge lb-scv"><img src="assets/logos/logo-scv.png" alt="Santa Clara Vanguard"></span>
-      <span class="logo-badge lb-crossmen"><img src="assets/logos/logo-crossmen.png" alt="Crossmen"></span>
-      <span class="logo-badge lb-blueknights"><img src="assets/logos/logo-blueknights.png" alt="Blue Knights"></span>
-      <span class="logo-badge lb-guardians"><img src="assets/logos/logo-guardians.png" alt="Guardians"></span>
-      <span class="logo-badge lb-genesis"><img src="assets/logos/logo-genesis.png" alt="Genesis"></span>
-      <span class="logo-badge lb-capcity"><img src="assets/logos/logo-capcity.png" alt="Cap City"></span>
-      <span class="logo-badge lb-memphisblues"><img src="assets/logos/logo-memphisblues.png" alt="Memphis Blues"></span>
-      <span class="logo-badge lb-vip"><img src="assets/logos/logo-vip.png" alt="Vigilantes Percussion"></span>
-      <span class="logo-badge lb-lsc"><img src="assets/logos/logo-lsc.png" alt="Lone Star Classic"></span>
+      <span class="logo-badge lb-scv"><img loading="lazy" src="assets/newlook/logos/logo-scv.png" alt="Santa Clara Vanguard"></span>
+      <span class="logo-badge lb-crossmen"><img loading="lazy" src="assets/newlook/logos/logo-crossmen.png" alt="Crossmen"></span>
+      <span class="logo-badge lb-blueknights"><img loading="lazy" src="assets/newlook/logos/logo-blueknights.png" alt="Blue Knights"></span>
+      <span class="logo-badge lb-guardians"><img loading="lazy" src="assets/newlook/logos/logo-guardians.png" alt="Guardians"></span>
+      <span class="logo-badge lb-genesis"><img loading="lazy" src="assets/newlook/logos/logo-genesis.png" alt="Genesis"></span>
+      <span class="logo-badge lb-capcity"><img loading="lazy" src="assets/newlook/logos/logo-capcity.png" alt="Cap City"></span>
+      <span class="logo-badge lb-memphisblues"><img loading="lazy" src="assets/newlook/logos/logo-memphisblues.png" alt="Memphis Blues"></span>
+      <span class="logo-badge lb-vip"><img loading="lazy" src="assets/newlook/logos/logo-vip.png" alt="Vigilantes Percussion"></span>
+      <span class="logo-badge lb-lsc"><img loading="lazy" src="assets/newlook/logos/logo-lsc.png" alt="Lone Star Classic"></span>
     </div>
-  </div></section>
+  </div></div></section>
   <!-- STORE REVIEWS (2026-11-30): real App Store reviews, read from Apple's public feed; no usernames -->
   <section class="center reviews"><div class="wrap">
     <p class="rv-head"><span class="rv-big">★★★★★</span> Rated 5 stars on the <b>App Store</b> and <b>Google Play</b></p>
@@ -551,9 +94,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 
   <!-- VALUE PROP -->
   <section class="center" id="why"><div class="wrap">
-    <span class="eyebrow">Train your hands</span>
+    <div class="board sec-head"><span class="eyebrow">Train your hands</span>
     <h2>Use it and you'll get cleaner. <span class="cb">No matter what.</span></h2>
-    <p class="sub">Most practice tools just keep time. The RDM Playalongs exposes exactly where your playing is dirty so you can clean it. Better ears. Better chops. Better time. More music under your control.</p>
+    <p class="sub">Most practice tools just keep time. The RDM Playalongs exposes exactly where your playing is dirty so you can clean it. Better ears. Better chops. Better time. More music under your control.</p></div>
     <div class="grid2" style="text-align:left;margin-top:14px">
       <div class="card wcard wc-purple reveal"><div class="wband"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12 19.5c-1.2.9-3 .4-3.5-1"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.3-1.2 1.8-1.8 2.6"/></svg></span><h3>Stop guessing if you're clean.</h3></div><p>Your brain smooths over your own mistakes. Play against a perfect rep and you start hearing what you've been missing.</p></div>
       <div class="card wcard wc-teal reveal"><div class="wband"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-6"/><circle cx="12" cy="17" r="1.3" fill="#fff"/></svg></span><h3>Find your real top speed. Then beat it.</h3></div><p>Bump Tempo starts where you're clean and climbs on its own every few reps. Tempo Randomization jumps the tempo around so you lock in at any speed, not just the one you warmed up at.</p></div>
@@ -565,41 +108,41 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
   <!-- FIVE TOOLS (2026-11-30, his ask: the Grid Generator and the Music Writer are on the page now; order = the app's,
        Playalongs, Music Writer, Sight-Reading Lab, Grid Generator, Metronome. Copy is a DRAFT for him to rewrite.) -->
   <section class="center" id="tools"><div class="wrap">
-    <span class="eyebrow purple">Five tools, one app</span>
+    <div class="board sec-head"><span class="eyebrow purple">Five tools, one app</span>
     <h2>Everything you need to get clean. <span class="co">In one place.</span></h2>
-    <p class="sub">No more juggling a metronome app, random YouTube playalongs, a stack of sheet music and a notebook of grids. The RDM Playalongs puts the five tools that actually build clean hands under one login.</p>
+    <p class="sub">No more juggling a metronome app, random YouTube playalongs, a stack of sheet music and a notebook of grids. The RDM Playalongs puts the five tools that actually build clean hands under one login.</p></div>
     <div class="bignote reveal">Practicing with a metronome is like practicing alone. Practicing with the Playalongs is like playing next to the cleanest snare line you've ever heard.</div>
     <div class="tools5" style="text-align:left">
       <div class="card toolcard reveal">
-        <div class="toolmedia"><img class="toolshot" src="assets/tool/playalongs.webp" alt="The Playalongs tool on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted autoplay loop playsinline preload="auto" aria-hidden="true"><source src="assets/tool/loops/playalongs.webm" type="video/webm"><source src="assets/tool/loops/playalongs.mp4" type="video/mp4"></video></div>
+        <div class="toolmedia"><img class="toolshot" src="assets/tool/playalongs.webp" alt="The Playalongs tool on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/tool/loops/playalongs.webm" type="video/webm"><source src="assets/tool/loops/playalongs.mp4" type="video/mp4"></video></div>
         <h3 class="toolhead"><span class="toolicon" style="background:var(--blue-darker)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8"/><path d="m22 2-8 8"/><ellipse cx="12" cy="9" rx="10" ry="5"/><path d="M7 13.4v7.9"/><path d="M12 14v8"/><path d="M17 13.4v7.9"/><path d="M2 9v8a10 5 0 0 0 20 0V9"/></svg></span><span>The Playalongs Tool</span></h3>
         <p class="toolsub">1,000+ exercises that loop until your hands lock in</p>
         <p>Press play and the exercise audio loops continuously at the tempo you set. Sheet music and audio side by side, so you see it and hear it at the same time.</p>
         <ul><li>Categories, filters, and search to find any exercise fast</li><li>Curated 30-minute playlists: warm-up, chop-building, conditioning</li><li>Tempo randomization bounces the tempo inside a range so you learn to adapt</li><li>Bump-tempo jumps faster every few reps to find your true top speed</li></ul>
       </div>
       <div class="card toolcard reveal">
-        <div class="toolmedia"><img class="toolshot" src="assets/tool/writer.webp" alt="The Music Writer on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted autoplay loop playsinline preload="auto" aria-hidden="true"><source src="assets/tool/loops/writer.webm" type="video/webm"><source src="assets/tool/loops/writer.mp4" type="video/mp4"></video></div>
+        <div class="toolmedia"><img class="toolshot" src="assets/tool/writer.webp" alt="The Music Writer on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/tool/loops/writer.webm" type="video/webm"><source src="assets/tool/loops/writer.mp4" type="video/mp4"></video></div>
         <h3 class="toolhead"><span class="toolicon" style="background:var(--blue-darker)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span>The Music Writer</span></h3>
         <p class="toolsub">Write it, hear it, match it</p>
         <p>Write any rudiment, lick or part of your music, note by note. It plays it back, so you learn how it's supposed to sound before you ever play it.</p>
         <ul><li>Accents, flams, diddles, buzzes and tuplets</li><li>Plays it back with a playhead, at any tempo</li><li>Open any sheet from the Lab and change it</li><li>Hear exactly how a part should sound before your audition</li></ul>
       </div>
       <div class="card toolcard reveal">
-        <div class="toolmedia"><img class="toolshot" src="assets/tool/sightreading.webp" alt="The Sight-Reading Lab on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted autoplay loop playsinline preload="auto" aria-hidden="true"><source src="assets/tool/loops/sightreading.webm" type="video/webm"><source src="assets/tool/loops/sightreading.mp4" type="video/mp4"></video></div>
+        <div class="toolmedia"><img class="toolshot" src="assets/tool/sightreading.webp" alt="The Sight-Reading Lab on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/tool/loops/sightreading.webm" type="video/webm"><source src="assets/tool/loops/sightreading.mp4" type="video/mp4"></video></div>
         <h3 class="toolhead"><span class="toolicon" style="background:var(--orange)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></span><span>The Sight-Reading Lab</span></h3>
         <p class="toolsub">Endless new sheet music, generated on demand</p>
         <p>Hit generate and the lab builds a fresh page of rhythms every time. Dial in exactly how hard you want it, then read something you have never seen before.</p>
         <ul><li>Adjustable tempo, rest density, and time signatures</li><li>Stickings and counts shown under every rhythm</li><li>An expansive rhythm bank with every rhythm you'll ever need</li><li>The fastest way to change rhythmic speeds on the fly</li></ul>
       </div>
       <div class="card toolcard reveal">
-        <div class="toolmedia"><img class="toolshot" src="assets/tool/gridgen.webp" alt="The Grid Generator on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted autoplay loop playsinline preload="auto" aria-hidden="true"><source src="assets/tool/loops/gridgen.webm" type="video/webm"><source src="assets/tool/loops/gridgen.mp4" type="video/mp4"></video></div>
+        <div class="toolmedia"><img class="toolshot" src="assets/tool/gridgen.webp" alt="The Grid Generator on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/tool/loops/gridgen.webm" type="video/webm"><source src="assets/tool/loops/gridgen.mp4" type="video/mp4"></video></div>
         <h3 class="toolhead"><span class="toolicon" style="background:var(--orange)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span>The Grid Generator</span></h3>
         <p class="toolsub">New grids, whenever you want</p>
         <p>Makes new grids whenever you want, to challenge you and build your technique. Pick what moves and it writes the grid for you.</p>
         <ul><li>Accents, diddles, flams and buzzes that move through the grid</li><li>Pyramid grids that grow as you go</li><li>16th, triplet and more grid types</li><li>A brand new grid in one tap</li></ul>
       </div>
       <div class="card toolcard reveal">
-        <div class="toolmedia"><img class="toolshot" src="assets/tool/metronome.webp" alt="The RDM Metronome on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted autoplay loop playsinline preload="auto" aria-hidden="true"><source src="assets/tool/loops/metronome.webm" type="video/webm"><source src="assets/tool/loops/metronome.mp4" type="video/mp4"></video></div>
+        <div class="toolmedia"><img class="toolshot" src="assets/tool/metronome.webp" alt="The RDM Metronome on a laptop and a phone" loading="lazy" width="1000" height="502"><video class="toolloop" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/tool/loops/metronome.webm" type="video/webm"><source src="assets/tool/loops/metronome.mp4" type="video/mp4"></video></div>
         <h3 class="toolhead"><span class="toolicon" style="background:var(--purple)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l3 18H6L9 3Z"/><path d="M12 20 15 7"/><path d="M7.5 15h9"/></svg></span><span>The RDM Metronome</span></h3>
         <p class="toolsub">Built for rudimental drumming, not just keeping time</p>
         <p>Tempo, sound, and time signature, plus the advanced subdivisions a normal metronome cannot touch. The tool you actually need in the practice room.</p>
@@ -611,23 +154,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 
   <!-- TESTIMONIALS -->
   <section class="center"><div class="wrap">
-    <span class="eyebrow blue">Real drummers, real words</span>
+    <div class="board sec-head"><span class="eyebrow blue">Real drummers, real words</span>
     <h2>"My timing has improved <span class="cb">probably tenfold.</span>"</h2>
-    <p class="sub">Hear what the RDM Playalongs did for their drumming.</p>
+    <p class="sub">Hear what the RDM Playalongs did for their drumming.</p></div>
     <div class="vidframe vf-poster reveal" data-video="assets/video/playalongs-testimonial.mp4">
-      <img src="assets/video/playalongs-testimonial.jpg" alt="Five drummers on what the RDM Playalongs did for their drumming" width="1280" height="720" loading="lazy">
+      <img src="assets/newlook/video/playalongs-testimonial.jpg" alt="Five drummers on what the RDM Playalongs did for their drumming" width="1280" height="720" loading="lazy">
       <button type="button" class="vf-play" aria-label="Play the video"><span></span></button>
     </div>
     <!-- No student names on the page (Anthony, 2026-10-01). Badge + the corps label from their video name panel only.
          Quotes: WINS, not almosts (Anthony). From the call transcripts (video-editor/.../testimonials/read-*.txt),
          grammar lightly cleaned, meaning unchanged. Only Playalongs lines: never one that mentions Anthony or coaching (Anthony). Strongest lines win, even if the video plays them too. -->
     <div class="quotes qwall" style="text-align:left">
-      <figure class="qcard qc-purple reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>It articulates every single detail I might not have noticed myself. In just a few weeks, I'd see my drumming change from not being able to play clean to being able to play robotically.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-capcity"><img src="assets/logos/logo-capcity.png" alt="Cap City"></span></span><span><b>Cap City 2</b></span></figcaption></figure>
-      <figure class="qcard qc-teal reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>Every time I play along with my drumline, I feel so much cleaner. I don't feel like I'm holding them back at all. If anything, I'm pushing them forward alongside me.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-blueknights"><img src="assets/logos/logo-blueknights.png" alt="Blue Knights"></span></span><span><b>Blue Knights Open Class</b></span></figcaption></figure>
-      <figure class="qcard qc-orange reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>It's a permanent fix to the problem of &lsquo;Am I going to sound good?&rsquo; You know from your preparation, and trust that you will.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-pacificcrest"><img src="assets/logos/logo-pacificcrest.png" alt="Pacific Crest"></span><span class="logo-badge lb-sm lb-scv"><img src="assets/logos/logo-scv.png" alt="Santa Clara Vanguard"></span></span><span><b>Pacific Crest / Santa Clara Vanguard</b></span></figcaption></figure>
-      <figure class="qcard qc-purple reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>The Playalongs really showed me what my tendencies were in playing clean. A big thing I struggled with was attacks for the longest time, and it was because of the Playalongs that I fixed that. Now, without even having as much time to work on it, I can confidently play clean with a drumline.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-capcity"><img src="assets/logos/logo-capcity.png" alt="Cap City"></span></span><span><b>Cap City 2</b></span></figcaption></figure>
-      <figure class="qcard qc-teal reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>The Playalongs have definitely helped me listen and make sure everything I play is 100% in time, because it's right more than I am.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-guardians"><img src="assets/logos/logo-guardians.png" alt="Guardians"></span><span class="logo-badge lb-sm lb-memphisblues"><img src="assets/logos/logo-memphisblues.png" alt="Memphis Blues"></span></span><span><b>Guardians / Memphis Blues</b></span></figcaption></figure>
-      <figure class="qcard qc-orange reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>The Playalongs definitely helped me with Lone Star. They helped me iron out the overall sense of pulse in my solo, and it was noticeably better than the solo I wrote last year.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-lsc"><img src="assets/logos/logo-lsc.png" alt="Lone Star Classic"></span></span><span><b>LSC 2024 Snare I&amp;E Champ</b></span></figcaption></figure>
+      <figure class="qcard qc-purple reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>It articulates every single detail I might not have noticed myself. In just a few weeks, I'd see my drumming change from not being able to play clean to being able to play robotically.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-capcity"><img loading="lazy" src="assets/newlook/logos/logo-capcity.png" alt="Cap City"></span></span><span><b>Cap City 2</b></span></figcaption></figure>
+      <figure class="qcard qc-teal reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>Every time I play along with my drumline, I feel so much cleaner. I don't feel like I'm holding them back at all. If anything, I'm pushing them forward alongside me.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-blueknights"><img loading="lazy" src="assets/newlook/logos/logo-blueknights.png" alt="Blue Knights"></span></span><span><b>Blue Knights Open Class</b></span></figcaption></figure>
+      <figure class="qcard qc-orange reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>It's a permanent fix to the problem of &lsquo;Am I going to sound good?&rsquo; You know from your preparation, and trust that you will.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-pacificcrest"><img loading="lazy" src="assets/newlook/logos/logo-pacificcrest.png" alt="Pacific Crest"></span><span class="logo-badge lb-sm lb-scv"><img loading="lazy" src="assets/newlook/logos/logo-scv.png" alt="Santa Clara Vanguard"></span></span><span><b>Pacific Crest / Santa Clara Vanguard</b></span></figcaption></figure>
+      <figure class="qcard qc-purple reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>The Playalongs really showed me what my tendencies were in playing clean. A big thing I struggled with was attacks for the longest time, and it was because of the Playalongs that I fixed that. Now, without even having as much time to work on it, I can confidently play clean with a drumline.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-capcity"><img loading="lazy" src="assets/newlook/logos/logo-capcity.png" alt="Cap City"></span></span><span><b>Cap City 2</b></span></figcaption></figure>
+      <figure class="qcard qc-teal reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>The Playalongs have definitely helped me listen and make sure everything I play is 100% in time, because it's right more than I am.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-guardians"><img loading="lazy" src="assets/newlook/logos/logo-guardians.png" alt="Guardians"></span><span class="logo-badge lb-sm lb-memphisblues"><img loading="lazy" src="assets/newlook/logos/logo-memphisblues.png" alt="Memphis Blues"></span></span><span><b>Guardians / Memphis Blues</b></span></figcaption></figure>
+      <figure class="qcard qc-orange reveal"><span class="qmark" aria-hidden="true">&ldquo;</span><blockquote>The Playalongs definitely helped me with Lone Star. They helped me iron out the overall sense of pulse in my solo, and it was noticeably better than the solo I wrote last year.</blockquote><figcaption><span class="qbadges"><span class="logo-badge lb-sm lb-lsc"><img loading="lazy" src="assets/newlook/logos/logo-lsc.png" alt="Lone Star Classic"></span></span><span><b>LSC 2024 Snare I&amp;E Champ</b></span></figcaption></figure>
     </div>
   </div></section>
 
@@ -637,8 +180,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
        button goes to sign-up WITH the plan (data-plan, wired at the bottom); after they confirm their
        email the app opens "One step left" on that plan. Phones show Yearly, Seasonal, Monthly. -->
   <section class="center" id="pricing"><div class="wrap">
-    <h2>A whole year costs less than <span class="cb">two lessons.</span></h2>
-    <p class="sub">All five tools, all 1,000+ exercises, every control unlocked.</p>
+    <div class="ticket-wrap"><div class="ticket"><div class="ticket-stub" data-bg="#047078"><h2>A whole year costs less than <span class="cb">two lessons.</span></h2>
+    <p class="sub">All five tools, all 1,000+ exercises, every control unlocked.</p></div><div class="ticket-body">
     <div class="pp">
       <div class="pp-card pp-m">
         <h3 class="pp-name">Monthly</h3>
@@ -674,12 +217,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
       <span class="pp-wherenote">One account, every device.</span>
     </div>
     <p class="sub" style="margin-top:26px">Real talk: one private lesson costs $50. A whole year of this costs $79, for the tool that makes every rep count and gets your hands cleaner every single day.</p>
-  </div></section>
+  </div></div></div></div></section>
 
   <!-- ABOUT THE COACH -->
   <section class="center"><div class="wrap">
     <div class="about-grid">
-      <div class="about-photo reveal"><img src="pic of me.jpg" alt="Anthony Steller"></div>
+      <div class="about-photo reveal"><img src="pic of me.jpg" width="716" height="1274" loading="lazy" alt="Anthony Steller"></div>
       <div class="about-card card reveal">
         <span class="eyebrow">Your coach</span>
         <h2>Built by a working drummer, <span class="co">for serious ones.</span></h2>
@@ -702,8 +245,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 
   <!-- FAQ -->
   <section class="center" id="faq"><div class="wrap">
-    <span class="eyebrow blue">Quick questions</span>
-    <h2>Before you start.</h2>
+    <div class="board sec-head"><span class="eyebrow blue">Quick questions</span>
+    <h2>Before you start.</h2></div>
     <div class="faq reveal" style="text-align:left">
       <div class="faq-list">
         <div class="faq-item card"><button class="faq-q" aria-expanded="false">Is it really just $1? <span class="faq-icon" aria-hidden="true">+</span></button>
@@ -822,6 +365,21 @@ document.querySelectorAll(".vf-poster").forEach(function (box) {
     if (window.rdmTrack) window.rdmTrack(box.dataset.name === "walkthrough" ? "walkthrough_play" : "testimonial_play", { page: "start", video: box.dataset.name || "playalongs" });
   });
 });
+/* NEW LOOK (2026-12-08): the ticket's notches sit where the stub ends, whatever height the headline takes */
+(function(){
+  var t = document.querySelector(".ticket"), s = t && t.querySelector(".ticket-stub"); if (!s) return;
+  var set = function(){ t.style.setProperty("--cut", s.offsetHeight + "px"); };
+  set(); if ("ResizeObserver" in window) new ResizeObserver(set).observe(s); else addEventListener("resize", set);
+})();
+
+/* a tool's little loop plays only while its card is on screen */
+(function(){
+  var vids = document.querySelectorAll(".toolloop");
+  if (!vids.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ var v = en.target;
+    if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { rootMargin: "200px 0px" });
+  vids.forEach(function(v){ io.observe(v); });
+})();
 </script>
 </body>
 </html>

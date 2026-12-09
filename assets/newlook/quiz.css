@@ -1,0 +1,100 @@
+/* THE QUIZ (index.html) IN THE NEW LOOK (2026-12-08). It loads application.css first, so it stands on the same clipboard as the
+   coaching application: the questions are a sheet of paper on the coach's board, the step counter is a small scoreboard. Only what
+   the quiz has and the application does not lives here. The quiz keeps its own colours: orange keys, blue picks, and each result in
+   its product's one colour (the tool blue, coaching purple). */
+
+/* the keys: orange flats, lettered big enough that white on orange passes (18.7px bold) */
+.btn { --c: var(--orange); background-color: var(--c); font-size: 1.17rem; }
+.btn.blue { --c: var(--blue-darker); } .btn.purple { --c: var(--purple); }
+.btn.ghost { --c: #2a2430; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; scale: none; }
+.row { flex-wrap: wrap; }
+
+/* the intro and the email sheet: a small scoreboard label, the headline, the line under it */
+.eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 12px; font-weight: 700; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--led-orange); border: 2px solid #000; border-radius: 8px; background-color: #050607; background-image: var(--sb-dots); background-size: 6px 6px;
+  box-shadow: 0 2px 0 #06090b; }
+.eyebrow:empty { display: none; }
+#screen-intro h1 { margin: 0; font-size: clamp(1.9rem, 7.4vw, 2.6rem); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; color: var(--ink); }
+.stage .sub { margin: 10px 0 0; font-size: 1.05rem; color: var(--mute); text-wrap: pretty; }
+.q-title + .opts, #screen-question .q-title { margin-bottom: 16px; }
+.q-title .q-hint { display: block; margin-top: 8px; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.co { color: var(--orange); } .cb { color: var(--blue-darker); } .cp { color: var(--purple); }
+.foot-note { margin: 18px 0 0; font-size: .92rem; color: var(--mute); }
+.foot-note:empty { display: none; }
+.foot-note a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+
+/* who is asking: his photo, his line, the corps badges */
+.intro-proof { margin-top: 20px; padding-top: 18px; border-top: 2px dashed rgba(28, 20, 32, .22); display: grid; gap: 12px; justify-items: center; }
+.ip-me { display: flex; align-items: center; gap: 10px; max-width: 360px; }
+.ip-photo { position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #000; overflow: hidden; box-shadow: 0 2px 0 #06090b; }
+.ip-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.35) contrast(1.04); }
+.ip-photo::after { content: ""; position: absolute; inset: 0; background: var(--purple); mix-blend-mode: color; opacity: .72; pointer-events: none; }
+.ip-me p { margin: 0; font-size: .95rem; line-height: 1.35; color: var(--ink); font-weight: 500; text-align: left; }
+.ip-logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.ip-logos .logo-badge.lb-sm { width: 40px; height: 40px; padding: 6px; box-shadow: 0 2px 0 #06090b; }
+.ip-logos .logo-badge:hover { transform: none; }
+
+/* the picks: blue when chosen, a round dot for one answer and a square box for several */
+.opt.sel { background-color: var(--blue-darker); }
+.opt .dot { border-radius: 50%; }
+.opt.sel .dot { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 11px var(--blue-darker); }
+.opt.multi .dot { border-radius: 5px; }
+.opt.multi.sel .dot { box-shadow: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23047078' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 7.4 2.6 2.6L11 4.4'/%3E%3C/svg%3E") center / 15px no-repeat; }
+
+/* the email sheet */
+#email-form { margin-top: 16px; }
+.flabel { display: block; margin: 0 0 5px; font-weight: 700; font-size: .95rem; color: var(--ink); }
+#email-form .field { margin-bottom: 14px; }
+textarea.field { min-height: 104px; }
+.qerr { display: none; margin: -6px 0 14px; padding: 10px 12px; font-weight: 700; font-size: .94rem; color: var(--ink); background: #fff; border: 2px solid #000;
+  border-left: 9px solid var(--orange); border-radius: var(--r); }
+.qerr.show { display: block; }
+
+/* the result: the head is a painted band in the result's one colour, the rest is written on the sheet */
+.result-card { --accent: var(--purple); }
+.result-card[data-theme="blue"] { --accent: var(--blue-darker); }
+.result-head { margin: 0 0 4px; padding: 16px 16px 16px; border: 2px solid #000; border-radius: var(--r); color: #fff; background-color: var(--accent);
+  background-image: var(--sk-hi), var(--sk-noise); background-size: 100% 100%, 140px 140px; background-repeat: no-repeat, repeat;
+  outline: var(--line); outline-offset: var(--line-in); box-shadow: var(--sk-lip); }
+.result-head .result-flag { margin: 0 0 10px; color: #fff; background: rgba(0, 0, 0, .3); background-image: none; box-shadow: none; border-color: rgba(0, 0, 0, .55); }
+.result-card .result-head h2 { color: #fff; }
+.result-head .co, .result-head .cb { color: #fff; }
+.result-body { padding: 14px 0 0; }
+.result-body .co, .result-body .cb { color: var(--accent); }
+.result-block + .result-block, .result-cta + .result-block { margin-top: 18px; padding-top: 18px; border-top: 2px dashed rgba(28, 20, 32, .22); }
+.result-block h3 { margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.result-card .result-block p { margin: 0; color: var(--ink) !important; font-size: 1.02rem; }
+.result-card .result-block p + p { margin-top: 9px; }
+.readback { display: flex; flex-wrap: wrap; gap: 8px; }
+.readback li { font-size: .88rem; line-height: 1.35; color: var(--ink); background: #fffdf5; border: 2px solid #000; border-radius: 8px; padding: 6px 10px; box-shadow: 0 2px 0 #06090b; }
+.readback li .k { margin-right: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.secrets { display: flex; flex-direction: column; gap: 9px; }
+.secrets li { display: flex; gap: 10px; align-items: flex-start; font-size: .98rem; line-height: 1.42; color: var(--ink); }
+.secrets li .ck { flex: 0 0 22px; height: 22px; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #fff;
+  border: 2px solid #000; border-radius: 6px; background: var(--accent); box-shadow: 0 1.5px 0 #06090b; }
+.secrets li .hl { color: var(--accent); font-weight: 700; }
+.shots { display: flex; flex-direction: column; gap: 14px; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; display: block; }
+.shots figcaption { margin-top: 5px; font-size: .84rem; font-weight: 700; text-align: center; color: var(--ink); line-height: 1.3; }
+.shots figcaption span { display: block; font-weight: 400; font-size: .8rem; color: var(--mute); }
+.result-cta { margin-top: 18px; padding-top: 16px; border-top: 2px dashed rgba(28, 20, 32, .22); }
+.result-card .btn { --c: var(--accent); margin: 0; }
+.result-price { margin: 11px 0 0; font-weight: 700; color: var(--accent); font-size: 1rem; text-align: center; }
+.result-small { margin: 11px 0 0; font-size: .9rem; color: var(--mute); text-align: center; line-height: 1.45; }
+.result-small a { color: var(--accent); font-weight: 700; }
+.result-alt { margin-top: 16px; padding: 12px 14px; font-size: .95rem; line-height: 1.45; color: var(--ink); background: #fff; border: 2px dashed #000; border-radius: var(--r); }
+.result-alt a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.result-foot { margin-top: 18px; text-align: center; }
+.result-foot:empty { display: none; }
+.result-foot a { color: var(--ink); font-size: .92rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.result-card a:focus-visible, .result-foot a:focus-visible, .foot-note a:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+@media (max-width: 560px) {
+  .shots figure + figure img { display: none; }
+  .shots figure + figure figcaption { margin-top: 0; }
+}
+@media (min-width: 760px) {
+  .result-head { padding: 20px 22px; }
+  #screen-email #email-form { max-width: 560px; }
+}
