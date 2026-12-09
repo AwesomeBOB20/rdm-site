@@ -5,7 +5,7 @@
    The skin properties carry !important on purpose: the pages' own rules use the `background` shorthand at higher specificity
    (.btn.blue, .panel--blue ...), and a skin that loses to them is no skin. Colours are chosen with --c, which no page sets. */
 
-html { background-color: #10161a; }
+html { background-color: #0a1213; }
 html body { background: transparent !important; }
 .shell { background: none !important; }
 

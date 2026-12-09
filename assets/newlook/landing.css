@@ -1,7 +1,7 @@
 /* THE LANDING PAGE (start.html) IN THE STADIUM LOOK. The words and the order are the live page's; only the look changes. Phone first. */
 /* page reset (the pages that wear the new look whole) */
 *, *::before, *::after { box-sizing: border-box; }
-html { background-color: #10161a; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { background-color: #0a1213; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; font-family: Ubuntu, "Segoe UI", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; color: #fff; background: transparent;
   -webkit-tap-highlight-color: transparent; overflow-x: clip; }
@@ -39,11 +39,11 @@ nav > a:first-child { display: flex; }
 .nav-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 16px; font-weight: 700; font-size: 1.17rem; letter-spacing: .02em; white-space: nowrap; box-shadow: var(--sk-lip-sm); }
 @media (min-width: 760px) { .nav-links { display: flex; } nav { padding: 8px max(14px, calc((100% - 1092px) / 2)); } }
 
-/* ---- the hero: the stadium itself, then the board with the headline standing in front of it ---- */
+/* ---- the hero: the board with the headline, standing in the stadium ---- */
 .hero { padding: 0 0 22px; }
-.hero-pic { height: clamp(190px, 58vw, 250px); background: #3d89af url(world/hero-day-phone.webp) center 30% / cover no-repeat; border-bottom: 2px solid #000; }
-html.night .hero-pic { background-color: #071215; background-image: url(world/hero-night-phone.webp); }
-.hero .wrap { margin-top: -30px; position: relative; display: grid; gap: 14px; }
+/* the sharp stadium picture is gone (2026-12-08): its slot is a short window onto the blurred night stadium behind the page */
+.hero-pic { height: 18px; }
+.hero .wrap { margin-top: 0; position: relative; display: grid; gap: 14px; }
 .hero-board { padding: 20px 16px 20px; }
 .hero-eyebrow, .eyebrow { display: inline-block; font-weight: 700; font-size: .86rem; letter-spacing: .2em; text-transform: uppercase; color: var(--led-orange); margin: 0 0 10px; }
 .eyebrow.purple { color: var(--led-pink); } .eyebrow.blue { color: var(--led-blue); }
@@ -70,9 +70,8 @@ h3 { font-size: 1.2rem; line-height: 1.2; font-weight: 700; }
 .ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .ticks li::before { content: ""; width: 14px; height: 14px; flex: none; border-radius: 3px; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 7.4 2.6 2.6L11 4.4'/%3E%3C/svg%3E") center / 12px no-repeat; box-shadow: 0 1.5px 0 #000; }
 @media (min-width: 900px) {
-  .hero-pic { height: min(36vw, 520px); background-image: url(world/hero-day-desk.webp); background-position: center 42%; }
-  html.night .hero-pic { background-image: url(world/hero-night-desk.webp); }
-  .hero .wrap { margin-top: -120px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 26px; row-gap: 16px; align-items: start; }
+  .hero-pic { height: clamp(36px, 6vw, 84px); }
+  .hero .wrap { margin-top: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 26px; row-gap: 16px; align-items: start; }
   .hero-board { grid-column: 1; grid-row: 1; padding: 30px 28px; text-align: left; }
   .hero .vidframe { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
   .hero-cta { grid-column: 1; grid-row: 2; justify-items: start; }

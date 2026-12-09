@@ -21,9 +21,15 @@
   --line: 1.5px solid rgba(255, 255, 255, .48); --line-in: -5px;
 }
 
-/* the blurred stadium, one small picture laid behind the whole page and never redrawn (no live blur, no fixed-attachment repaint) */
-.world-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #10161a url(world/bg-day.webp) center 62% / cover no-repeat; }
-html.night .world-bg { background-image: url(world/bg-night.webp); }
+/* the blurred stadium AT NIGHT behind every page (his call 2026-12-08: night only, blurred, no readable labels). One fixed layer the
+   size of the screen, so a short page and a very long one show the same picture; the blur is baked into the file (no live blur, no
+   fixed-attachment repaint). 100lvh keeps it from resizing as a phone's address bar slides. Wide screens get the whole stadium,
+   tall screens a tall frame with the stadium in the middle, night sky above and the field running on below into the night colour.
+   Made by 0-DOCS/mockups/site-newlook-2026-12-08/choices/make-night-bg.py from rdm-app-react/public/world/world-night.webp. */
+html { background-color: #0a1213; }
+.world-bg { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
+  background: #0a1213 url(world/stadium-night-wide.webp) center 45% / cover no-repeat; }
+@media (max-aspect-ratio: 1/1) { .world-bg { background-image: url(world/stadium-night-tall.webp); background-position: center 30%; } }
 
 /* ---- the painted flat: every coloured button and band ---- */
 .flat { --c: var(--blue-darker); border: 2px solid #000; border-radius: var(--r); color: #fff; text-shadow: none; text-decoration: none;

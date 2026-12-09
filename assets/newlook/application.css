@@ -4,7 +4,7 @@
    it counting the steps. One colour on the sheet: coaching's purple. The words, the questions and their order are the live page's. */
 /* page reset (the pages that wear the new look whole) */
 *, *::before, *::after { box-sizing: border-box; }
-html { background-color: #10161a; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { background-color: #0a1213; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; font-family: Ubuntu, "Segoe UI", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; color: #fff; background: transparent;
   -webkit-tap-highlight-color: transparent; overflow-x: clip; }
