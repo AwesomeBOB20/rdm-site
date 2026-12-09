@@ -2,7 +2,8 @@
      the blurred stadium behind every page ....... rdm-app-react/src/world/looks/_bg.css (.world-bg) + public/world/world-*-bg.webp
      the painted flat (every coloured button) .... looks/upgrade/skin-base.css, looks/coaching/skin-base.css (grain, shade, white
                                                     frame line, 10px corner, the black lip)
-     the scoreboard face ........................... looks/leaderboard (--sb-face, --sb-frame) + stadium/stadium.css (.sh-board, lit dots)
+     the tan faceplate (every headline plate) ...... looks/settings/skin-ofa.css (.acct__card: tan, the engraved groove 7px in, a slotted
+                                                    screw in each corner; .page__title: the nameplate with a screw at each end)
      the tan flat (cards) ......................... looks/upgrade/skin-sp.css (.pwgroup, .plan, .pq-card)
      the white text box ........................... looks/signin/skin-tm1.css (plain white, 2px black, 10px, 46px tall, sunk shade)
      the press ..................................... src/lib/press.js (96% in 80ms, back on a spring in .42s) */
@@ -12,11 +13,20 @@
   --sk-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   --sk-noise-dk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   --sk-hi: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .17));
-  --sk-lip: 0 3px 0 #06090b, 0 10px 12px -3px rgba(0, 0, 0, .45);
+  --sk-lip: 0 3px 0 #06090b, 0 8px 10px -3px rgba(0, 0, 0, .45);
   --sk-lip-sm: 0 2px 0 #06090b, 0 5px 6px -3px rgba(0, 0, 0, .35);
-  --sb-dots: radial-gradient(rgba(255, 255, 255, .085) 1.1px, transparent 1.5px);
-  --sb-frame: inset 0 0 0 3px #1d2024, inset 0 0 0 4px #000;
-  --led-blue: #2fd7e2; --led-gold: #ffd98a; --led-orange: #ff8a3d; --led-pink: #f2a3ea; --led-cream: #e8e2d4;
+  /* the tan faceplate (2026-12-09, his: "no scoreboard design, just the flat prop button design"): Settings' card, copied */
+  --plate-bg: var(--sk-noise) 0 0 / 140px 140px, var(--tan);
+  --plate-groove: inset 0 0 0 7px var(--tan), inset 0 0 0 9px rgba(26, 19, 32, .26);
+  --screw: radial-gradient(circle, #aab2b8 0 3.6px, #59636a 3.6px 4.6px, #000 4.6px 5.8px, transparent 6.2px);
+  --slot: linear-gradient(#1a1320, #1a1320);
+  --screws: var(--slot) 8px 13px / 9px 2px no-repeat, var(--slot) calc(100% - 8px) 13px / 9px 2px no-repeat,
+    var(--slot) 8px calc(100% - 13px) / 9px 2px no-repeat, var(--slot) calc(100% - 8px) calc(100% - 13px) / 9px 2px no-repeat,
+    var(--screw) 6px 8px / 13px 13px no-repeat, var(--screw) calc(100% - 6px) 8px / 13px 13px no-repeat,
+    var(--screw) 6px calc(100% - 8px) / 13px 13px no-repeat, var(--screw) calc(100% - 6px) calc(100% - 8px) / 13px 13px no-repeat;
+  /* the screw on a nameplate's end, its slot level */
+  --screw-one: var(--slot) 50% 50% / 9px 2px no-repeat, var(--screw) 0 0 / 13px 13px no-repeat;
+  --orange-text: #a84300;   /* orange words smaller than 18.66px bold on tan or white */
   /* ONE INSET: the gap between a flat's black edge and its white frame line, the same on every flat on both pages */
   --line: 1.5px solid rgba(255, 255, 255, .48); --line-in: -5px;
 }
@@ -38,12 +48,10 @@ html { background-color: #0a1213; }
 .flat.orange { --c: var(--orange); } .flat.purple { --c: var(--purple); } .flat.teal { --c: var(--blue-darker); }
 /* the tan flat: every card */
 .card { border: 2px solid #000; border-radius: var(--r); color: var(--ink); background: var(--sk-noise-dk) 0 0 / 140px 140px, var(--paper); box-shadow: var(--sk-lip-sm); }
-/* the scoreboard face: every headline plate */
-.board { border: 2px solid #000; border-radius: var(--r); color: #fff; background-color: #050607; background-image: var(--sb-dots); background-size: 6px 6px;
-  box-shadow: var(--sb-frame), var(--sk-lip); }
-/* a word made of lit dots, as on the stadium's boards (short capitals only) */
-.lit { -webkit-mask-image: radial-gradient(circle, #000 1.05px, transparent 1.3px); mask-image: radial-gradient(circle, #000 1.05px, transparent 1.3px);
-  -webkit-mask-size: 2.6px 2.6px; mask-size: 2.6px 2.6px; }
+/* the tan faceplate: every headline plate and every panel that is not a card. Tan with its grain, the engraved groove 7px in from the
+   black edge, a slotted screw in each corner (the ::after), the lip under it. Its words are ink; nothing on it is white or tan. */
+.board { position: relative; border: 2px solid #000; border-radius: var(--r); color: var(--ink); background: var(--plate-bg); box-shadow: var(--plate-groove), var(--sk-lip); }
+.board::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--screws); }
 
 /* ---- the press: the app's Spring (96% the moment a finger lands, back a hair past 100% and settles) ---- */
 .press { cursor: pointer; transition: scale .42s cubic-bezier(.3, 1.7, .5, 1); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
