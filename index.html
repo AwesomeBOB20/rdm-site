@@ -265,7 +265,7 @@ const COPY = {
     title: "Train your hands. <span class='cb'>Start with the tool.</span>",
     toldMe: "What you told me",
     myRead: "My read",
-    readIntro: "You want to practice on your own. Good. The tool is exactly that: 500+ exercises with audio, the metronome, and the sight-reading lab. Use it every day and you get cleaner. No matter what.",
+    readIntro: "You want to practice on your own. Good. The tool is exactly that: 1,000+ exercises with audio, the metronome, the sight-reading lab, a grid generator and a music writer. Use it every day and you get cleaner. No matter what.",
     /* THE REAL APP, IN A LAPTOP AND A PHONE. Not the tool on its own and not a mockup: the nav rail, the
        bottom tab bar and the brand background are the shipping app's, captured through
        rdm-app-react/dev-harness/toolframe.html, which mounts a real tool in the real shell with a
@@ -274,11 +274,13 @@ const COPY = {
        interface that no longer exists.
        To rebuild: node appshot2.cjs (shell and tool as two layers, because Chrome gives an iframe an
        opaque white base and the brand background can never show through it), then frames.py. */
-    shotsTitle: "Three tools, on your laptop and your phone",
+    shotsTitle: "Five tools, on your laptop and your phone",
     shots: [
-      { img: "assets/tool/playalongs.png",   h: 502, cap: "Playalongs<span>500+ exercises with the audio to play along to</span>" },
-      { img: "assets/tool/metronome.png",    h: 502, cap: "Metronome<span>Stack subdivisions most metronomes cannot play</span>" },
-      { img: "assets/tool/sightreading.png", h: 502, cap: "Sight-Reading Lab<span>A brand new page every time you tap generate</span>" }
+      { img: "assets/tool/playalongs.png",   h: 502, cap: "Playalongs<span>1,000+ exercises with the audio to play along to</span>" },
+      { img: "assets/tool/writer.png",       h: 502, cap: "Music Writer<span>Write any lick note by note and hear how it should sound</span>" },
+      { img: "assets/tool/sightreading.png", h: 502, cap: "Sight-Reading Lab<span>A brand new page every time you tap generate</span>" },
+      { img: "assets/tool/gridgen.png",      h: 502, cap: "Grid Generator<span>A new grid whenever you want one</span>" },
+      { img: "assets/tool/metronome.png",    h: 502, cap: "Metronome<span>Stack subdivisions most metronomes cannot play</span>" }
     ],
     cta: "Start the $1 trial &rarr;",
     price: "$1 for 7 days, then $9.99/mo. Cancel anytime.",
