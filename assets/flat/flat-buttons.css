@@ -1,0 +1,46 @@
+/* MOCK-UP 2026-12-14, shared by every page mock-up in this folder.
+   His brief: "the exact same colors, layout etc. but i want the buttons to ALL look like the new flat props design. change the
+   background to the live stadium (no sound)".
+   So this file changes only two things on top of the real page's own CSS:
+     1. the background: the page's purple wash over "Background 3.png" is replaced by the app's live stadium (stadium.js);
+     2. every button becomes a painted flat, the app tools' button (looks/tools/_flats-all.css, thinLips since 12-09):
+        grain + a shade toward the bottom, 2px black, 10px corners, a thin white line 5px inside, a 1.5px black lip under it,
+        flat white words (no text shadow, his 11-17 rule), and the Spring press.
+   Each button keeps the colour it has on the live page. Nothing else (cards, bars, words, spacing) is touched. */
+:root {
+  --fp-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fp-shade: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .17));
+}
+
+/* ---- 1. the stadium behind the page ---- */
+html, body { background: #10161a !important; }
+.bg-fx { display: none !important; }
+.world-bg { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; overflow: hidden; }
+.world-bg canvas { position: absolute; max-width: none; }
+
+/* ---- 2. the painted flat, on every button ---- */
+.btn, .nav-links a, .nav-cta, .mb-btn, .foot-btn, .vf-play, .faq-icon, .pp-plat, .fp {
+  background-image: var(--fp-shade), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important;
+  background-repeat: no-repeat, repeat !important;
+  border: 2px solid #000 !important;
+  border-radius: 10px !important;
+  outline: 1.5px solid rgba(255, 255, 255, .48);
+  outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b !important;
+  text-shadow: none !important;
+  transition: scale .42s cubic-bezier(.3, 1.7, .5, 1), transform .25s, filter .15s !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover, .nav-links a:hover, .nav-cta:hover, .mb-btn:hover, .foot-btn:hover { transform: none !important; filter: brightness(1.06); }
+.btn:active, .nav-links a:active, .nav-cta:active, .mb-btn:active, .foot-btn:active, .vf-play:active, .faq-q:active .faq-icon {
+  scale: .96; transition: scale .08s cubic-bezier(.2, 0, 0, 1) !important;
+}
+.btn:focus-visible, .nav-links a:focus-visible, .nav-cta:focus-visible, .mb-btn:focus-visible, .foot-btn:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000 !important; }
+
+/* round ones stay round (the play button), small square keys stay small */
+.vf-play { border-radius: 50% !important; outline-offset: -6px; }
+.vf-play:active { scale: .96; }
+.faq-icon { border-radius: 8px !important; outline-width: 1.2px; outline-offset: -4px; }
+.pp-plat { border-radius: 10px !important; outline-offset: -4px; }
+.pp-plat svg { border-radius: 6px !important; }

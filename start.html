@@ -490,8 +490,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 .hero-free a{color:#fff;font-weight:700;text-underline-offset:3px;}
 @media (max-width:820px){ .rv-grid{grid-template-columns:1fr;} }
 </style>
+<!-- The new look (his 12-14 sign-off on the mock-up, 0-DOCS/mockups/pages-2026-12-14): every button and panel a flat prop, the glass cards kept, the app's live stadium behind the page (no sound). -->
+<link rel="stylesheet" href="assets/flat/flat-buttons.css">
+<link rel="stylesheet" href="assets/flat/start.css">
 </head>
 <body>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="bg-fx"></div>
 <div class="site">
 
@@ -823,5 +827,6 @@ document.querySelectorAll(".vf-poster").forEach(function (box) {
   });
 });
 </script>
+<script src="assets/flat/stadium.js"></script>
 </body>
 </html>

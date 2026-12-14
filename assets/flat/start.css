@@ -1,0 +1,89 @@
+/* MOCK-UP 2026-12-14, the app landing page only (start.html): every PANEL as a flat prop too.
+   His: "go through every panel here and redesign ... design this all better" (with screenshots of the FAQ rows, the footer band,
+   the coach card, the quote cards, the metronome note and the RDM PLAYALONGS label).
+   The flat-prop recipe from the app's tools and Community cards, on every panel:
+     grain + a shade toward the bottom, 2px black, 10px corners, a thin white line 5px inside, a 1.5px black lip, no soft drop shadow,
+     flat words (no text shadow), one colour per panel, no highlight boxes inside a panel.
+   Colours stay the page's own: purple #96318d, teal #047078, orange #d35400, tan #fff0d3, the footer's deep purple #792671.
+   The glassy clear dark ones stay glass, his call ("what we had was better. which was the glassy clear dark look. revert all times
+   you replaced the glassy"): the tool cards, the store reviews, the price cards (with the purple ring on Yearly), the strip of
+   lines they made, and the dark labels. */
+:root {
+  --fl-lip: 0 1.5px 0 #06090b;
+  --fl-dark: #1f343b;
+}
+
+/* ---- the recipe ---- */
+.card:not(.toolcard):not(.rv), .qcard, .bignote, .about-photo, .vidframe, .hero-eyebrow, .eyebrow.blue, .eyebrow.purple, .about-card .eyebrow, .toolicon, .wicon, .foot-pill {
+  background-image: var(--fp-shade), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important;
+  background-repeat: no-repeat, repeat !important;
+  border: 2px solid #000 !important;
+  border-radius: 10px !important;
+  outline: 1.5px solid rgba(255, 255, 255, .48);
+  outline-offset: -5px;
+  box-shadow: var(--fl-lip) !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.card:not(.toolcard):not(.rv) *, .qcard *, .bignote { text-shadow: none !important; }
+/* tan panels: the white line would vanish on tan, so it is drawn a touch stronger */
+.card:not(.toolcard):not(.rv):not(.wcard), .foot-pill {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .06)), var(--fp-noise) !important;
+  outline-color: rgba(0, 0, 0, .16) !important; }
+.card:not(.toolcard):not(.rv):not(.wcard) { background-color: #fff0d3 !important; }
+/* the tan and colour panels never lift on hover (a flat is a thing, not a link); the glass cards keep their lift */
+.card:not(.toolcard):not(.rv):hover { transform: none !important; }
+
+/* ---- the why cards: one colour each, like the quote cards (no colour band over a tan body) ---- */
+.wcard.wc-purple { background-color: #96318d !important; } .wcard.wc-teal { background-color: #047078 !important; } .wcard.wc-orange { background-color: #d35400 !important; }
+.wcard .wband { background: none !important; border-bottom: 2px solid rgba(255, 255, 255, .25) !important; margin: 0 14px; padding-left: 4px !important; padding-right: 4px !important; }
+.wcard p { color: #fff !important; }
+.wicon { background-color: rgba(0, 0, 0, .28) !important; border-radius: 8px !important; outline-width: 1.2px; outline-offset: -4px; }
+
+/* ---- the quote cards ---- */
+.qcard blockquote { text-shadow: none !important; }
+
+/* ---- the metronome note ---- */
+.bignote { background-color: #047078 !important; }
+
+/* ---- labels: the coloured ones become small flats; the dark see-through ones (TRAIN YOUR HANDS...) stay as they were ---- */
+.hero-eyebrow, .eyebrow.blue, .eyebrow.purple, .about-card .eyebrow { border-radius: 8px !important; outline-width: 1.2px; outline-offset: -4px; }
+.hero-eyebrow, .eyebrow.blue { background-color: #047078 !important; }
+.eyebrow.purple, .about-card .eyebrow { background-color: #96318d !important; color: #fff !important; }
+
+/* ---- the coach card: one colour, so the orange box inside it goes; the line stays, in bold ---- */
+.about-card p.creds-cap { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; color: #000 !important; }
+.about-photo { outline: 1.5px solid rgba(255, 255, 255, .48); }
+
+/* ---- the tool icons: square keys ---- */
+.toolicon { border-radius: 10px !important; }
+
+/* ---- the top bar, the footer, the phone's buy bar: the same grain on their colour (the strip of lines stays glassy) ---- */
+nav, .site-footer, .mobile-buybar { background-image: var(--fp-noise) !important; background-size: 140px 140px !important; }
+.site-footer { box-shadow: none !important; }
+.foot-pill { background-color: #fff !important; }
+.mobile-buybar { box-shadow: none !important; }
+
+/* ---- the videos ---- */
+.vidframe { background-color: #000 !important; }
+.vidframe video { border-radius: 8px !important; clip-path: inset(0 round 8px) !important; }
+
+/* ---- headlines over the stadium: his pick B (12-14). Brighter brand teal + a dark glow behind the words, so they read on the
+   busy picture (the old soft shadow was made for the flat purple). Orange words keep #d35400, the only brand orange.
+   Titles inside tan cards keep no shadow. ---- */
+h1, h2 { text-shadow: 0 2px 3px rgba(0, 0, 0, .55), 0 0 22px rgba(0, 0, 0, .55) !important; }
+h1 .cb, h2 .cb { color: #06aeb9 !important; }
+.card h2, .card h1, .about-card h2, .cmp-title { text-shadow: none !important; }
+
+/* ---- the footer: his pick C (12-14). No boxes: white words straight on the deep purple, so tan is the only light colour ---- */
+.foot-pill { background: none !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; color: #fff !important; padding: 4px 0 !important; }
+.foot-pill b, .foot-pill strong, .foot-pill a { color: #fff !important; }
+
+/* ---- the footer, smaller (his 12-14: "doesnt the footer look a little dummy big?"): less padding, smaller words and buttons,
+   the three social buttons on one row on a phone ---- */
+.site-footer { padding: 24px 16px 26px !important; }
+.foot-pill { font-size: .84rem !important; line-height: 1.5 !important; padding: 2px 0 !important; }
+.foot-pill:last-child { opacity: .8; font-size: .78rem !important; }
+.foot-social { margin: 12px 0 !important; gap: 8px !important; }
+.foot-btn { padding: 6px 14px !important; font-size: .82rem !important; }
