@@ -55,7 +55,7 @@ img{max-width:100%;height:auto;}
 .progress-wrap{width:100%;max-width:680px;margin:0 auto;padding:18px 18px 0;}
 .progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.8rem;color:rgba(255,255,255,.7);font-weight:500;}
 .progress-bar{height:10px;background:rgba(0,0,0,.35);border:2px solid #000;border-radius:999px;overflow:hidden;}
-.progress-fill{height:100%;width:0;background:var(--orange);transition:width .35s cubic-bezier(.2,.7,.2,1);}
+.progress-fill{height:100%;width:0;background-color:var(--blue-darker);transition:width .35s cubic-bezier(.2,.7,.2,1);}
 .progress-wrap.hide{display:none;}
 
 /* screens */
@@ -416,7 +416,7 @@ body .site-footer{background:none !important;border:0 !important;}
         <h1 id="h-start">What do you <span class="co">need right now?</span></h1>
         <p class="sub">Pick one and I'll take you there.</p>
         <div class="picks">
-          <button class="pick c-blue" type="button" data-go="apply"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="t"><b>Work with me 1-on-1</b><small>Serious about drumming but not sure what to do next? I fix what you can't fix on your own and help you make the line you want.</small></span><span class="to"><span class="w">Apply</span> <span class="ar" aria-hidden="true">&rarr;</span></span></button>
+          <button class="pick c-blue" type="button" data-go="coach"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="t"><b>Work with me 1-on-1</b><small>Serious about drumming but not sure what to do next? I fix what you can't fix on your own and help you make the line you want.</small></span><span class="to"><span class="w">Apply</span> <span class="ar" aria-hidden="true">&rarr;</span></span></button>
           <button class="pick c-purple" type="button" data-go="tool"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8"/><path d="m22 2-8 8"/><ellipse cx="12" cy="9" rx="10" ry="5"/><path d="M7 13.4v7.9"/><path d="M12 14v8"/><path d="M17 13.4v7.9"/><path d="M2 9v8a10 5 0 0 0 20 0V9"/></svg></span><span class="t"><b>Practice on your own</b><small>Play along with 1,000+ exercises that build your chops, train your ears, guide your practice and much more.</small></span><span class="to"><span class="w">See the tool</span> <span class="ar" aria-hidden="true">&rarr;</span></span></button>
           <button class="pick c-orange" type="button" data-go="book"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="t"><b>Learn on your own</b><small>Get the technical foundation behind clean playing through grids and variations, and learn to build your own exercises so you never run out of things to work on.</small></span><span class="to"><span class="w">See the book</span> <span class="ar" aria-hidden="true">&rarr;</span></span></button>
         </div>
@@ -444,6 +444,32 @@ body .site-footer{background:none !important;border:0 !important;}
         </div>
       </section>
 
+      <!-- 2. COACHING (2026-12-15, his two steps): auditioning or just getting better, then how ready. The uncommitted auditioner gets the
+           free training; the uncommitted "just getting better" drummer gets The RDM Playalongs; anyone committed gets the application. -->
+      <section class="screen" id="s-coach" aria-labelledby="h-coach">
+        <h2 class="q-title" id="h-coach">What are you <span class="co">going for?</span></h2>
+        <div class="opts">
+        <button class="opt c-blue" type="button" data-go="aud"><span class="dot" aria-hidden="true"></span>I'm auditioning and want to make a drumline</button>
+        <button class="opt c-blue" type="button" data-go="better"><span class="dot" aria-hidden="true"></span>I just want to get better</button>
+        </div>
+        <div class="row"><button class="back" type="button" data-back>&larr; Back</button></div>
+      </section>
+      <section class="screen" id="s-aud" aria-labelledby="h-aud">
+        <h2 class="q-title" id="h-aud">How ready are you <span class="co">to get help?</span></h2>
+        <div class="opts">
+        <button class="opt c-blue" type="button" data-go="apply"><span class="dot" aria-hidden="true"></span>I'm committed. I want help making the line.</button>
+        <button class="opt c-blue" type="button" data-go="training"><span class="dot" aria-hidden="true"></span>I'm thinking about it, but I'm not sure yet.</button>
+        </div>
+        <div class="row"><button class="back" type="button" data-back>&larr; Back</button></div>
+      </section>
+      <section class="screen" id="s-better" aria-labelledby="h-better">
+        <h2 class="q-title" id="h-better">How <span class="co">serious are you?</span></h2>
+        <div class="opts">
+        <button class="opt c-blue" type="button" data-go="apply"><span class="dot" aria-hidden="true"></span>I'm serious about getting better and want help.</button>
+        <button class="opt c-blue" type="button" data-go="tool"><span class="dot" aria-hidden="true"></span>I just want something to practice with.</button>
+        </div>
+        <div class="row"><button class="back" type="button" data-back>&larr; Back</button></div>
+      </section>
       <!-- 3. PARENT: the same three choices, said to a parent; coaching goes straight to the application -->
       <section class="screen" id="s-parent" aria-labelledby="h-parent">
         <h2 class="q-title" id="h-parent">What would help <span class="co">your drummer?</span><span class="q-hint">Parents are usually part of this, so you're in the right place.</span></h2>
@@ -476,6 +502,7 @@ var GO = {
   book: "book.html",
   apply: "coaching-application.html",
   "apply-parent": "coaching-application.html?who=parent",
+  training: "training.html",
   look: "https://app.rudimentaldrummingmastery.com/signup"
 };
 var NAMES = { tool: "the app landing page ($1 trial)", book: "the Gridding Handbook page", apply: "the coaching application",
@@ -493,7 +520,7 @@ function leave(key) {
 var trail = ["start"];
 /* the step bar, only on the coaching path (the old quiz hid it on the first screen too) */
 function progress(id) {
-  var steps = { coach: [1, 50], who: [2, 100] }, s = steps[id], w = document.getElementById("progress");
+  var steps = { coach: [1, 50], aud: [2, 100], better: [2, 100] }, s = steps[id], w = document.getElementById("progress");
   w.classList.toggle("hide", !s); if (!s) return;
   document.getElementById("pstep").textContent = "Step " + s[0] + " of 2";
   document.getElementById("ppct").textContent = s[1] + "%";
