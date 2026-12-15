@@ -1,0 +1,64 @@
+/* MOCK-UP 2026-12-14, the Gridding Handbook page (book.html), in the look he signed off on for the landing page: same colours,
+   same layout, the app's live stadium behind (stadium.js), every panel and button a flat prop. The parts it shares with the
+   landing page (top bar, FAQ, footer, phone buy bar, headline glow) use the landing page's rules (start.css).
+   The flat recipe: grain + a shade toward the bottom, 2px black, 10px corners, a thin line 5px inside, a 1.5px black lip.
+   One colour per panel: no lighter boxes inside a panel. */
+.bg { display: none !important; }   /* this page's own photo layer: the stadium replaces it */
+
+/* ---- the panels (tan, blue, purple), the FAQ rows, the book frame: flats ---- */
+.panel, .faq-item, .bookframe {
+  background-image: var(--fp-shade), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important; background-repeat: no-repeat, repeat !important;
+  border: 2px solid #000 !important; border-radius: 10px !important;
+  outline: 1.5px solid rgba(255, 255, 255, .48); outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b !important;
+}
+.panel--tan, .faq-item {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .06)), var(--fp-noise) !important;
+  outline-color: rgba(0, 0, 0, .16) !important;
+}
+.panel h2 { text-shadow: none !important; }
+.faq-q:focus-visible { border-radius: 8px !important; }
+/* the book picture's frame: one colour (it was a purple-to-teal blend) */
+.bookframe { background-color: #96318d !important; }
+.bookframe img { border-radius: 6px !important; }
+
+/* ---- the labels: the top one a small teal flat, the exercise names small purple flats ---- */
+.eyebrow, .chip {
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  border-radius: 8px !important; outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px;
+  box-shadow: 0 1.5px 0 #06090b !important; text-shadow: none !important;
+}
+
+/* ---- the three steps on the purple panel: no lighter box each, just a line between; the number a small orange flat ---- */
+.step { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 4px 6px !important; }
+.step + .step { border-left: 1.5px solid rgba(255, 255, 255, .28) !important; padding-left: 18px !important; }
+@media (max-width: 820px) {
+  .step + .step { border-left: 0 !important; border-top: 1.5px solid rgba(255, 255, 255, .28) !important; padding: 14px 6px 4px !important; }
+}
+.step .n {
+  border-radius: 8px !important;
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px; box-shadow: 0 1.5px 0 #06090b !important;
+}
+
+/* ---- the numbers strip under the hero: stays dark glass (his rule for the clear dark ones), corners matched ---- */
+.stat { border-radius: 10px !important; }
+
+/* ---- the photo of him: keeps its circle, gets the lip instead of the soft shadow ---- */
+.author-photo { box-shadow: 0 1.5px 0 #06090b !important; }
+
+/* ---- words over the stadium: the landing page's pick B, a dark glow; brighter teal ---- */
+h1, .faq h2 { text-shadow: 0 2px 3px rgba(0, 0, 0, .55), 0 0 22px rgba(0, 0, 0, .55) !important; }
+.hero p.lede, .price, .microtrust, .trust span, .altline { text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+/* ---- top bar, phone buy bar, footer: the landing page's ---- */
+nav, .site-footer, .mobile-buybar { background-image: var(--fp-noise) !important; background-size: 140px 140px !important; }
+.mobile-buybar { box-shadow: none !important; }
+.site-footer { box-shadow: none !important; padding: 24px 16px 26px !important; }
+.foot-pill { background: none !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; color: #fff !important;
+  font-size: .84rem !important; line-height: 1.5 !important; padding: 2px 0 !important; }
+.foot-pill b, .foot-pill strong, .foot-pill a { color: #fff !important; }
+.foot-pill:last-child { opacity: .8; font-size: .78rem !important; }
+.foot-social { margin: 12px 0 !important; gap: 8px !important; }
+.foot-btn { padding: 6px 14px !important; font-size: .82rem !important; }

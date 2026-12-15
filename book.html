@@ -223,8 +223,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta name="twitter:title" content="The Drummer's Gridding Handbook">
 <meta name="twitter:description" content="150 pages of grids: 6 grid types, 12 variations, and 100+ pages of exercises across Eights, Bucks, Double Beat, Huggadics, and Huckgadics. Instant download, $27.">
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-book.png">
+<!-- The new look (2026-12-14): flat props over the live stadium. -->
+<link rel="stylesheet" href="assets/flat/flat-buttons.css">
+<link rel="stylesheet" href="assets/flat/book.css">
 </head>
 <body>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="bg" aria-hidden="true"></div>
 
 <nav>
@@ -450,5 +454,6 @@ document.querySelectorAll('.faq-q').forEach(function(btn){
   watch.forEach(function(w){ io.observe(w); });
 })();
 </script>
+<script src="assets/flat/stadium.js"></script>
 </body>
 </html>

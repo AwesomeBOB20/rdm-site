@@ -1,0 +1,53 @@
+/* MOCK-UP 2026-12-14, the Gridding Handbook thank-you page (thank-you-book.html), in the look he signed off on for the landing
+   page: same colours, same layout, the app's live stadium behind (stadium.js), the card and every button a flat prop.
+   The flat recipe: grain + a shade toward the bottom, 2px black, 10px corners, a thin line 5px inside, a 1.5px black lip.
+   One colour per panel: the three steps lose their lighter boxes inside the tan card. */
+.bg { display: none !important; }   /* this page's own photo layer: the stadium replaces it */
+.wrap, .site-footer { position: relative; z-index: 1; }
+
+/* ---- the tan card: a flat ---- */
+.card {
+  background-color: #fff0d3 !important;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .05)), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important; background-repeat: no-repeat, repeat !important;
+  border-radius: 10px !important; box-shadow: 0 1.5px 0 #06090b !important;
+  outline: 1.5px solid rgba(0, 0, 0, .16); outline-offset: -5px;
+}
+
+/* ---- "Payment Confirmed": a small teal flat ---- */
+.badge {
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  border-radius: 8px !important; outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px;
+  box-shadow: 0 1.5px 0 #06090b !important; text-shadow: none !important;
+}
+
+/* ---- the steps: no lighter box each, a line between; the number a small purple flat ---- */
+.step { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 4px 2px !important; }
+.step + .step { border-top: 1.5px solid rgba(0, 0, 0, .14) !important; padding-top: 16px !important; }
+.step .n {
+  border-radius: 8px !important;
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px; box-shadow: 0 1.5px 0 #06090b !important;
+}
+
+/* ---- the line under the card sits on the stadium: a dark glow ---- */
+.foot { color: rgba(255, 255, 255, .9) !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .8), 0 0 14px rgba(0, 0, 0, .6); }
+
+/* ---- footer: the landing page's ---- */
+.site-footer { background-image: var(--fp-noise) !important; background-size: 140px 140px !important; box-shadow: none !important;
+  padding: 24px 16px 26px !important; }
+.foot-pill { background: none !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; color: #fff !important;
+  font-size: .84rem !important; line-height: 1.5 !important; padding: 2px 0 !important; }
+.foot-pill b, .foot-pill strong, .foot-pill a { color: #fff !important; }
+.foot-pill:last-child { opacity: .8; font-size: .78rem !important; }
+.foot-social { margin: 12px 0 !important; gap: 8px !important; }
+.foot-btn { padding: 6px 14px !important; font-size: .82rem !important; }
+
+/* ---- the long email address breaks onto the next line instead of pushing a 320px phone sideways (it did on the live page too) ---- */
+.card a.link { overflow-wrap: anywhere; }
+
+/* ---- the same purple bar on top as every other page (his 12-14: one header height everywhere). The logo used to float above
+   the card; it moves into the bar (64px, set for every page in flat-buttons.css). ---- */
+.topbar { position: relative; z-index: 1; width: 100%; display: flex; align-items: center; justify-content: center;
+  background-color: #96318d; background-image: var(--fp-noise); background-size: 140px 140px; border-bottom: 2px solid #000; }
+.topbar a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

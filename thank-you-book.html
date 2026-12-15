@@ -90,11 +90,15 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta name="twitter:title" content="Your Gridding Handbook Is On The Way">
 <meta name="twitter:description" content="Your download link is on its way to your inbox.">
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
+<!-- The new look (2026-12-14): flat props over the live stadium. -->
+<link rel="stylesheet" href="assets/flat/flat-buttons.css">
+<link rel="stylesheet" href="assets/flat/thank-you-book.css">
 </head>
 <body>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="bg" aria-hidden="true"></div>
+<div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
 <div class="wrap">
-  <img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM" class="logo">
   <div class="card">
     <span class="badge">Payment Confirmed</span>
     <h1>Your <span class="o">Gridding Handbook</span> is on the way 🥁</h1>
@@ -132,5 +136,6 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 </footer>
 <script>/* analytics — book purchase conversion (Stripe redirect target) */
 if(window.rdmTrack) rdmTrack('Purchase', { product:'GriddingHandbook', value:27, currency:'USD' });</script>
+<script src="assets/flat/stadium.js"></script>
 </body>
 </html>
