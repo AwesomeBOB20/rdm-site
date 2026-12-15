@@ -44,3 +44,12 @@ html, body { background: #10161a !important; }
 .faq-icon { border-radius: 8px !important; outline-width: 1.2px; outline-offset: -4px; }
 .pp-plat { border-radius: 10px !important; outline-offset: -4px; }
 .pp-plat svg { border-radius: 6px !important; }
+
+/* ---- one top bar, the same height on every page and every screen (his 12-14: "i dont like that the headers for the different
+   pages are different heights ... the less heights there are the better"). They were 58 to 80px and changed with the width.
+   Now 64px including the 2px black line under it, with the logo 40px tall, everywhere. ---- */
+.topbar, nav:has(.nav-logo) {
+  box-sizing: border-box !important; height: 64px !important; min-height: 64px !important;
+  padding-top: 0 !important; padding-bottom: 0 !important;
+}
+.topbar img, .nav-logo { height: 40px !important; width: auto !important; display: block; }
