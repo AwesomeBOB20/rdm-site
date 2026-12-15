@@ -51,3 +51,103 @@
 .topbar { position: relative; z-index: 1; width: 100%; display: flex; align-items: center; justify-content: center;
   background-color: #96318d; background-image: var(--fp-noise); background-size: 140px 140px; border-bottom: 2px solid #000; }
 .topbar a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- what is inside the app (his 12-14 wording, rebalanced the same night: "looks less balanced, redesign?"). Step 3 stays as short as
+   steps 1 and 2; the five tools plus the challenges and community sit under the steps in an even 2 x 3 grid (1 column on a phone),
+   no boxes inside the card (one colour per panel), just a purple line over each cell. ---- */
+.inside { max-width: 520px; margin: 0 auto 24px; text-align: left; }
+.inside h2 { text-align: center; font-size: 1.15rem; font-weight: 700; color: #96318d; margin-bottom: 14px; text-shadow: none !important; }
+.inside-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+.inside .tool { border-top: 2px solid #96318d; padding-top: 9px; }
+.inside .tool b { display: block; font-size: 1rem; color: #000; margin-bottom: 3px; }
+.inside .tool > span { display: block; font-size: .9rem; color: #333; line-height: 1.45; }
+.inside-end { text-align: center; margin-top: 20px; font-size: .98rem; font-weight: 600; color: #000; }
+@media (max-width: 520px) { .inside-grid { grid-template-columns: 1fr; gap: 14px; } }
+
+/* ---- the step numbers in the three brand colours (his 12-14: "make 2 orange, make 3 blue"): 1 purple, 2 orange, 3 the dark teal
+   (white words on blue are always #047078) ---- */
+.steps .step:nth-child(2) .n { background-color: #d35400 !important; }
+.steps .step:nth-child(3) .n { background-color: #047078 !important; }
+
+/* ---- the "Inside" section in blue, matching step 3's number (his 12-14: "blue instead purple?"): #047078, which reads on tan ---- */
+.inside h2 { color: #047078 !important; }
+.inside .tool { border-top-color: #047078 !important; }
+
+/* ---- each tool with its picture and its icon (his 12-14: "show some enticing screenshots of the app for each one", "computer firefox
+   screenshots", "use the icons for each tools"). The pictures are the real desktop app in the new look (Firefox, 1280 wide), cut to the
+   same 4:3; the icons are the app's own nav icons on the landing page's colour keys. The section uses the card's full width now. ---- */
+.inside { max-width: none; }
+.inside-grid { gap: 22px 20px; }
+.inside .tool { border-top: 0 !important; padding-top: 0; }
+/* each picture is the full desktop screen with the phone in front (its own frame and see-through corners, his 12-14: "a real full desktop
+   image full screen with the nav rail and everything ... do that for phone too"); the Home leads, wide */
+.inside .shot, .inside .hero { display: block; width: 100%; height: auto; margin-bottom: 10px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .22)); }
+.inside .shot { aspect-ratio: 900 / 575; }
+.inside .hero { aspect-ratio: 1200 / 767; margin: 0 auto 22px; }
+.inside .tname { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+.inside .tname b { margin: 0; font-size: 1rem; line-height: 1.2; }
+.inside .ticon { flex: 0 0 auto; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+  border: 2px solid #000; border-radius: 8px; box-shadow: 0 1.5px 0 #06090b;
+  background-image: var(--fp-shade), var(--fp-noise); background-size: 100% 100%, 140px 140px;
+  outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px; }
+.inside .ticon svg { width: 17px; height: 17px; }
+.ti-blue { background-color: #047078; } .ti-orange { background-color: #d35400; } .ti-purple { background-color: #96318d; }
+/* the community key is tan with a black drawing (his 12-14: "make the community icon tan"); the thin inner line goes dark on tan */
+.ti-tan { background-color: #fff0d3; outline-color: rgba(0, 0, 0, .16) !important; }
+
+/* ---- the "Inside" headline as a teal flat banner with the app's own icon (his 12-15: "this headline can go, or redesign it to look
+   way nicer"): the badge recipe at full width, "Inside" small over "The RDM Playalongs" in white ---- */
+.inside .inside-head { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 18px;
+  padding: 12px 20px; color: #fff !important; text-align: left;
+  background-color: #047078; background-image: var(--fp-shade), var(--fp-noise); background-size: 100% 100%, 140px 140px;
+  border: 2px solid #000; border-radius: 10px; box-shadow: 0 1.5px 0 #06090b;
+  outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -5px; }
+/* the app's own icon, as it sits on a phone (his 12-15: "the actual app logo ... I don't like this little circle") */
+.inside-head img { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px; border: 2px solid #000; box-shadow: 0 1.5px 0 #06090b; }
+.inside-head span { display: flex; flex-direction: column; font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.inside-head small { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin-bottom: 3px; }
+@media (max-width: 400px) { .inside .inside-head { gap: 11px; padding: 10px 14px; }
+  .inside-head img { width: 44px; height: 44px; } .inside-head span { font-size: 1.22rem; } }
+@media (max-width: 340px) { .inside .inside-head { gap: 8px; padding: 10px 10px; } .inside-head img { width: 34px; height: 34px; border-radius: 9px; }
+  .inside-head span { font-size: .94rem; white-space: nowrap; } }
+
+/* ---- the whole "Inside" section is a dropdown (his 12-15: "maybe make all this step 3 stuff a dropdown option?"): closed, the page
+   goes straight from step 3 to the $1 button; the banner opens it, its chevron turns over ---- */
+.inside .inside-head { cursor: pointer; list-style: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .15s ease; }
+.inside .inside-head::-webkit-details-marker { display: none; }
+.inside .inside-head::marker { content: ""; }
+.inside .inside-head:hover { transform: translateY(-1px); }
+.inside .inside-head:focus-visible { outline: 2px solid #047078; outline-offset: 3px; }
+.inside-head .chev { flex: 0 0 auto; width: 24px; height: 24px; margin-left: 4px; transition: transform .2s ease; }
+.inside[open] .inside-head .chev { transform: rotate(180deg); }
+.inside:not([open]) .inside-head { margin-bottom: 0; }
+.inside { margin-bottom: 18px; }
+.inside-end { margin-top: 0; margin-bottom: 14px; }
+@media (max-width: 340px) { .inside-head .chev { width: 20px; height: 20px; margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .inside .inside-head, .inside-head .chev { transition: none; } }
+/* the chevron takes room: the title stays on one line from 320 up */
+@media (max-width: 400px) { .inside-head span { font-size: 1.1rem; white-space: nowrap; } .inside-head .chev { width: 20px; height: 20px; margin-left: 0; } }
+@media (max-width: 340px) { .inside .inside-head { gap: 7px; padding: 10px 9px; } .inside-head img { width: 32px; height: 32px; }
+  .inside-head span { font-size: .88rem; } .inside-head small { font-size: .62rem; letter-spacing: .1em; } .inside-head .chev { width: 18px; height: 18px; } }
+/* the slide (his 12-15: "animation for dropdown pls?"): the script grows .inside-body's height, so the gap under the banner lives inside
+   it and slides with it; the chevron turns the moment it is tapped (.is-open), not when the slide ends */
+.inside .inside-head, .inside:not([open]) .inside-head { margin-bottom: 0; }
+.inside-body { padding-top: 18px; }
+.inside[open] .inside-head .chev { transform: none; }
+.inside.is-open .inside-head .chev { transform: rotate(180deg); }
+.inside-head .chev { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) { .inside-head .chev { transition: none; } }
+
+/* ---- step 3 IS the dropdown now (his 12-15: "remove the see whats inside button and just make the 3rd step where the chevron is ...
+   make that the button but make it still look normal"): the step looks as it did, plus a teal chevron on the right; the banner and the
+   black "$1" line are gone ---- */
+.step-toggle { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.step-toggle .chev { flex: 0 0 auto; width: 22px; height: 22px; align-self: center; margin-left: auto;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), translate .15s ease; }
+.step-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+@media (hover: hover) { .step-toggle:hover .chev { translate: 0 2px; } }
+.step-toggle:focus-visible { outline: 2px solid #047078; outline-offset: 4px; border-radius: 10px !important; }
+.inside[hidden] { display: none !important; }
+.inside-body { padding-top: 0; }
+@media (prefers-reduced-motion: reduce) { .step-toggle .chev { transition: none; } }

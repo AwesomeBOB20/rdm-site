@@ -113,9 +113,30 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
         <div class="n">2</div>
         <div><h3>Start slow</h3><p>Open any page, put on a metronome, and practice way slower than you think you should.</p></div>
       </div>
-      <div class="step">
+      <div class="step step-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="inside">
         <div class="n">3</div>
-        <div><h3>Grid it with the practice app</h3><p>Make a free RDM account and you get cut-down versions of the tools, including the Playalongs, the Metronome with the marching subdivisions most metronomes do not have, and the Sight-Reading Lab. It is the fastest way to actually play what is in the book.</p></div>
+        <div><h3>Grid it with The RDM Playalongs</h3><p>Five tools in one app, built to get your hands clean. Here's what's inside.</p></div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#047078" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="inside" id="inside" hidden>
+      <div class="inside-body">
+      <img class="hero" src="assets/app-shots/home.webp" alt="The RDM Playalongs Home on a computer and on a phone" width="1200" height="767">
+      <div class="inside-grid">
+        <div class="tool"><img class="shot" src="assets/app-shots/playalongs.webp" alt="The RDM Playalongs with the Bump panel open, on a computer and on a phone" width="900" height="575" loading="lazy">
+          <div class="tname"><span class="ticon ti-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8"/><path d="m22 2-8 8"/><ellipse cx="12" cy="9" rx="10" ry="5"/><path d="M7 13.4v7.9"/><path d="M12 14v8"/><path d="M17 13.4v7.9"/><path d="M2 9v8a10 5 0 0 0 20 0V9"/></svg></span><b>RDM Playalongs</b></div><span>1,000+ exercises that loop at any tempo</span></div>
+        <div class="tool"><img class="shot" src="assets/app-shots/writer.webp" alt="The RDM Music Writer with the Rhythms panel open, on a computer and on a phone" width="900" height="575" loading="lazy">
+          <div class="tname"><span class="ticon ti-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b>RDM Music Writer</b></div><span>Write out your own exercises and hear them played</span></div>
+        <div class="tool"><img class="shot" src="assets/app-shots/sightreading.webp" alt="The RDM Sight-Reading Lab with the Ornaments panel open, on a computer and on a phone" width="900" height="575" loading="lazy">
+          <div class="tname"><span class="ticon ti-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></span><b>RDM Sight-Reading Lab</b></div><span>New music to read every time you press Generate</span></div>
+        <div class="tool"><img class="shot" src="assets/app-shots/grid.webp" alt="The RDM Grid Lab with the Grid panel open, on a computer and on a phone" width="900" height="575" loading="lazy">
+          <div class="tname"><span class="ticon ti-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><b>RDM Grid Lab</b></div><span>Writes grids like the ones in this book and plays them back</span></div>
+        <div class="tool"><img class="shot" src="assets/app-shots/metronome.webp" alt="The RDM Metronome with a four rhythm sequence, on a computer and on a phone" width="900" height="575" loading="lazy">
+          <div class="tname"><span class="ticon ti-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l3 18H6L9 3Z"/><path d="M12 20 15 7"/><path d="M7.5 15h9"/></svg></span><b>RDM Metronome</b></div><span>The marching subdivisions most metronomes don't have</span></div>
+        <div class="tool"><img class="shot" src="assets/app-shots/leaderboard.webp" alt="The leaderboard on a computer and on a phone" width="900" height="575" loading="lazy">
+          <div class="tname"><span class="ticon ti-tan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="4.6" cy="10.6" r="2.1"/><path d="M1.5 18.2a3.4 3.4 0 0 1 3.3-3.4"/><circle cx="19.4" cy="10.6" r="2.1"/><path d="M22.5 18.2a3.4 3.4 0 0 0-3.3-3.4"/></svg></span><b>Challenges + Community</b></div><span>Daily challenges, a leaderboard to rank with other drummers, and drummers all trying to get better. Ask questions, post clips.</span></div>
+      </div>
       </div>
     </div>
 
@@ -137,5 +158,28 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <script>/* analytics — book purchase conversion (Stripe redirect target) */
 if(window.rdmTrack) rdmTrack('Purchase', { product:'GriddingHandbook', value:27, currency:'USD' });</script>
 <script src="assets/flat/stadium.js"></script>
+<script>/* step 3 opens the "Inside" pictures (his 12-15: "remove the see whats inside button and just make the 3rd step ... the button
+   but make it still look normal"). It slides from wherever it is, so a second tap mid-slide turns it around instead of jumping. */
+(function () {
+  var t = document.querySelector(".step-toggle"), panel = document.getElementById("inside"); if (!t || !panel) return;
+  var body = panel.querySelector(".inside-body"), anim = null;
+  var still = !panel.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function toggle() {
+    var opening = t.getAttribute("aria-expanded") !== "true";
+    t.setAttribute("aria-expanded", opening ? "true" : "false");
+    var from = panel.hidden ? 0 : body.getBoundingClientRect().height;
+    if (anim) { anim.cancel(); anim = null; }
+    panel.hidden = false;
+    if (still) { panel.hidden = !opening; return; }
+    var to = opening ? body.scrollHeight : 0;
+    body.style.overflow = "hidden";
+    anim = body.animate([{ height: from + "px", opacity: opening && !from ? 0 : 1 }, { height: to + "px", opacity: opening ? 1 : 0 }],
+      { duration: opening ? 380 : 260, easing: opening ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.4,0,.6,1)" });
+    anim.onfinish = function () { anim = null; body.style.overflow = ""; if (!opening) panel.hidden = true; };
+  }
+  t.addEventListener("click", toggle);
+  t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+})();
+</script>
 </body>
 </html>
