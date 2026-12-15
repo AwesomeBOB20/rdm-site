@@ -1,0 +1,66 @@
+/* MOCK-UP 2026-12-15, the simpler quiz (index-simple.html): the same flat finish as the coaching application (his 12-15: "I like the
+   older quiz look ... like how the coaching application looks right now"), so this is a copy of _shared/coaching-application.css. The
+   quiz and the application share their class names (.opt, .q-title, .progress-bar, .field, .eyebrow), so the same rules apply as-is.
+   The flat recipe: grain + a shade toward the bottom, 2px black, 10px corners, a thin line 5px inside, a 1.5px black lip, flat words. */
+
+/* ---- the answer cards (tan; the picked one the page's dark teal) ---- */
+.opt {
+  background-color: #fff0d3 !important;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .06)), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important; background-repeat: no-repeat, repeat !important;
+  border: 2px solid #000 !important; border-radius: 10px !important;
+  outline: 1.5px solid rgba(0, 0, 0, .16); outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b !important;
+  transition: scale .42s cubic-bezier(.3, 1.7, .5, 1), background-color .14s !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.opt.sel {
+  background-color: #047078 !important;
+  background-image: var(--fp-shade), var(--fp-noise) !important;
+  outline-color: rgba(255, 255, 255, .48);
+}
+@media (hover: hover) { .opt:hover { transform: none !important; filter: brightness(1.03); } }
+.opt:active { transform: none !important; scale: .98; transition: scale .08s cubic-bezier(.2, 0, 0, 1) !important; }
+.opt .box { border-radius: 5px !important; }
+
+/* ---- the last cards (book your call / not right now): tan flats, their labels small flats ---- */
+.result-card {
+  background-color: #fff0d3 !important;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .06)), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important; background-repeat: no-repeat, repeat !important;
+  border-radius: 10px !important; outline: 1.5px solid rgba(0, 0, 0, .16); outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b !important;
+}
+.result-flag, .eyebrow {
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  border-radius: 8px !important; outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px;
+  box-shadow: 0 1.5px 0 #06090b !important; text-shadow: none !important;
+}
+
+/* ---- the typing boxes: white, 10px corners, sunk in (the tools' inputs) ---- */
+.field, .phone-cc { border-radius: 10px !important; box-shadow: inset 0 2px 0 rgba(0, 0, 0, .12) !important; }
+.phone-cc { border-radius: 10px 0 0 10px !important; }
+.phone-wrap .field { border-radius: 0 10px 10px 0 !important; }
+.field.bad, .iti:has(.field.bad) .field { box-shadow: 0 0 0 2px #d35400 !important; }
+.iti__dropdown-content { border-radius: 10px !important; }
+
+/* ---- the progress bar: a sunk track, the fill a flat ---- */
+.progress-bar { border-radius: 6px !important; background: rgba(0, 0, 0, .45) !important; }
+.progress-fill { background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important; }
+
+/* ---- the header and footer bars: the same blue, with the grain ---- */
+.topbar, .site-footer { background-image: var(--fp-noise) !important; background-size: 140px 140px !important; }
+
+/* ---- titles over the stadium (the landing page's pick B): a dark glow behind the words ---- */
+h1, .q-title { text-shadow: 0 2px 3px rgba(0, 0, 0, .55), 0 0 22px rgba(0, 0, 0, .55) !important; }
+.q-hint, .progress-row, .consent, .intro-note { text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.result-card h2 { text-shadow: none !important; }
+
+/* ---- the filled circle / ticked box on a picked answer (his 12-14: "it should match the color of its button"): the picked card's
+   own teal instead of orange, with a white ring inside the black edge so it still reads as filled on the teal card ---- */
+.opt.sel .dot, .opt.sel .box { background-color: #047078 !important; background-image: var(--fp-noise) !important; background-size: 140px 140px !important; box-shadow: inset 0 0 0 3px #fff; }
+.opt.sel .box { box-shadow: inset 0 0 0 2px #fff; }
+
+/* ---- the door icons: small flats in the product colour ---- */
+.door .ic { background-image: var(--fp-shade), var(--fp-noise); background-size: 100% 100%, 140px 140px; border-radius: 8px;
+  outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px; box-shadow: 0 1.5px 0 #06090b; }

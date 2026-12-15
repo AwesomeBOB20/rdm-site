@@ -348,6 +348,28 @@ const STEPS = [
 /* =================== ENGINE =================== */
 let si = 0;
 const data = {};
+/* A PARENT APPLYING (2026-12-15). The simpler quiz sends a parent who picks coaching here as ?who=parent. Same questions, same
+   answers stored, said to the parent about their drummer. The last question becomes "Will you be on the call?", and the answer
+   lands in the same "parents" column (Family on board in Admin > Applications) starting "Parent applying", so the panel, the
+   sheet and the call picker all see a parent filled it in. A parent on the call books the sales call, like a parent on board. */
+const PARENT_MODE = /[?&]who=parent(&|$)/.test(location.search);
+const PARENT_ON_CALL = "Parent applying, will be on the call", PARENT_OFF_CALL = "Parent applying, drummer takes the call alone";
+if(PARENT_MODE){
+  const P = {
+    contact:   { title:"First, how do I reach you?", hint:"Your own name, email and phone, so I can reach you about the call." },
+    age:       { title:"How old is your drummer?", hint:"The audition clock matters (DCI ages out at 21, WGI at 22), so this helps me plan." },
+    level:     { title:"Where is your drummer at as a snare player right now?", hint:"Your best guess is fine, or ask them." },
+    goal:      { title:"What's the ONE snare goal they're going after?", hint:"(ex: make a top DCI or WGI line, win a solo contest, finally play advanced music clean.)", ph:"Type their #1 goal here..." },
+    working:   { title:"What are they working on right now?", hint:"An audition packet, a piece of show music, a solo. If you're not sure, ask them.", ph:"Tell me what they're playing..." },
+    deadline:  { title:"Is there a date they're working against?", hint:"An audition, a camp, a contest. It changes what we go after first." },
+    challenges:{ title:"What are they struggling with most? Check all that fit.", hint:"Answer for them, or hand them the phone for this one." },
+    hours:     { title:"How many hours a week would they commit if they knew it would get them there?", hint:"This work rewards the reps." },
+    parents:   { title:"Will you be on the call?", hint:"I want the people who help make the decision on the call, so everyone's questions get answered.",
+                 opts:[PARENT_ON_CALL, PARENT_OFF_CALL], labels:["Yes, I'll be on the call","No, my drummer will take the call"] }
+  };
+  STEPS.forEach(s=>{ const o = P[s.key]; if(o) Object.assign(s, o); });
+  STEPS.forEach(s=>{ if(s.key==='contact') s.fields.forEach(f=>{ if(f.k==='instagram') f.label = "Your drummer's Instagram username"; }); });
+}
 let questionCount = STEPS.length;
 /* Double-tap guard (2026-10-14 audit A1). Two taps inside the 220ms auto-advance used to run advance()
    twice and skip a question, and on the last step post the application twice. `advancing` covers the
@@ -473,7 +495,8 @@ function renderStep(nav){
     step.opts.forEach((o,idx)=>{
       const b = document.createElement('button');
       b.className = 'opt' + (data[step.key]===o ? ' sel' : '');
-      b.innerHTML = '<span class="dot"></span> <span>'+o+'</span>';
+      /* step.labels: what the button says when it differs from what is stored (the parent's last question) */
+      b.innerHTML = '<span class="dot"></span> <span>'+(step.labels ? step.labels[idx] : o)+'</span>';
       b.onclick = ()=>pickSingle(step.key, o, idx);
       wrap.appendChild(b);
     });
@@ -717,7 +740,7 @@ const STUDENT_CALL = "anthony-steller-zy5ahs/rdm-student-call";
 const SALES_CALL = "anthony-steller-zy5ahs/rdm-strategy";
 function salesCall(){
   const who = data.parents || "";
-  return who === "Yes, and they'll be on the call with me" || who === "I'm 21+ and handle this myself";
+  return who === "Yes, and they'll be on the call with me" || who === "I'm 21+ and handle this myself" || who === PARENT_ON_CALL;
 }
 function pickCall(){
   document.getElementById('book-btn').setAttribute('data-cal-link', salesCall() ? SALES_CALL : STUDENT_CALL);

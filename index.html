@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RDM: Where You Stand</title>
-<meta name="description" content="Four quick questions about where your hands are and what you're chasing, then a straight answer on what to do first.">
-<meta name="robots" content="noindex">
+<title>RDM: Where Do You Want To Start?</title>
+<meta name="description" content="A tool, a coach, or a book. Pick what you're looking for and I'll take you to the right place.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- THE SIMPLER QUIZ, live 2026-12-15 (his idea: "just ask people: want a tool / want to work with me 1 on 1 / want a book").
+     Three doors (1-on-1 coaching > The RDM Playalongs > the book), then a parent door, a drumline-teacher door and a free account
+     for people just looking. Coaching goes straight to the application (his 12-15: "not another quiz on here"); a parent who picks
+     coaching gets the application worded to a parent (?who=parent). The old two-question quiz this replaced is in git history. -->
 <style>
 /* ============================================================
    RDM: WHERE YOU STAND (the quiz)
@@ -225,104 +228,239 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45;font-family:inh
 .ip-me p{font-size:.95rem;line-height:1.35;color:rgba(255,255,255,.92);font-weight:500;text-align:left;}
 .ip-logos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;}
 .ip-logos .logo-badge.lb-sm{width:40px;height:40px;padding:6px;}
+
+/* ===== THE SIMPLER QUIZ (mock-up 2026-12-15). Everything above is the live quiz's own styles, so it looks like the old quiz and the
+   coaching application (his 12-15: "I like the older quiz look ... how the coaching application looks right now"). Below: the three
+   doors as answer cards with the product's icon, and the small links under them. ===== */
+.door{gap:14px;padding:14px 16px 14px 14px;}
+.door .ic{flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid #000;border-radius:9px;}
+.door .ic svg{width:23px;height:23px;}
+.ic-blue{background:var(--blue-darker);} .ic-purple{background:var(--purple);} .ic-orange{background:var(--orange);}
+.door .t{flex:1 1 auto;min-width:0;}
+.door b{display:block;font-size:1.1rem;line-height:1.2;margin-bottom:3px;}
+.door small{display:block;font-size:.9rem;line-height:1.4;color:#333;font-weight:400;}
+.door .arr{flex:0 0 auto;width:20px;height:20px;transition:translate .15s ease;}
+@media (hover:hover){ .door:hover .arr{translate:3px 0;} }
+.others{margin-top:22px;font-size:.93rem;color:rgba(255,255,255,.75);}
+.others .lbl{margin-right:6px;}
+.others .links{display:inline-flex;flex-wrap:wrap;gap:2px 14px;}
+.lnk{background:none;border:0;color:#f0d3ec;font-family:inherit;font-weight:700;font-size:inherit;text-decoration:underline;
+  text-underline-offset:3px;cursor:pointer;padding:2px 0;}
+.lnk:hover{color:#fff;}
+.btn.full + .btn.full{margin-top:12px;}
+/* each door in the colour of what it leads to (his 12-15: "I don't like the tan panels, how about making like the color of what you're
+   trying to show"): The RDM Playalongs blue (the dark teal that carries white words), coaching purple, the book orange. The parent's three
+   choices get the same colours. The !important beats the tan answer-card flat in index-simple.css. */
+.opt.c-blue{background-color:var(--blue-darker) !important;} .opt.c-purple{background-color:var(--purple) !important;} .opt.c-orange{background-color:var(--orange) !important;}
+.opt.c-blue,.opt.c-purple,.opt.c-orange{color:#fff;background-image:var(--fp-shade),var(--fp-noise) !important;outline-color:rgba(255,255,255,.48);}
+.opt[class*="c-"] small{color:rgba(255,255,255,.92);}
+.opt[class*="c-"] .arr{stroke:#fff;}
+/* ONE COLOUR (his 12-15: the application "looks nice 'cause everything is blue ... make everything one color here"): the bars, the badge,
+   the key words and the buttons all take the application's teal; the doors are told apart by their icons and words. */
+.topbar,.site-footer{background-color:var(--blue-deep) !important;}
+.eyebrow{background-color:var(--blue-darker) !important;}
+h1 .co,.q-title .co{color:var(--blue);}
+#who-form .btn,.btn.purple{background-color:var(--blue-darker) !important;}
+.door[class*="c-"] .ic{background-color:rgba(0,0,0,.2) !important;background-image:none !important;outline:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3) !important;border-color:rgba(0,0,0,.55);}
+/* the three doors as blocks side by side on a computer (his 12-15: "rather than strips going left to right ... blocks, one on the left,
+   one in the middle, one on the right"): icon on top, then the words, the arrow at the bottom. A phone keeps them stacked, because three
+   across leaves about 110px a block. */
+@media (min-width:640px){
+  .shell .stage{max-width:820px;}
+  .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .door{flex-direction:column;align-items:flex-start;text-align:left;padding:18px 16px 16px;gap:12px;}
+  .door .ic{width:48px;height:48px;} .door .ic svg{width:26px;height:26px;}
+  .door .t{flex:1 1 auto;} .door b{font-size:1.14rem;margin-bottom:6px;}
+  .door .arr{align-self:flex-end;margin-top:auto;}
+}
+.ip-logos{max-width:520px;}
+@media (max-width:420px){ .ip-logos{gap:5px;max-width:250px;} .ip-logos .logo-badge.lb-sm{width:36px;height:36px;padding:5px;} }
+/* questions start at the top, like the application, instead of floating mid-screen */
+.shell{align-items:flex-start;}
+.q-hint{line-height:1.45;}
+@media (max-width:420px){ .door .ic{width:40px;height:40px;} .door b{font-size:1.03rem;} .door small{font-size:.86rem;} }
+
+/* ===== REDESIGN 2026-12-15 (his: pink text gone, no icons, no "I'm Anthony" line, the other doors visible with where they go,
+   unsure about the coloured bars). Three looks to pick from, switched by the mock-only pills (top right):
+   A three coloured blocks across, the other three as dark blocks under them
+   B one list, six rows, each saying where it goes on the right
+   C dark blocks, the product colour as a band on top and on the button inside
+   All three: no coloured header or footer bar (the logo and the links sit straight on the stadium), every word white. ===== */
+body .topbar,body .topbar{background:none !important;border:0 !important;min-height:0 !important;padding:22px 16px 0 !important;}
+body .site-footer{background:none !important;border:0 !important;}
+.site-footer a{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);}
+.lnk,.others{color:#fff !important;}
+.shell{padding-top:18px;}
+.stage{max-width:960px !important;}
+#s-start h1{margin-bottom:8px;}
+.lbl2{margin:28px 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);}
+.picks,.alts{display:grid;gap:12px;}
+.pick,.alt{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;width:100%;font-family:inherit;color:#fff;cursor:pointer;
+  border:2px solid #000;border-radius:10px;outline:1.2px solid rgba(255,255,255,.45);outline-offset:-5px;
+  box-shadow:0 1.5px 0 #06090b,0 6px 18px rgba(0,0,0,.35);background-image:var(--fp-shade),var(--fp-noise);background-size:100% 100%,140px 140px;
+  padding:18px 18px 16px;-webkit-tap-highlight-color:transparent;transition:scale .42s cubic-bezier(.3,1.7,.5,1),filter .14s;}
+.pick:active,.alt:active{scale:.98;transition:scale .08s cubic-bezier(.2,0,0,1);}
+@media (hover:hover){ .pick:hover,.alt:hover{filter:brightness(1.07);} .pick:hover .ar,.alt:hover .ar{translate:3px 0;} }
+.pick .t,.alt .t{display:block;}
+.pick b,.alt b{display:block;font-size:1.2rem;line-height:1.2;font-weight:700;margin-bottom:6px;}
+.pick small,.alt small{display:block;font-size:.95rem;line-height:1.45;color:#fff;opacity:.92;font-weight:400;}
+.pick .to{margin-top:auto;padding-top:16px;font-weight:700;font-size:1rem;}
+.ar{display:inline-block;transition:translate .15s ease;}
+.pick.c-blue{background-color:#047078;} .pick.c-purple{background-color:#96318d;} .pick.c-orange{background-color:#d35400;}
+.alt{background-color:rgba(10,14,17,.84);flex-direction:row;align-items:center;gap:12px;padding:13px 16px;}
+.alt .t{flex:1 1 auto;} .alt b{font-size:1.04rem;margin-bottom:2px;} .alt small{font-size:.88rem;opacity:.85;}
+.alt .to{font-weight:700;font-size:1.1rem;}
+.proof{text-align:center;} .proof .lbl2{margin-top:34px;}
+.proof .ip-logos{max-width:none !important;}
+@media (max-width:420px){ .proof .ip-logos{max-width:250px !important;margin:0 auto;} }
+/* the neutral answers on the later screens: dark, not tan */
+.opt:not([class*="c-"]){background-color:#fff !important;color:#000 !important;outline-color:rgba(0,0,0,.14) !important;}
+.opt.c-purple{background-color:#96318d !important;} .opt.c-orange{background-color:#d35400 !important;}
+
+/* A: three across on a computer */
+@media (min-width:720px){
+  [data-look="a"] .picks,[data-look="c"] .picks{grid-template-columns:repeat(3,1fr);}
+  [data-look="a"] .alts,[data-look="c"] .alts{grid-template-columns:repeat(3,1fr);}
+  [data-look="a"] .pick,[data-look="c"] .pick{min-height:200px;}
+}
+/* B: one list of six */
+[data-look="b"] .stage{max-width:640px !important;}
+[data-look="b"] .pick{flex-direction:row;align-items:center;gap:14px;padding:16px 18px;}
+[data-look="b"] .pick .t{flex:1 1 auto;}
+[data-look="b"] .pick .to{margin:0;padding:0;white-space:nowrap;}
+@media (max-width:520px){ [data-look="b"] .pick .to .w{display:none;} [data-look="b"] .pick .to{font-size:1.2rem;} }
+/* C: dark blocks, the colour as a band and as the button */
+[data-look="c"] .pick{background-color:rgba(10,14,17,.86);padding-top:26px;}
+[data-look="c"] .pick::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:8px 8px 0 0;background:var(--pc);border-bottom:2px solid #000;}
+[data-look="c"] .pick.c-blue{--pc:#047078;} [data-look="c"] .pick.c-purple{--pc:#96318d;} [data-look="c"] .pick.c-orange{--pc:#d35400;}
+[data-look="c"] .pick .to{align-self:flex-start;margin-top:auto;}
+[data-look="c"] .pick .to{background:var(--pc);border:2px solid #000;border-radius:8px;padding:9px 14px;margin-top:18px;outline:1.2px solid rgba(255,255,255,.45);outline-offset:-4px;
+  background-image:var(--fp-shade),var(--fp-noise);background-size:100% 100%,140px 140px;}
+[data-look="c"] .pick .to{background-color:var(--pc);}
+@media (max-width:719px){ [data-look="c"] .pick .to{align-self:stretch;text-align:center;} }
+
+/* mock-only look switch */
+.mock-look{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:4px;background:#000;color:#fff;font:700 12px/1 Ubuntu,sans-serif;padding:5px 6px 5px 10px;border-radius:999px;}
+.mock-look button{font:inherit;color:#fff;background:#333;border:0;border-radius:999px;width:26px;height:24px;cursor:pointer;}
+.mock-look button.on{background:#06aeb9;}
+@media (max-width:719px){ .alts{gap:10px;} .pick{padding:16px;} .lbl2{margin-top:24px;} }
+
+/* ===== ROUND 2, 2026-12-15 (his: "I want the icons back, I like the gray black buttons, no price on these pages, no 'lines my students
+   have made' section, maybe at the bottom of Work with me 1-on-1"): every block dark, the product colour kept in the icon tile; the
+   eleven groups inside the coaching block. Look A's layout (three across on a computer). ===== */
+/* round 5 (his: "make the buttons colored what the button above is"): each small block takes the colour of the door above it, and the
+   screen it opens keeps that colour (parent all blue, drumline all purple; just looking opens the app, so it has no screen) */
+.alt.c-blue{background-color:#047078 !important;} .alt.c-purple{background-color:#96318d !important;} .alt.c-orange{background-color:#d35400 !important;}
+.alt[class*="c-"]{color:#fff !important;outline-color:rgba(255,255,255,.45) !important;} .alt[class*="c-"] small{color:#fff !important;opacity:.92 !important;}
+.opt.c-blue{background-color:#047078 !important;color:#fff;}
+#s-director .btn.blue{background-color:#047078 !important;}
+/* round 6 (his: "get the text to be the same color as the button that we just clicked"): coaching path and parent purple, drumline blue */
+#s-coach .co,#s-who .co,#s-parent .co{color:#b03fa5;} #s-director .co{color:#06aeb9;}
+#who-form .btn{background-color:#96318d !important;}
+/* round 4 (his: "no gray here either"): the small blocks are white with black words, so the three coloured doors stay the loud ones */
+.alt{background-color:#fff !important;color:#000 !important;outline-color:rgba(0,0,0,.14) !important;}
+.alt small{color:#333 !important;opacity:1 !important;}
+/* round 3 (his: "the gray panels are horrible"): the three doors back in their own colours; only the small blocks stay dark */
+.pick.c-blue{--pc:#047078;} .pick.c-purple{--pc:#96318d;} .pick.c-orange{--pc:#d35400;}
+.pick .ic{flex:0 0 auto;align-self:flex-start;width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  background-color:rgba(0,0,0,.22);border:2px solid rgba(0,0,0,.55);border-radius:9px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);}
+.pick .ic svg{width:26px;height:26px;}
+.proof-in{display:block;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);}
+.proof-in .pl{display:block;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.8;margin-bottom:8px;}
+.mini-logos{display:flex;flex-wrap:wrap;gap:4px;}
+.mini-logos .logo-badge{width:28px;height:28px;padding:4px;border-width:1.5px;box-shadow:none;}
+@media (max-width:719px){
+  .pick{display:grid !important;grid-template-columns:auto 1fr;column-gap:14px;align-items:start;}
+  .pick .ic{margin:0;grid-row:1 / span 3;}
+  .pick .proof-in,.pick .to{grid-column:2;}
+  .pick .to{padding-top:12px;}
+}
 </style>
 <link rel="stylesheet" href="assets/logos/badges.css">
-  <script src="analytics.js"></script>
+<script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/index.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rudimental Drumming Mastery">
-<meta property="og:title" content="RDM: Where You Stand">
-<meta property="og:description" content="Four quick questions about where your hands are and what you're chasing, then a straight answer on what to do first.">
+<meta property="og:title" content="RDM: Where Do You Want To Start?">
+<meta property="og:description" content="A tool, a coach, or a book. Pick what you're looking for and I'll take you to the right place.">
 <meta property="og:url" content="https://rudimentaldrummingmastery.com/index.html">
 <meta property="og:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rudimental Drumming Mastery">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RDM: Where You Stand">
-<meta name="twitter:description" content="Four quick questions about where your hands are and what you're chasing, then a straight answer on what to do first.">
+<meta name="twitter:title" content="RDM: Where Do You Want To Start?">
+<meta name="twitter:description" content="A tool, a coach, or a book. Pick what you're looking for and I'll take you to the right place.">
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
+<!-- The new look (2026-12-14): flat props over the live stadium. -->
+<link rel="stylesheet" href="assets/flat/flat-buttons.css">
+<link rel="stylesheet" href="assets/flat/index-simple.css">
 </head>
-<body>
+<body data-look="a">
+<div class="world-bg" aria-hidden="true"></div>
 <div class="bg-fx" aria-hidden="true"></div>
 <div class="site">
 
   <div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
 
   <div class="progress-wrap hide" id="progress">
-    <div class="progress-row"><span id="pstep"></span><span id="ppct">0%</span></div>
+    <div class="progress-row"><span id="pstep"></span><span id="ppct"></span></div>
     <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
   </div>
 
   <div class="shell">
     <div class="stage">
 
-      <!-- INTRO. Two doors: the questions, or straight to the video. -->
-      <section class="screen active" id="screen-intro">
-        <span class="eyebrow" id="i-eyebrow"></span>
-        <h1 id="i-title"></h1>
-        <p class="sub" id="i-sub"></p>
-        <button class="btn full" id="i-start" onclick="start()"></button>
-        <div class="intro-proof">
-          <div class="ip-me"><span class="ip-photo"><img src="pic%20of%20me.jpg" alt="Anthony Steller" width="44" height="44"></span><p>I'm Anthony, a snare coach. Here are lines my students have made:</p></div>
-          <div class="ip-logos" role="list" aria-label="Corps my students have made">
+      <!-- 1. THE ONE QUESTION: three doors -->
+      <section class="screen active" id="s-start" aria-labelledby="h-start">
+        <h1 id="h-start">What do you <span class="co">need right now?</span></h1>
+        <p class="sub">Pick one and I'll take you there.</p>
+        <div class="picks">
+          <button class="pick c-purple" type="button" data-go="apply"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="t"><b>Work with me 1-on-1</b><small>Serious about drumming but not sure what to do next? I fix what you can't fix on your own and help you make the line you want.</small></span><span class="to"><span class="w">Apply</span> <span class="ar" aria-hidden="true">&rarr;</span></span></button>
+          <button class="pick c-blue" type="button" data-go="tool"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8"/><path d="m22 2-8 8"/><ellipse cx="12" cy="9" rx="10" ry="5"/><path d="M7 13.4v7.9"/><path d="M12 14v8"/><path d="M17 13.4v7.9"/><path d="M2 9v8a10 5 0 0 0 20 0V9"/></svg></span><span class="t"><b>Practice on your own</b><small>Play along with 1,000+ exercises that build your chops, train your ears, guide your practice and much more.</small></span><span class="to"><span class="w">See the tool</span> <span class="ar" aria-hidden="true">&rarr;</span></span></button>
+          <button class="pick c-orange" type="button" data-go="book"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="t"><b>Learn on your own</b><small>Get the technical foundation behind clean playing through grids and variations, and learn to build your own exercises so you never run out of things to work on.</small></span><span class="to"><span class="w">See the book</span> <span class="ar" aria-hidden="true">&rarr;</span></span></button>
+        </div>
+        <p class="lbl2">Something else?</p>
+        <div class="alts">
+          <button class="alt c-purple" type="button" data-go="parent"><span class="t"><b>I'm a parent</b><small>Find the right fit for your drummer</small></span><span class="to"><span class="ar" aria-hidden="true">&rarr;</span></span></button>
+          <button class="alt c-blue" type="button" data-go="director"><span class="t"><b>I teach drumline or percussion</b><small>The RDM Playalongs for your students</small></span><span class="to"><span class="ar" aria-hidden="true">&rarr;</span></span></button>
+          <button class="alt c-orange" type="button" data-go="look"><span class="t"><b>Just looking</b><small>Start with a free account</small></span><span class="to"><span class="ar" aria-hidden="true">&rarr;</span></span></button>
+        </div>
+        <div class="proof">
+          <p class="lbl2">Lines RDM students have made</p>
+          <div class="ip-logos" role="list" aria-label="Lines RDM students have made">
             <span class="logo-badge lb-sm lb-scv" role="listitem"><img src="assets/logos/logo-scv.png" alt="Santa Clara Vanguard"></span>
-            <span class="logo-badge lb-sm lb-blueknights" role="listitem"><img src="assets/logos/logo-blueknights.png" alt="Blue Knights"></span>
+            <span class="logo-badge lb-sm lb-crossmen" role="listitem"><img src="assets/logos/logo-crossmen.png" alt="Crossmen"></span>
+            <span class="logo-badge lb-sm lb-pacificcrest" role="listitem"><img src="assets/logos/logo-pacificcrest.png" alt="Pacific Crest"></span>
+            <span class="logo-badge lb-sm lb-blueknights" role="listitem"><img src="assets/logos/logo-blueknights.png" alt="Blue Knights Percussion Ensemble"></span>
             <span class="logo-badge lb-sm lb-genesis" role="listitem"><img src="assets/logos/logo-genesis.png" alt="Genesis"></span>
             <span class="logo-badge lb-sm lb-guardians" role="listitem"><img src="assets/logos/logo-guardians.png" alt="Guardians"></span>
-            <span class="logo-badge lb-sm lb-capcity" role="listitem"><img src="assets/logos/logo-capcity.png" alt="Cap City"></span>
             <span class="logo-badge lb-sm lb-memphisblues" role="listitem"><img src="assets/logos/logo-memphisblues.png" alt="Memphis Blues"></span>
+            <span class="logo-badge lb-sm lb-capcity" role="listitem"><img src="assets/logos/logo-capcity.png" alt="Cap City 2"></span>
+            <span class="logo-badge lb-sm lb-vip" role="listitem"><img src="assets/logos/logo-vip.png" alt="Vigilantes Indoor Percussion"></span>
+            <span class="logo-badge lb-sm lb-thesis" role="listitem"><img src="assets/logos/logo-thesis.png" alt="Thesis Percussion"></span>
+            <span class="logo-badge lb-sm lb-freedom" role="listitem"><img src="assets/logos/logo-freedom.png" alt="Freedom Percussion"></span>
           </div>
         </div>
-        <!-- ⚠️ NO SKIP DOOR HERE (Anthony, 2026-09-16: "skip the survey, watch the training is dumb,
-             people need to take the survey"). It used to offer a way straight to the video. Everyone
-             answers the four questions now, which is the whole reason the questions exist: they are what
-             he reads before messaging anyone. Because nothing can reach a result without answering, the
-             entire `skipped` branch was deleted rather than left unreachable. -->
-        <p class="foot-note" id="i-foot"></p>
       </section>
 
-      <!-- QUESTIONS render here -->
-      <section class="screen" id="screen-question">
-        <h2 class="q-title" id="q-title"></h2>
-        <div class="opts" id="q-opts"></div>
-        <div class="row">
-          <button class="back" id="q-back" onclick="prevQ()">&larr; Back</button>
-          <button class="btn" id="q-next" onclick="nextQ()" style="display:none">Next &rarr;</button>
+      <!-- 3. PARENT: the same three choices, said to a parent; coaching goes straight to the application -->
+      <section class="screen" id="s-parent" aria-labelledby="h-parent">
+        <h2 class="q-title" id="h-parent">What would help <span class="co">your drummer?</span><span class="q-hint">Parents are usually part of this, so you're in the right place.</span></h2>
+        <div class="opts">
+        <button class="opt c-purple" type="button" data-go="tool"><span class="dot" aria-hidden="true"></span>A practice tool they can use every day to get better</button>
+        <button class="opt c-purple" type="button" data-go="apply-parent"><span class="dot" aria-hidden="true"></span>Coaching from a professional snare drummer</button>
+        <button class="opt c-purple" type="button" data-go="book"><span class="dot" aria-hidden="true"></span>A book they can work through on their own</button>
         </div>
+        <div class="row"><button class="back" type="button" data-back>&larr; Back</button></div>
       </section>
 
-      <!-- LEAD CAPTURE. Sits before the result on both paths: the result is the reason to fill it in. -->
-      <section class="screen" id="screen-email">
-        <span class="eyebrow" id="e-eyebrow"></span>
-        <h2 class="q-title" id="e-title"></h2>
-        <p class="sub" id="e-sub"></p>
-        <form id="email-form" novalidate onsubmit="return submitEmail(event)">
-          <label class="flabel" for="fname-input" id="fname-label"></label>
-          <input class="field" id="fname-input" type="text" autocomplete="given-name" required>
-          <label class="flabel" for="email-input" id="email-label"></label>
-          <input class="field" id="email-input" type="email" inputmode="email" autocomplete="email" required>
-          <label class="flabel" for="ig-input" id="ig-label"></label>
-          <input class="field" id="ig-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-          <!-- ⚠️ AGE AND "WHO WOULD BE PAYING" BOTH LIVE ON THE APPLICATION NOW, NOT HERE (Anthony,
-               2026-09-16). The application already asks both, and they are strange things to ask somebody
-               who has not been offered anything yet. What is left is the smallest set that lets him reach
-               them: a name, an email and an Instagram handle.
-               ⚠️ The Quiz Leads tab still has an Age column and a Who Pays column, so saveLead keeps
-               sending both as empty strings. Dropping the fields from the payload would slide every
-               column after them one cell left. -->
-          <label class="flabel" for="story-input" id="story-label"></label>
-          <textarea class="field" id="story-input" rows="4"></textarea>
-          <div class="qerr" id="email-err" role="alert"></div>
-          <button class="btn full" type="submit" id="e-submit"></button>
-        </form>
-        <div class="row"><button class="back" id="e-back" onclick="emailBack()">&larr; Back</button></div>
-      </section>
-
-      <!-- RESULT: one card, one CTA. Built from COPY + the answers. -->
-      <section class="screen" id="screen-result">
-        <div class="result-card" id="result-card"></div>
-        <div class="result-foot" id="result-foot"></div>
+      <!-- 4. DRUMLINE TEACHER: team licenses are sold by hand, so this door is a message to Anthony -->
+      <section class="screen" id="s-director" aria-labelledby="h-director">
+        <h2 class="q-title" id="h-director">The RDM Playalongs for <span class="co">your whole program.</span><span class="q-hint">For percussion directors, band directors and drum techs. Every student gets The RDM Playalongs, the practice tool with 1,000+ exercises, with one code. I set these up myself, so send me a message and I'll put a price together for your group.</span></h2>
+        <a class="btn blue full" href="mailto:anthony@rudimentaldrummingmastery.com?subject=Team%20license" data-track="team_email">Email me &rarr;</a>
+        <a class="btn blue full" href="https://ig.me/m/anthony.steller200" target="_blank" rel="noopener" data-track="team_dm">Message me on Instagram &rarr;</a>
+        <div class="row"><button class="back" type="button" data-back>&larr; Back</button></div>
       </section>
 
     </div>
@@ -332,470 +470,56 @@ textarea.field{min-height:104px;resize:vertical;line-height:1.45;font-family:inh
 </div>
 
 <script>
-/* =====================================================================
-   COPY. Every word a visitor reads. No em dashes anywhere in this file.
-   Coaching never shows a price. Only the tool does.
-   ===================================================================== */
-/* WHERE THE TWO EXITS GO.
-   Coaching goes to the VSL page, NOT to coaching.html: the quiz has already taken their name and
-   email, so the landing page would ask for both a second time. coaching.html is the opt-in for
-   people who arrive on it cold, from an ad or a coaching post. Both doors end at the same video.
-   (Decided with Anthony 2026-09-16.) */
-const TRAINING_URL = "training.html";
-const TOOL_URL = "start";
-
-const COPY = {
-  intro: {
-    eyebrow: "60 seconds",
-    title: "Where are you at, <span class='co'>really?</span>",
-    sub: "Four quick questions about what you're going for and what's in the way. At the end I'll tell you what I'd do first.",
-    start: "Start &rarr;",
-    foot: ""
-  },
-
-  /* ⚠️ FOUR QUESTIONS, NOT SIX (Anthony, 2026-09-16: "shouldn't question three be saved for the Academy
-     application? Same thing with question 4 and 5"). He was right, and checking the application proved
-     it: `academy-application.html` already asks their LEVEL ("Where are you at as a snare player right
-     now?") and their HOURS A WEEK, so the quiz was asking the same people the same things twice.
-       cut   - level  (the application asks it)
-       cut   - days practised last week (the application asks hours a week)
-       kept  - the blocker, because most quiz leads never reach the application: the DM comes first and
-               this is the only thing that gives him something real to open with
-       kept  - audition timing, because the application does NOT ask it and it is the one honest urgency
-               signal in the business (the age-out clock)
-       kept  - what would help, because it is the only question that routes
-     Answers are in their words (CLAUDE.md section 4), not mine. */
-  questions: [
-    /* TWO ANSWERS ONLY, and phrased the way Anthony said it (2026-09-16): somebody serious about making
-       a line, or somebody just getting better. ⚠️ Not "a serious line" ("sounds stupid") and not "a TOP
-       high school drumline" (his call, both). The school-line option was cut earlier for telling him
-       nothing: people who make their school line stay on it. This does not pick a product. It tells him
-       which conversation he is about to have. */
-    { title: "What are you going for?",
-      key: "goal",
-      opts: [
-        "I want to make a DCI, WGI, college or high school drumline.",
-        "I just want to get better. Nothing I'm auditioning for."
-      ] },
-    /* MULTI-SELECT (Anthony, 2026-09-16: "make sure people can choose multiple so it's checkboxes").
-       Six options is too many to force one pick, and the real answer is usually several of them. */
-    { title: "What's the thing you can't get past?",
-      hint: "Tick everything that fits.",
-      key: "blocker",
-      multi: true,
-      opts: [
-        "I can't get clean.",
-        "I can't play fast enough.",
-        "I don't know what to practice next.",
-        "My technique feels wrong. I get tense and my hands won't relax.",
-        "I'm scared of getting cut.",
-        "I can't sight-read fast, or I can't march and play."
-      ] },
-    { title: "When's your next audition?",
-      key: "when",
-      opts: [
-        "Within a month.",
-        "This season. A few months out.",
-        "Next season.",
-        "I don't have one."
-      ] },
-    /* ⚠️ THE ONLY QUESTION THAT DECIDES THE EXIT. Its title was "What do you actually want from me?"
-       until Anthony called it harsh, and he was right: "actually" reads as suspicion on the one screen
-       that decides where someone goes. The third option went through several rounds with him ("sounds
-       weird", "short and lame and not attractive") and must stay a promise about the WORK, never about
-       what an audition panel decides. */
-    { title: "What would help you most right now?",
-      key: "want",
-      opts: [
-        "A tool I can practice with on my own.",
-        "Watch me play and tell me exactly what to fix.",
-        "Everything. Coach me until I'm playing at the level I want."
-      ] }
-  ],
-
-  /* ⚠️ NOTHING HERE PROMISES A DM (Anthony, 2026-09-16: "I don't know if it's smart to tell them that
-     I'm going to follow up with them on the Instagram username"). The handle is still asked for and is
-     still how he reaches people. It is simply not announced, because saying it turns a two-second field
-     into a commitment the visitor did not ask for. */
-  email: {
-    eyebrow: "One last thing",
-    quizTitle: "Last thing. <span class='co'>Who are you?</span>",
-    quizSub: "Your result is on the next screen.",
-    fname: "First name",
-    emailPh: "you@email.com",
-    ig: "@yourusername",
-    story: "Optional: in your own words, what are you working on and what's in the way?",
-    /* The labels over each field (2026-10-14 audit F3). The placeholders above stay as the examples. */
-    labels: { fname: "First name", email: "Email", ig: "Instagram username", story: "Anything else? (optional)" },
-    quizSubmit: "Show my result &rarr;",
-    errName: "Put your first name in.",
-    errEmail: "That email doesn't look right.",
-    errIG: "Instagram username only: letters, numbers, dots and underscores."
-  },
-
-  /* Read back to them under "What you told me". Index matches the option index. */
-  readback: {
-    goal: [ "making a DCI, WGI, college or high school line", "getting better, nothing you're auditioning for" ],
-    blocker: [ "you can't get clean", "you can't play fast enough", "you don't know what to practice next",
-               "your technique feels wrong and your hands tense up", "you're scared of getting cut",
-               "you can't sight-read fast or can't march and play" ],
-    when: [ "within a month", "this season", "next season", "none on the calendar" ],
-    want: [ "a tool to practice with on your own", "my eyes on your hands", "me coaching you" ]
-  },
-
-  /* RESULT C: coaching. Hands off to the free training, which is what the landing page does for
-     traffic that did not take the quiz. The four lines under "What's in it" are ANTHONY'S OWN, lifted
-     word for word from coaching.html so the two doors say the same thing. Do not paraphrase them here
-     without changing them there too. */
-  coaching: {
-    flag: "Your next step",
-    title: "First, <span class='co'>watch the training.</span>",
-    toldMe: "What you told me",
-    whatsIn: "What's in it",
-    /* Same words as his originals; only the shouting is gone (2026-10-14 audit F12, his "recommend?"): caps to
-       normal case, one bold phrase per bullet. Every word is his. */
-    secrets: [
-      "The practice system that lets you <span class='hl'>master any advanced snare part</span>, and stop wasting time hacking, guessing, or repping mistakes",
-      "How to play <span class='hl'>clean, controlled, and locked-in</span> with metronome strategies that sharpen your timing and make you stand out in any audition, without having to guess through trial and error",
-      "The <span class='hl'>Triad of Rudimental Drumming Mastery</span>, a complete roadmap to level up your technique, structure your practice, and expand your drumming vocabulary fast",
-      "How to crush fear and dominate auditions by learning the prep, mindset, and confidence frameworks the best players use to <span class='hl'>win top spots</span>"
-    ],
-    cta: "Watch the free training &rarr;",
-    after: "It's free, and there's nothing to buy in it. If you want to go further after watching, there's an application at the end.",
-    foot: "Want something to practice with in the meantime? <a href='start'>The practice tool&nbsp;&rarr;</a>"
-  },
-
-  /* RESULT T: the tool. The only place a price appears. */
-  tool: {
-    flag: "Your next step",
-    title: "Train your hands. <span class='cb'>Start with the tool.</span>",
-    toldMe: "What you told me",
-    myRead: "My read",
-    readIntro: "You want to practice on your own. Good. The tool is exactly that: 1,000+ exercises with audio, the metronome, the sight-reading lab, a grid generator and a music writer. Use it every day and you get cleaner. No matter what.",
-    /* THE REAL APP, IN A LAPTOP AND A PHONE. Not the tool on its own and not a mockup: the nav rail, the
-       bottom tab bar and the brand background are the shipping app's, captured through
-       rdm-app-react/dev-harness/toolframe.html, which mounts a real tool in the real shell with a
-       stubbed profile and no login (so no member data is ever in a public image).
-       ⚠️ NOT assets/playalongs/*.png. Those are the retired Webflow tool and would show a visitor an
-       interface that no longer exists.
-       To rebuild: node appshot2.cjs (shell and tool as two layers, because Chrome gives an iframe an
-       opaque white base and the brand background can never show through it), then frames.py. */
-    shotsTitle: "Five tools, on your laptop and your phone",
-    shots: [
-      { img: "assets/tool/playalongs.png",   h: 502, cap: "Playalongs<span>1,000+ exercises with the audio to play along to</span>" },
-      { img: "assets/tool/writer.png",       h: 502, cap: "Music Writer<span>Write any lick note by note and hear how it should sound</span>" },
-      { img: "assets/tool/sightreading.png", h: 502, cap: "Sight-Reading Lab<span>A brand new page every time you tap generate</span>" },
-      { img: "assets/tool/gridgen.png",      h: 502, cap: "Grid Generator<span>A new grid whenever you want one</span>" },
-      { img: "assets/tool/metronome.png",    h: 502, cap: "Metronome<span>Stack subdivisions most metronomes cannot play</span>" }
-    ],
-    cta: "Start the $1 trial &rarr;",
-    price: "$1 for 7 days, then $9.99/mo. Cancel anytime.",
-    altLead: "You also said ",
-    altTail: ". If you want my eyes on your hands, <a onclick='switchToCoaching();return false;' href='#'>watch the free training instead&nbsp;&rarr;</a>",
-    /* the "you also said" reasons, checked in this order */
-    altWhen: [ "your audition is inside a month", "you've got an audition this season", "", "" ],
-    altGoal: "you're going for a DCI, WGI, college or high school line",
-    foot: "Changed your mind? <a onclick='switchToCoaching();return false;' href='#'>Watch the free training instead</a>"
-  }
+/* where each door leads. The parent link tells the application a parent is filling it in (it asks about "your drummer"). */
+var GO = {
+  tool: "start",
+  book: "book.html",
+  apply: "coaching-application.html",
+  "apply-parent": "coaching-application.html?who=parent",
+  look: "https://app.rudimentaldrummingmastery.com/signup"
 };
-
-/* =====================================================================
-   ROUTING. Two outcomes: T (the tool) or C (coaching, via the free training).
-   T only when they said, in so many words, that they want a tool to practice
-   with on their own. Everything else is C, because the training and then the
-   application are what sort Intensive from Academy, not this page.
-   ===================================================================== */
-const QUESTIONS = COPY.questions;
-/* Positions, not guesses: goal, blocker, audition timing, what would help. These moved when the level
-   and days-practised questions were cut, and every index below is read from here for that reason. */
-const Q_GOAL = 0, Q_BLOCKER = 1, Q_WHEN = 2, Q_WANT = 3;
-
-function route(answers){
-  if(answers[Q_WANT] === 0) return 'T';
-  return 'C';
+var NAMES = { tool: "the app landing page ($1 trial)", book: "the Gridding Handbook page", apply: "the coaching application",
+  "apply-parent": "the coaching application (as a parent)", look: "making a free account in the app", training: "the free training" };
+/* on the live site a door goes to its page; in the design preview it says where it would go instead */
+function leave(key) {
+  if (/(^|\.)rudimentaldrummingmastery\.com$/.test(location.hostname) || location.hostname === "localhost") { location.href = GO[key]; return; }
+  var t = document.getElementById("mock-toast");
+  if (!t) { t = document.createElement("div"); t.id = "mock-toast"; t.setAttribute("role", "status");
+    t.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;max-width:92vw;background:#000;color:#fff;font:700 .92rem Ubuntu,sans-serif;padding:12px 18px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center";
+    document.body.appendChild(t); }
+  t.textContent = "Mock-up: this goes to " + NAMES[key] + " (" + GO[key].replace(/^https:\/\//, "") + ")";
+  clearTimeout(t._h); t._h = setTimeout(function () { t.remove(); }, 3200);
 }
-/* On the tool result: the one thing they said that argues for coaching anyway, or ''. */
-function hotReason(answers){
-  const w = COPY.tool.altWhen[answers[Q_WHEN]] || '';
-  if(w) return w;
-  if(answers[Q_GOAL] === 0) return COPY.tool.altGoal;
-  return '';
+var trail = ["start"];
+/* the step bar, only on the coaching path (the old quiz hid it on the first screen too) */
+function progress(id) {
+  var steps = { coach: [1, 50], who: [2, 100] }, s = steps[id], w = document.getElementById("progress");
+  w.classList.toggle("hide", !s); if (!s) return;
+  document.getElementById("pstep").textContent = "Step " + s[0] + " of 2";
+  document.getElementById("ppct").textContent = s[1] + "%";
+  document.getElementById("pfill").style.width = s[1] + "%";
 }
-
-/* =====================================================================
-   ENGINE
-   ===================================================================== */
-let qi = 0;
-const answers = [];
-
-function $(id){ return document.getElementById(id); }
-function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  $(id).classList.add('active');
-  /* An explicit 'smooth' here overrides the CSS reduced-motion rule, so it is asked for by hand. */
-  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({top:0,behavior: still ? 'auto' : 'smooth'});
+function track(name, data) { if (window.rdmTrack) try { rdmTrack(name, data || {}); } catch (e) {} }
+function show(id, back) {
+  var cur = document.querySelector(".screen.active"), next = document.getElementById("s-" + id);
+  if (!next || cur === next) return;
+  cur.classList.remove("active"); next.classList.add("active"); progress(id);
+  if (!back) trail.push(id);
+  var h = next.querySelector("h1,h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  if (scrollY > 0) scrollTo({ top: 0, behavior: "smooth" });
 }
-
-function paintStatic(){
-  $('i-eyebrow').innerHTML = COPY.intro.eyebrow;
-  $('i-title').innerHTML = COPY.intro.title;
-  $('i-sub').innerHTML = COPY.intro.sub;
-  $('i-start').innerHTML = COPY.intro.start;
-  $('i-foot').innerHTML = COPY.intro.foot;
-  $('e-eyebrow').innerHTML = COPY.email.eyebrow;
-  $('fname-input').placeholder = COPY.email.fname;
-  $('email-input').placeholder = COPY.email.emailPh;
-  $('ig-input').placeholder = COPY.email.ig;
-  $('story-input').placeholder = COPY.email.story;
-  const L = COPY.email.labels;
-  $('fname-label').textContent = L.fname;
-  $('email-label').textContent = L.email;
-  $('ig-label').textContent = L.ig;
-  $('story-label').textContent = L.story;
-}
-
-function start(){
-  qi = 0; answers.length = 0;
-  if(window.rdmTrack) rdmTrack('quiz_start', {});
-  renderQ();
-}
-
-/* A multi-select question stores an ARRAY of indices; a single-select stores one number. Everything
-   downstream (readback, the sheet payload) has to handle both, so isMulti is checked, never assumed. */
-function isMulti(i){ return !!QUESTIONS[i].multi; }
-function picked(i){ const a = answers[i]; return Array.isArray(a) ? a : (a == null ? [] : [a]); }
-
-function renderQ(){
-  const q = QUESTIONS[qi];
-  $('progress').classList.remove('hide');
-  $('pstep').textContent = 'Question ' + (qi+1) + ' of ' + QUESTIONS.length;
-  const pct = Math.min(100, Math.max(0, Math.round((qi/QUESTIONS.length)*100)));
-  $('ppct').textContent = pct + '%';
-  $('pfill').style.width = pct + '%';
-  $('q-title').innerHTML = q.title + (q.hint ? '<span class="q-hint">' + q.hint + '</span>' : '');
-  const wrap = $('q-opts');
-  wrap.innerHTML = '';
-  const sel = picked(qi);
-  q.opts.forEach((t,idx)=>{
-    const b = document.createElement('button');
-    b.className = 'opt' + (sel.indexOf(idx) >= 0 ? ' sel' : '') + (q.multi ? ' multi' : '');
-    b.innerHTML = '<span class="dot"></span> <span>' + t + '</span>';
-    b.onclick = ()=>pick(idx);
-    wrap.appendChild(b);
-  });
-  /* The Next button only exists on a multi-select, because a single-select advances on the tap. */
-  $('q-next').style.display = q.multi ? 'inline-block' : 'none';
-  if(q.multi) $('q-next').disabled = sel.length === 0;
-  $('q-back').style.visibility = qi===0 ? 'hidden' : 'visible';
-  show('screen-question');
-}
-
-function pick(idx){
-  if(isMulti(qi)){
-    /* Toggle, stay on the question, wait for Next. No auto-advance: they are picking several. */
-    const sel = picked(qi).slice();
-    const at = sel.indexOf(idx);
-    if(at >= 0) sel.splice(at,1); else sel.push(idx);
-    sel.sort((a,b)=>a-b);
-    answers[qi] = sel;
-    document.querySelectorAll('#q-opts .opt').forEach((b,i)=>b.classList.toggle('sel', sel.indexOf(i) >= 0));
-    $('q-next').disabled = sel.length === 0;
-    return;
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-go]");
+  if (b) {
+    var go = b.getAttribute("data-go");
+    track("quiz_pick", { pick: go, from: trail[trail.length - 1] });
+    if (GO[go] && !document.getElementById("s-" + go)) { leave(go); return; }
+    show(go); return;
   }
-  answers[qi] = idx;
-  document.querySelectorAll('#q-opts .opt').forEach((b,i)=>b.classList.toggle('sel', i===idx));
-  setTimeout(nextQ, 240);
-}
-function nextQ(){
-  if(isMulti(qi) && picked(qi).length === 0) return;
-  if(qi < QUESTIONS.length-1){ qi++; renderQ(); }
-  else {
-    $('pstep').textContent = 'Done';
-    $('ppct').textContent = '100%';
-    $('pfill').style.width = '100%';
-    paintEmail();
-    show('screen-email');
-  }
-}
-function prevQ(){ if(qi>0){ qi--; renderQ(); } }
-function emailBack(){
-  qi = QUESTIONS.length-1; renderQ();
-}
+  if (e.target.closest("[data-back]")) { trail.pop(); show(trail[trail.length - 1] || "start", true); }
+});
 
-function paintEmail(){
-  $('e-title').innerHTML = COPY.email.quizTitle;
-  $('e-sub').innerHTML = COPY.email.quizSub;
-  $('e-submit').innerHTML = COPY.email.quizSubmit;
-  clearEmailErr();
-}
-
-/* ===== LEAD CAPTURE: Google Sheet, "Quiz Leads" tab =====
-   The sheet's columns are Date, First Name, Email, Product, Q1..Q6, Instagram, Age, Who Pays,
-   In Their Words. ⚠️ `answers` MUST STILL BE EXACTLY SIX ENTRIES even though the quiz now asks four:
-   the tab has six question columns, and sending fewer would slide Instagram, Age, Who Pays and their
-   own words one cell left for every new row. The last two go out empty. */
-const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFpM3RUbM_b_61X-W_rCzN4A-qZYIhJbGCzkUEBFbynZe_8wcbJJ6ZzKyBLJ6nc9lI/exec";
-const PRODUCT_NAME = { T: 'Playalongs', C: 'Coaching' };
-
-function currentResult(){ return route(answers); }
-
-function submitEmail(e){
-  e.preventDefault();
-  const firstName = $('fname-input').value.trim();
-  const email = $('email-input').value.trim();
-  if(!firstName){ return showEmailErr(COPY.email.errName, 'fname-input'); }
-  if(!isEmail(email)){ return showEmailErr(COPY.email.errEmail, 'email-input'); }
-  const ig = $('ig-input').value;
-  if(!isIG(cleanIG(ig))){ return showEmailErr(COPY.email.errIG, 'ig-input'); }
-  clearEmailErr();
-  const story = $('story-input').value.trim();
-  /* age and payer go out EMPTY, not dropped: the Quiz Leads tab still has both columns, and the
-     application is where those two questions live now. */
-  saveLead(firstName, email, ig, '', '', story);
-  const pn = PRODUCT_NAME[currentResult()];
-  if(window.rdmTrack){ rdmTrack('Lead',{product:pn}); rdmTrack('quiz_complete',{product:pn}); }
-  showResult(currentResult());
-  return false;
-}
-function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-/* The error is tied to its field (2026-10-14 audit F3): the box moves under it, the field is marked
-   aria-invalid and described by the box, and focus goes there. The box is role="alert", so it is read
-   out as it appears. */
-const EMAIL_FIELDS = ['fname-input','email-input','ig-input'];
-function clearEmailErr(){
-  $('email-err').classList.remove('show');
-  EMAIL_FIELDS.forEach(id=>{ $(id).removeAttribute('aria-invalid'); $(id).removeAttribute('aria-describedby'); });
-}
-function showEmailErr(msg, fieldId){
-  clearEmailErr();
-  const el = $('email-err');
-  const f = $(fieldId);
-  f.after(el);
-  el.textContent = msg; el.classList.add('show');
-  f.setAttribute('aria-invalid','true');
-  f.setAttribute('aria-describedby','email-err');
-  f.focus();
-  return false;
-}
-
-/* Instagram helpers: strip a pasted URL or @ down to a bare handle, then check the format only.
-   A static page cannot confirm the account exists. The DM is the real check. */
-function cleanIG(v){
-  if(!v) return '';
-  return v.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@+/,'').replace(/\/+$/,'').trim();
-}
-function isIG(h){ return /^(?!.*\.\.)[a-zA-Z0-9_](?:[a-zA-Z0-9_.]{0,28}[a-zA-Z0-9_])?$/.test(h); }
-function fmtIG(v){ var h = cleanIG(v); return h ? '@'+h : ''; }
-
-function saveLead(firstName, email, ig, age, payer, story){
-  if(!email || SHEET_ENDPOINT.indexOf('PASTE_') === 0) return;
-  const six = [];
-  for(let i=0;i<6;i++){
-    /* A multi-select lands in its column as one cell, semicolons between the ticks. */
-    const sel = picked(i);
-    six.push(QUESTIONS[i] ? sel.map(x=>QUESTIONS[i].opts[x]).join('; ') : '');
-  }
-  const payload = {
-    formType: 'quiz',
-    firstName: firstName || '',
-    email: email,
-    instagram: fmtIG(ig),
-    product: PRODUCT_NAME[currentResult()],
-    answers: six,
-    age: age || '',
-    payer: payer || '',
-    story: story || ''
-  };
-  /* Fire and forget, and it must STAY forgotten. try/catch only sees a synchronous throw; a network
-     failure rejects the promise instead, which surfaced as an unhandled rejection in the browser
-     console. A blocked extension or a dropped connection must never show the visitor an error. */
-  try{
-    fetch(SHEET_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
-      .catch(function(){ /* the lead is lost, the result still shows */ });
-  }catch(err){ /* never block the result */ }
-}
-
-/* ===== RESULT ===== */
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-/* omitWant: after "watch the free training instead" the card is the coaching one, and reading back
-   "You want: a tool to practice with on your own" on it contradicts the button they just tapped
-   (2026-10-14 audit F8). The other rows already carry the reason coaching fits. */
-function readbackHTML(omitWant){
-  const R = COPY.readback;
-  /* The blocker row is multi-select, so it joins however many they ticked. */
-  const blockers = picked(Q_BLOCKER).map(i=>R.blocker[i]);
-  const blockerText = blockers.length > 1
-    ? blockers.slice(0,-1).join(', ') + ' and ' + blockers[blockers.length-1]
-    : (blockers[0] || '');
-  const rows = [
-    ['Going for', R.goal[answers[Q_GOAL]]],
-    ['Next audition', R.when[answers[Q_WHEN]]],
-    ['You want', R.want[answers[Q_WANT]]],
-    ['In the way', blockerText]
-  ].filter(r=>!(omitWant && r[0] === 'You want'));
-  return '<ul class="readback">' + rows.map(r=>'<li><span class="k">' + esc(r[0]) + '</span>' + esc(r[1]) + '</li>').join('') + '</ul>';
-}
-
-/* One shell for both results: a dark header band, the blocks, a CTA band, then whatever comes after
-   the CTA (the told-me chips, the screenshots). */
-function card(flag, title, blocks, cta, after){
-  return '<div class="result-head"><span class="result-flag">' + flag + '</span><h2>' + title + '</h2></div>'
-       + '<div class="result-body">' + blocks + '<div class="result-cta">' + cta + '</div>' + (after || '') + '</div>';
-}
-const block = (h3, inner) => '<div class="result-block"><h3>' + h3 + '</h3>' + inner + '</div>';
-
-/* ORDER (2026-10-14 audit F4): the pitch, then the button, then the read-back. With "What you told me"
-   first, the button sat around y=1080 on a 390x760 phone. */
-function coachingHTML(switched){
-  const C = COPY.coaching;
-  return card(C.flag, C.title,
-      block(C.whatsIn, '<ul class="secrets">'
-        /* NOT escaped: these are Anthony's landing-page lines carried over verbatim, markup and all. */
-        + C.secrets.map(s=>'<li><span class="ck">&#10003;</span><span>' + s + '</span></li>').join('')
-        + '</ul>'),
-      '<a class="btn full" id="r-cta" href="' + TRAINING_URL + '">' + C.cta + '</a>'
-    + '<p class="result-small">' + C.after + '</p>',
-      block(C.toldMe, readbackHTML(switched)));
-}
-
-/* Head, my read, the button and price, THEN what they told me and the screenshots. The button used to
-   be about two screens down on a phone, under the read-back and three tall images. */
-function toolHTML(){
-  const C = COPY.tool;
-  const hot = hotReason(answers);
-  return card(C.flag, C.title,
-      block(C.myRead, '<p>' + C.readIntro + '</p>'),
-      '<a class="btn full blue" id="r-cta" href="' + TOOL_URL + '">' + C.cta + '</a>'
-    + '<p class="result-price">' + C.price + '</p>'
-    + (hot ? '<div class="result-alt">' + C.altLead + esc(hot) + C.altTail + '</div>' : ''),
-      block(C.toldMe, readbackHTML())
-    + block(C.shotsTitle, '<div class="shots">'
-        /* width/height are each composite's REAL pixel size, so the card does not jump as they load. */
-        + C.shots.map(s=>'<figure><img src="' + s.img + '" alt="" loading="lazy" width="1000" height="' + s.h + '"><figcaption>' + s.cap + '</figcaption></figure>').join('')
-        + '</div>'));
-}
-
-function showResult(kind, switched){
-  $('progress').classList.add('hide');
-  const card = $('result-card');
-  card.dataset.theme = kind === 'C' ? 'purple' : 'blue'; // one color per card, see .result-card in the CSS
-  card.innerHTML = kind === 'C' ? coachingHTML(switched) : toolHTML();
-  $('result-foot').innerHTML = kind === 'C' ? COPY.coaching.foot : COPY.tool.foot;
-  const pn = PRODUCT_NAME[kind];
-  $('r-cta').onclick = function(){
-    if(!window.rdmTrack) return;
-    if(kind === 'C') rdmTrack('ViewContent', {product: pn}); else rdmTrack('InitiateCheckout', {product: pn});
-  };
-  show('screen-result');
-}
-function switchToCoaching(){
-  if(window.rdmTrack) rdmTrack('quiz_switch_to_coaching', {});
-  showResult('C', true);
-}
-
-paintStatic();
 </script>
+<script src="assets/flat/stadium.js"></script>
 </body>
 </html>
