@@ -1,0 +1,38 @@
+/* MOCK-UP 2026-12-14, the three plain pages (delete-account.html, terms.html, privacy-policy.html), in the look he signed off
+   on for the landing page, the application and the pre-call guide: same colours, same layout, the app's live stadium behind
+   (stadium.js), the one tan card a flat prop. The three pages share one layout, so they share this file
+   (delete-account.css, terms.css and privacy-policy.css only import it).
+   The flat recipe: grain + a shade toward the bottom, 2px black, 10px corners, a thin line 5px inside, a 1.5px black lip. */
+
+/* everything sits above the stadium layer */
+.topbar, .wrap, .foot { position: relative; z-index: 1; }
+
+/* ---- the purple bar on top: grain like the landing page's ---- */
+.topbar { background-image: var(--fp-noise) !important; background-size: 140px 140px !important; }
+
+/* ---- the one tan card: a flat ---- */
+.doc {
+  background-color: #fff0d3 !important;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .05)), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important; background-repeat: no-repeat, repeat !important;
+  border-radius: 10px !important; box-shadow: 0 1.5px 0 #06090b !important;
+  outline: 1.5px solid rgba(0, 0, 0, .16); outline-offset: -5px;
+}
+
+/* ---- "Back to the app": a blue flat button (it was a plain link at the foot of the card) ---- */
+.doc a.back {
+  display: inline-block; margin-top: 14px; padding: 10px 18px;
+  background-color: #047078 !important; color: #fff !important; text-decoration: none !important; font-weight: 700;
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  background-repeat: no-repeat, repeat !important;
+  border: 2px solid #000; border-radius: 10px; outline: 1.5px solid rgba(255, 255, 255, .48); outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b; transition: scale .42s cubic-bezier(.3, 1.7, .5, 1), filter .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.doc a.back:hover { color: #fff !important; filter: brightness(1.08); }
+.doc a.back:active { scale: .96; transition: scale .08s cubic-bezier(.2, 0, 0, 1); }
+.doc a.back:focus-visible { outline: 1.5px solid rgba(255, 255, 255, .48); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+
+/* ---- the copyright line under the card sits on the stadium: the dark glow the other pages' words have ---- */
+.foot { color: rgba(255, 255, 255, .9) !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .8), 0 0 14px rgba(0, 0, 0, .6); }
+.foot a { color: #fff !important; }
