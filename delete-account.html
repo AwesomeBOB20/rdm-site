@@ -40,6 +40,13 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <!-- The new look (2026-12-14): flat props over the live stadium. -->
 <link rel="stylesheet" href="assets/flat/flat-buttons.css">
 <link rel="stylesheet" href="assets/flat/legal.css">
+<style>
+/* 2026-12-15 (Anthony: "keep logo at top"): no header or footer bar. The logo sits straight on the page's background,
+   like the home page (index.html), and the footer links keep their words with no band behind them. */
+.topbar{background:none !important;border:0 !important;min-height:0 !important;padding:22px 16px 0 !important;}
+.site-footer{background:none !important;border:0 !important;}
+.site-footer a{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);}
+</style>
 </head>
 <body>
 <div class="world-bg" aria-hidden="true"></div>
