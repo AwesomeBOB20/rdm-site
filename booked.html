@@ -197,10 +197,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 .site-footer{background:none !important;border:0 !important;}
 .site-footer a{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);}
 /* this page darkens .shell; the logo strip takes the same tint so no edge shows */
-.topbar{background:rgba(12,8,16,.35) !important;}
 </style>
+<!-- The new look (2026-12-15): flat props over the live stadium, the logo with no bar (as on the other live pages). -->
+<link rel="stylesheet" href="assets/flat/flat-buttons.css">
+<link rel="stylesheet" href="assets/flat/booked.css">
 </head>
 <body>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="bg-fx" aria-hidden="true"></div>
 <div class="site">
   <div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
@@ -222,32 +225,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
           <li><span class="ck">&rarr;</span><span>The line you're going for</span></li>
           <li><span class="ck">&rarr;</span><span>What's been getting in the way</span></li>
         </ul>
-        <p class="lead" style="margin-top:14px;margin-bottom:0;">Just you and me, about 30 minutes.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="cardhead cardhead--teal">
-          <h2>Before we talk</h2>
-        </div>
-        <div class="cardbody">
-        <ul class="checks">
-          <li><span class="ck">&rarr;</span><span>Know the line you're going for.</span></li>
-          <li><span class="ck">&rarr;</span><span>Be somewhere quiet. Not driving, not at practice.</span></li>
-          <li><span class="ck">&rarr;</span><span>Have your sticks and a pad nearby in case I ask you to play something.</span></li>
-        </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="cardhead cardhead--orange">
-          <h2>Hear from my students</h2>
-        </div>
-        <div class="cardbody">
-        <div class="video-frame vf-poster" data-video="assets/video/academy-testimonial.mp4">
-          <img src="assets/video/academy-testimonial.jpg" alt="Five RDM coaching students on what working with Anthony did for their drumming" width="1280" height="720" loading="lazy">
-          <button type="button" class="vf-play vf-play--orange" aria-label="Play the video"><span></span></button>
-        </div>
+        <p class="lead" style="margin-top:14px;margin-bottom:0;">About 30 minutes. Find a quiet spot.</p>
         </div>
       </div>
 
@@ -324,5 +302,6 @@ if (clipBtn) clipBtn.addEventListener("click", function () {
   } catch (e) { /* keep the page as it was */ }
 })();
 </script>
+<script src="assets/flat/stadium.js"></script>
 </body>
 </html>
