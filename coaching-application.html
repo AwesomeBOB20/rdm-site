@@ -588,6 +588,7 @@ function finishApp(){
   prefillBooking();
   saveApplication(); // always save the lead, qualified or not
   if(isQualified()){
+    pickCall();
     document.getElementById('book-name').textContent = (data.firstName || 'drummer');
     show('screen-book');
   } else {
@@ -708,6 +709,20 @@ function prefillBooking(){
   }catch(e){ /* the booker still opens, just empty */ }
 }
 
+/* TWO CALLS (his call, 2026-12-14): a parent on the call, or a 21+ drummer who decides alone, books the
+   60-minute sales call (RDM Strategy) and lands on the pre-call guide. Everyone else books the 30-minute
+   student call and lands on the booked page. Decided by the parents answer, the same answer the
+   redirect after booking reads (salesCall below). */
+const STUDENT_CALL = "anthony-steller-zy5ahs/rdm-student-call";
+const SALES_CALL = "anthony-steller-zy5ahs/rdm-strategy";
+function salesCall(){
+  const who = data.parents || "";
+  return who === "Yes, and they'll be on the call with me" || who === "I'm 21+ and handle this myself";
+}
+function pickCall(){
+  document.getElementById('book-btn').setAttribute('data-cal-link', salesCall() ? SALES_CALL : STUDENT_CALL);
+}
+
 /* Open straight into question 1 (no intro screen) — renders step 0 + shows the progress bar. */
 startApp();
 </script>
@@ -727,7 +742,9 @@ Cal.ns["rdm-strategy"]("on",{
     if(window.rdmTrack) rdmTrack('Schedule',{product:'Academy'});
     var d = (e && e.detail && e.detail.data) || {};
     var t = d.startTime || d.date || (d.booking && d.booking.startTime) || '';
-    window.location.href = "booked.html" + (t ? "?t=" + encodeURIComponent(t) : "");
+    /* Sales call -> the pre-call guide, student call -> the booked page (see TWO CALLS above). */
+    var q = t ? "?t=" + encodeURIComponent(t) : "";
+    window.location.href = (typeof salesCall === "function" && salesCall() ? "precall-guide.html" : "booked.html") + q;
   }
 });
 </script>
