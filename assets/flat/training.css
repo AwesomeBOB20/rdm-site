@@ -1,0 +1,27 @@
+/* MOCK-UP 2026-12-15, the free training page (training.html: the 21-minute video and the Apply button), in the look he signed off
+   on for the landing page, the application and the pre-call guide: same colours, words and layout, every button and label a flat
+   prop, the app's live stadium behind (stadium.js), titles with the dark glow, and the logo straight on the page with no header or
+   footer bar (his 12-15 "keep logo at top", as on the other live pages). flat-buttons.css (shared) already does the background and
+   the Apply button; this file does the rest. */
+
+/* ---- no bars: the logo sits on the stadium, the footer links keep their words with no band ---- */
+.topbar { background: none !important; border: 0 !important; height: auto !important; min-height: 0 !important; padding: 22px 16px 0 !important; }
+footer { background: none !important; border: 0 !important; color: #fff !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); }
+footer a { color: #fff; }
+
+/* ---- the label above the title ("Free training"): an orange flat ---- */
+.eyebrow {
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  border-radius: 8px !important; outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px;
+  box-shadow: 0 1.5px 0 #06090b !important; text-shadow: none !important;
+}
+
+/* ---- the title and the line under it, over the stadium: the dark glow ---- */
+.t-title { text-shadow: 0 2px 3px rgba(0, 0, 0, .55), 0 0 22px rgba(0, 0, 0, .55) !important; }
+.t-sub { color: #fff !important; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+/* ---- the video: a black frame with 10px corners and the 1.5px lip, like the pre-call guide's ---- */
+.video { border-radius: 10px !important; box-shadow: 0 1.5px 0 #06090b !important; }
+
+/* ---- the Apply button keeps its orange; its small line stays flat white ---- */
+.btn small { opacity: 1 !important; }
