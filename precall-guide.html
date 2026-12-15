@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/logos/badges.css">
 <!-- The signature face, subset to the one word it draws (text=Anthony), so it costs a few KB. -->
 <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&text=Anthony%20S.&display=swap" rel="stylesheet">
 <style>
@@ -175,6 +176,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
   .clip-btn:hover,.clip-btn:active,.foot-btn:hover,.foot-btn:active{transform:none;}
   .vf-play:hover,.vf-play:active{transform:translate(-50%,-50%);}
 }
+/* The groups his students made, under "I've had students make world class drumlines" (Anthony, 2026-12-14: "have a row of all
+   the drumlines my students have made, like all of em from the landing page"). The landing page's badges, Lone Star Classic
+   included (his call 2026-12-14, after being told it is a contest). Badges come from assets/logos/badges.css. */
+/* the age-out line under the badges (his pick, 2026-12-14) */
+.parent-clock{margin-top:16px;}
+.parent-logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.parent-logos .logo-badge{width:58px;height:58px;padding:9px;}
+/* phones: ten badges as two rows of five, sized to the box so they never poke out */
+@media (max-width:560px){ .parent-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;} .parent-logos .logo-badge{width:100%;max-width:58px;height:auto;aspect-ratio:1;padding:16%;} }
 </style>
   <script src="analytics.js"></script>
 <link rel="canonical" href="https://rudimentaldrummingmastery.com/precall-guide.html">
@@ -191,8 +201,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 <meta name="twitter:title" content="RDM: Before Our Next Call">
 <meta name="twitter:description" content="Watch this together before our next call.">
 <meta name="twitter:image" content="https://rudimentaldrummingmastery.com/og-rdm.png">
+<!-- The new look (2026-12-14): flat props over the live stadium. -->
+<link rel="stylesheet" href="assets/flat/flat-buttons.css">
+<link rel="stylesheet" href="assets/flat/precall-guide.css">
 </head>
 <body>
+<div class="world-bg" aria-hidden="true"></div>
 <div class="bg-fx" aria-hidden="true"></div>
 <div class="site">
   <div class="topbar"><a href="index.html"><img src="Steller%20Drums%20-%20PNG%20file-07.png" alt="RDM"></a></div>
@@ -207,6 +221,30 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
       <div class="parent-box" style="margin-top:22px;">
         <h3>A note for parents</h3>
         <p>Hi, I'm Anthony Steller. I coach snare drummers going for DCI, WGI and college drumlines, and I've had students make world class drumlines. On our call I'll walk you both through what working together looks like and what it costs, and you can ask me anything.</p>
+        <div class="parent-logos" aria-label="Drumlines my students have made">
+          <span class="logo-badge lb-scv"><img src="assets/logos/logo-scv.png" alt="Santa Clara Vanguard"></span>
+          <span class="logo-badge lb-crossmen"><img src="assets/logos/logo-crossmen.png" alt="Crossmen"></span>
+          <span class="logo-badge lb-blueknights"><img src="assets/logos/logo-blueknights.png" alt="Blue Knights"></span>
+          <span class="logo-badge lb-guardians"><img src="assets/logos/logo-guardians.png" alt="Guardians"></span>
+          <span class="logo-badge lb-genesis"><img src="assets/logos/logo-genesis.png" alt="Genesis"></span>
+          <span class="logo-badge lb-pacificcrest"><img src="assets/logos/logo-pacificcrest.png" alt="Pacific Crest"></span>
+          <span class="logo-badge lb-capcity"><img src="assets/logos/logo-capcity.png" alt="Cap City"></span>
+          <span class="logo-badge lb-memphisblues"><img src="assets/logos/logo-memphisblues.png" alt="Memphis Blues"></span>
+          <span class="logo-badge lb-vip"><img src="assets/logos/logo-vip.png" alt="Vigilantes Percussion"></span>
+          <span class="logo-badge lb-lsc"><img src="assets/logos/logo-lsc.png" alt="Lone Star Classic"></span>
+        </div>
+        <p class="parent-clock">There's an age limit in this activity: 21 for DCI, 22 for WGI. Auditions come once a year, so each season that goes by is a chance at their dream drumline they don't get back.</p>
+      </div>
+
+      <!-- What I need from you (Anthony, 2026-12-14): his pick, the paragraph version, 45 minutes. At the TOP so the people who
+           decide can plan to be there; it replaced the "Good questions to ask me" and "For the call" cards at the bottom. -->
+      <div class="card">
+        <div class="cardhead cardhead--orange">
+          <h2>What I need from you</h2>
+        </div>
+        <div class="cardbody">
+        <p class="lead">Before our call, go through this page together: watch the three videos and read the last step. Then have everyone who's part of the decision on the call, somewhere quiet, with 45 minutes free. At the end I'll make an offer that only exists on this call, so everyone who needs to say yes should hear it.</p>
+        </div>
       </div>
 
       <div class="card">
@@ -257,35 +295,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
         </div>
         <div class="cardbody">
         <p class="lead">Finding the right mentor can be the turning point in your drumming career. If you've been searching for someone who truly understands how to help you improve and will <b>MAKE SURE</b> you know how to reach your goals, this is it.</p>
-        <p class="lead">Don't think of the cost, think of the <b>OUTCOME</b> you will receive from investing in yourself.</p>
+        <p class="lead">Whatever you decide, there's a cost. The price of getting the support you need, or the price of aging out without ever making your dream drumline.</p>
         <p class="lead">Think long-term. Think like a successful artist, not just someone who "wishes" they would've tried.</p>
         <p class="lead">I look forward to speaking with you.</p>
         <p class="sig">Anthony S.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="cardhead cardhead--purple">
-          <h2>Good questions to ask me</h2>
-        </div>
-        <div class="cardbody">
-        <ul class="checks">
-          <li><span class="ck">&rarr;</span><span>How much time does this take each week?</span></li>
-          <li><span class="ck">&rarr;</span><span>What happens if they stop practicing?</span></li>
-          <li><span class="ck">&rarr;</span><span>How will we know it's working?</span></li>
-        </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="cardhead cardhead--orange">
-          <h2>For the call</h2>
-        </div>
-        <div class="cardbody">
-        <ul class="checks">
-          <li><span class="ck">&rarr;</span><span>Both of you on the call.</span></li>
-          <li><span class="ck">&rarr;</span><span>Somewhere quiet, about 30 minutes.</span></li>
-        </ul>
         </div>
       </div>
 
@@ -362,5 +375,6 @@ if (clipBtn) clipBtn.addEventListener("click", function () {
   } catch (e) { /* keep the page as it was */ }
 })();
 </script>
+<script src="assets/flat/stadium.js"></script>
 </body>
 </html>

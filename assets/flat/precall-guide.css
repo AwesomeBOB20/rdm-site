@@ -1,0 +1,78 @@
+/* MOCK-UP 2026-12-14, the pre-call guide (precall-guide.html), in the look he signed off on for the landing page and the coaching
+   application: same colours and layout, every button, card and label a flat prop, the app's live stadium behind (stadium.js),
+   titles with the dark glow. flat-buttons.css (shared) already does the background and the play buttons; this file does the rest.
+   The flat recipe: grain + a shade toward the bottom, 2px black, 10px corners, a thin line 5px inside, a 1.5px black lip. */
+
+/* the page's own dark wash would dim the stadium below the landing page's: off, so every page shows the same stadium */
+.shell { background: none !important; }
+
+/* ---- the purple bar on top: grain like the landing page's ---- */
+.topbar { background-image: var(--fp-noise) !important; background-size: 140px 140px !important; }
+
+/* ---- the label above the title ("Before our next call"): an orange flat ---- */
+.eyebrow {
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  border-radius: 8px !important; outline: 1.2px solid rgba(255, 255, 255, .48); outline-offset: -4px;
+  box-shadow: 0 1.5px 0 #06090b !important; text-shadow: none !important;
+}
+
+/* ---- titles and the words over the stadium (the landing page's pick B): a dark glow behind ---- */
+h1 { text-shadow: 0 2px 3px rgba(0, 0, 0, .55), 0 0 22px rgba(0, 0, 0, .55) !important; }
+.sub { text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+/* ---- the parents' note: a teal flat ---- */
+.parent-box {
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  border-radius: 10px !important; outline: 1.5px solid rgba(255, 255, 255, .48); outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b !important;
+}
+
+/* ---- the step cards: tan flats; each coloured head a flat of its own colour, its step label a small dark flat ---- */
+.card {
+  background-color: #fff0d3 !important;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .06)), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important; background-repeat: no-repeat, repeat !important;
+  border-radius: 10px !important; box-shadow: 0 1.5px 0 #06090b !important;
+  outline: 1.5px solid rgba(0, 0, 0, .16); outline-offset: -5px;
+}
+.cardhead { background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important; }
+.cardhead h2 { text-shadow: none !important; }
+.cardhead .steptag {
+  background-color: rgba(0, 0, 0, .28) !important; border: 2px solid #000 !important; border-radius: 8px !important;
+  box-shadow: 0 1.5px 0 #06090b; text-shadow: none !important;
+}
+
+/* ---- the videos in the cards: a black frame, 8px corners ---- */
+.video-frame { border-radius: 8px !important; box-shadow: 0 1.5px 0 #06090b !important; }
+
+/* ---- the "Text or DM me" line at the bottom: a tan flat, not a pill ---- */
+.foot {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .06)), var(--fp-noise) !important;
+  background-size: 100% 100%, 140px 140px !important;
+  border-radius: 10px !important; outline: 1.5px solid rgba(0, 0, 0, .16); outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b !important;
+  /* the same width as every panel above it (his note 12-14: it was narrower) */
+  width: auto !important; max-width: none !important; margin: 26px 0 0 !important; padding: 16px 22px !important;
+}
+/* the email never breaks in the middle: it drops to its own line whole instead */
+.foot { overflow-wrap: normal !important; }
+.foot a { white-space: nowrap; }
+@media (max-width: 420px) { .foot { padding: 14px 10px !important; font-size: .88rem !important; } }
+/* the very smallest phones (320 wide) have no room for it whole, so there it may wrap */
+@media (max-width: 345px) { .foot a { white-space: normal; overflow-wrap: anywhere; } }
+
+/* ---- the signature: a picture of the handwriting (his note 12-14: "fix this lazy ass signature"). The font came from Google
+   and fell back to Comic Sans wherever Google Fonts did not load; a picture looks the same everywhere. The words stay for
+   screen readers, the picture is what shows. ---- */
+.sig {
+  width: 230px; max-width: 70%; aspect-ratio: 900 / 257; margin: 10px 0 0 -6px !important;
+  background: url("signature.png") left center / contain no-repeat;
+  color: transparent !important; font-size: 0 !important; line-height: 0 !important; overflow: hidden;
+}
+
+/* ---- the clip button (if it comes back): the same teal flat as the other buttons ---- */
+.clip-btn {
+  background-image: var(--fp-shade), var(--fp-noise) !important; background-size: 100% 100%, 140px 140px !important;
+  border-radius: 10px !important; outline: 1.5px solid rgba(255, 255, 255, .48); outline-offset: -5px;
+  box-shadow: 0 1.5px 0 #06090b !important; text-shadow: none !important;
+}
