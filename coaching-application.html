@@ -85,7 +85,8 @@ h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:700;line-height:1.08;text-shadow
   padding:16px 36px;font-size:1.15rem;font-weight:700;box-shadow:var(--shadow);transition:transform .14s,box-shadow .14s;}
 .btn.blue{background:var(--blue-darker);} .btn.purple{background:var(--purple);}
 .btn.full{display:block;width:100%;}
-.book-cal{margin-top:16px;min-height:480px;background:#fff;border:2px solid #000;border-radius:14px;overflow:hidden;}
+/* room round the calendar, as under it (2026-12-16, his: "padding on the right left and bottom but not on the top"): cal.com draws its booker flush to its frame; its Cal.com mark cannot be hidden on this plan */
+.book-cal{margin-top:16px;min-height:480px;background:#fff;border:2px solid #000;border-radius:14px;overflow:hidden;padding:22px 14px 0;}
 /* Hover, press and focus (audit X3). The lift is behind (hover:hover) so a tapped card on a phone does not
    stay lifted, and it goes straight up 1px; the old diagonal lift was left over from the retired hard
    shadows. These sit ABOVE .btn[disabled] so a disabled button never moves. */
