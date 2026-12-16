@@ -85,6 +85,7 @@ h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:700;line-height:1.08;text-shadow
   padding:16px 36px;font-size:1.15rem;font-weight:700;box-shadow:var(--shadow);transition:transform .14s,box-shadow .14s;}
 .btn.blue{background:var(--blue-darker);} .btn.purple{background:var(--purple);}
 .btn.full{display:block;width:100%;}
+.book-cal{margin-top:16px;min-height:480px;background:#fff;border:2px solid #000;border-radius:14px;overflow:hidden;}
 /* Hover, press and focus (audit X3). The lift is behind (hover:hover) so a tapped card on a phone does not
    stay lifted, and it goes straight up 1px; the old diagonal lift was left over from the retired hard
    shadows. These sit ABOVE .btn[disabled] so a disabled button never moves. */
@@ -258,7 +259,9 @@ textarea.field{min-height:120px;resize:vertical;line-height:1.5;}
           <h2>Last step: <span style="color:var(--purple-deep)">book your call.</span></h2>
           <p>Thanks, <span id="book-name">drummer</span>. I've got your application. Now grab a time for your 1-on-1 call below.</p>
           <p style="font-size:.95rem;color:#444;"><b>Important:</b> if a parent or guardian helps with the decision, have them on the call with you. I want everyone's questions answered.</p>
-          <a href="#" class="btn full" id="book-btn" data-cal-namespace="rdm-strategy" data-cal-link="anthony-steller-zy5ahs/rdm-strategy" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book My Call &rarr;</a>
+          <!-- THE CALENDAR RIGHT HERE (2026-12-15, his: "I would like those to be embedded into the site rather than having like a pop up"):
+               cal.com's booker drawn inline by bookInline() below; booking sends them on to the confirmation page as before -->
+          <div id="book-cal" class="book-cal" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'></div>
           <p class="send-fail" id="send-fail">Your answers didn't send. <button type="button" onclick="retrySend()">Tap to try again</button></p>
         </div>
       </section>
@@ -710,7 +713,7 @@ function retrySend(){ if(lastPayload) sendApply(lastPayload); }
    lead opts into texts there themselves (CLAUDE.md §9: consent is measured, not assumed). The
    application already has their phone. */
 function prefillBooking(){
-  const btn = document.getElementById('book-btn');
+  const btn = document.getElementById('book-cal');
   try{
     const cfg = JSON.parse(btn.getAttribute('data-cal-config') || '{}');
     const name = [data.firstName, data.lastName].filter(Boolean).join(' ');
@@ -730,34 +733,46 @@ function salesCall(){
   const who = data.parents || "";
   return who === "Yes, and they'll be on the call with me" || who === "I'm 21+ and handle this myself";
 }
+/* EACH CALL ITS OWN COLOUR (his 2026-12-15: "make the sales call ones blue theme color", "make the initial student call all purple so
+   just leave it"): one cal.com namespace per call, each with its own colour (cal.com has one colour per account on its own pages; the
+   booker opened from here takes the namespace's) */
 function pickCall(){
-  document.getElementById('book-btn').setAttribute('data-cal-link', salesCall() ? SALES_CALL : STUDENT_CALL);
+  const box = document.getElementById('book-cal');
+  const ns = salesCall() ? 'rdm-strategy' : 'rdm-student';
+  let cfg = {};
+  try { cfg = JSON.parse(box.getAttribute('data-cal-config') || '{}'); } catch(e) {}
+  const link = salesCall() ? SALES_CALL : STUDENT_CALL;
+  const go = () => { box.innerHTML = ''; Cal.ns[ns]("inline", { elementOrSelector: box, calLink: link, config: cfg }); };
+  /* the cal.com setup is the last script on the page: a restored "done" screen can get here before it has run */
+  if (window.Cal && Cal.ns && Cal.ns[ns]) go(); else window.addEventListener('load', go, { once: true });
 }
 
 /* Open straight into question 1 (no intro screen) — renders step 0 + shows the progress bar. */
 startApp();
 </script>
 
-<!-- Cal.com element-click embed -->
+<!-- Cal.com inline embed (drawn into #book-cal by pickCall) -->
 <script type="text/javascript">
 (function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init","rdm-strategy",{origin:"https://app.cal.com"});
 Cal.config = Cal.config || {};
 Cal.config.forwardQueryParams = true;
-Cal.ns["rdm-strategy"]("ui",{"cssVarsPerTheme":{"light":{"cal-brand":"#96318d"},"dark":{"cal-brand":"#96318d"}},"hideEventTypeDetails":false,"layout":"month_view"});
+Cal("init","rdm-student",{origin:"https://app.cal.com"});
+/* the sales call in the app's Telegram blue, the student call in purple (see EACH CALL ITS OWN COLOUR above) */
+Cal.ns["rdm-strategy"]("ui",{"cssVarsPerTheme":{"light":{"cal-brand":"#058890"},"dark":{"cal-brand":"#058890"}},"hideEventTypeDetails":false,"layout":"month_view"});
+Cal.ns["rdm-student"]("ui",{"cssVarsPerTheme":{"light":{"cal-brand":"#96318d"},"dark":{"cal-brand":"#96318d"}},"hideEventTypeDetails":false,"layout":"month_view"});
 /* After a successful booking, send them to the pre-call guide, carrying the call's start time so the
    guide can say when it is (audit A5). The guide falls back to its old wording without it. */
-Cal.ns["rdm-strategy"]("on",{
-  action:"bookingSuccessful",
-  callback:function(e){
+function rdmBooked(e){
     if(window.rdmTrack) rdmTrack('Schedule',{product:'Academy'});
     var d = (e && e.detail && e.detail.data) || {};
     var t = d.startTime || d.date || (d.booking && d.booking.startTime) || '';
     /* Sales call -> the pre-call guide, student call -> the booked page (see TWO CALLS above). */
     var q = t ? "?t=" + encodeURIComponent(t) : "";
     window.location.href = (typeof salesCall === "function" && salesCall() ? "precall-guide.html" : "booked.html") + q;
-  }
-});
+}
+Cal.ns["rdm-strategy"]("on",{ action:"bookingSuccessful", callback:rdmBooked });
+Cal.ns["rdm-student"]("on",{ action:"bookingSuccessful", callback:rdmBooked });
 </script>
 <script src="assets/flat/stadium.js"></script>
 </body>
